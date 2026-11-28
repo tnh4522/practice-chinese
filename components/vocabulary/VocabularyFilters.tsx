@@ -3,6 +3,7 @@
 import React from "react";
 import { RotateCcw, Search } from "lucide-react";
 import { ALL_TOPICS } from "@/data";
+import { CustomSelect } from "@/components/common/CustomSelect";
 import type { TocflLevel, VocabularyStatus } from "@/types";
 
 interface VocabularyFiltersProps {
@@ -66,38 +67,37 @@ export function VocabularyFilters({
           <label htmlFor="vocab-topic-select" className="sr-only">
             Lọc theo chủ đề
           </label>
-          <select
+          <CustomSelect
             id="vocab-topic-select"
+            ariaLabel="Lọc theo chủ đề"
             value={topicId}
-            onChange={(e) => onTopicChange(e.target.value)}
-            className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-jade)] focus:outline-none"
-          >
-            <option value="ALL">Tất cả chủ đề ({topics.length})</option>
-            {topics.map((topic) => (
-              <option key={topic.id} value={topic.id}>
-                [{topic.level}] {topic.name}
-              </option>
-            ))}
-          </select>
+            onChange={onTopicChange}
+            options={[
+              { value: "ALL", label: `Tất cả chủ đề (${topics.length})` },
+              ...topics.map((topic) => ({
+                value: topic.id,
+                label: `[${topic.level}] ${topic.name}`,
+              })),
+            ]}
+          />
         </div>
 
         <div className="md:col-span-3">
           <label htmlFor="vocab-status-select" className="sr-only">
             Lọc theo trạng thái
           </label>
-          <select
+          <CustomSelect
             id="vocab-status-select"
+            ariaLabel="Lọc theo trạng thái"
             value={status}
-            onChange={(e) =>
-              onStatusChange(e.target.value as VocabularyStatus | "ALL")
-            }
-            className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-jade)] focus:outline-none"
-          >
-            <option value="ALL">Mọi trạng thái</option>
-            <option value="new">Chưa học</option>
-            <option value="learning">Đang học</option>
-            <option value="known">Đã nhớ</option>
-          </select>
+            onChange={(val) => onStatusChange(val as VocabularyStatus | "ALL")}
+            options={[
+              { value: "ALL", label: "Mọi trạng thái" },
+              { value: "new", label: "Chưa học" },
+              { value: "learning", label: "Đang học" },
+              { value: "known", label: "Đã nhớ" },
+            ]}
+          />
         </div>
       </div>
 

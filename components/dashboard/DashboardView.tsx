@@ -12,6 +12,7 @@ import {
   GraduationCap,
   Headphones,
   Layers,
+  Mic,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -131,6 +132,14 @@ export function DashboardView() {
                 >
                   <Layers className="h-4 w-4" aria-hidden="true" />
                   <span>Mở Flashcards</span>
+                </Link>
+
+                <Link
+                  href="/speaking"
+                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold text-[var(--color-ink)] hover:text-[var(--color-jade)] hover:underline"
+                >
+                  <Mic className="h-4 w-4 text-[var(--color-jade)]" aria-hidden="true" />
+                  <span>Luyện đọc phát âm</span>
                 </Link>
               </div>
             </div>

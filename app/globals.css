@@ -305,9 +305,28 @@ html[data-theme="dark"] .cta-jade {
   animation: pageFade 180ms var(--ease-scholarly) 120ms forwards;
 }
 
+@keyframes selectMenuIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.custom-select-menu {
+  transform-origin: top center;
+  animation: selectMenuIn 160ms var(--ease-scholarly) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .custom-select-menu {
+    animation: pageFade 140ms ease both;
   }
   ::view-transition-old(*),
   ::view-transition-new(*),

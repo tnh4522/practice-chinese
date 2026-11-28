@@ -36,10 +36,14 @@ export interface StudySession {
   durationSeconds: number;
   learnedCount: number;
   reviewedCount: number;
-  activityType?: "flashcards" | "quiz" | "review" | "vocabulary" | "exercises";
+  activityType?: "flashcards" | "quiz" | "review" | "vocabulary" | "exercises" | "speaking";
 }
 
-export type GameModeKey = "speed_sprint" | "audio_dash" | "pair_match";
+export type GameModeKey =
+  | "speed_sprint"
+  | "audio_dash"
+  | "pair_match"
+  | "hanzi_meaning";
 
 export interface GameBestRecord {
   bestScore: number;

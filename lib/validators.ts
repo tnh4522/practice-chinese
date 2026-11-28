@@ -224,7 +224,7 @@ export const studySessionSchema = z.object({
   learnedCount: z.number().int().nonnegative(),
   reviewedCount: z.number().int().nonnegative(),
   activityType: z
-    .enum(["flashcards", "quiz", "review", "vocabulary", "exercises"])
+    .enum(["flashcards", "quiz", "review", "vocabulary", "exercises", "speaking"])
     .optional(),
 });
 

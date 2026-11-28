@@ -14,6 +14,7 @@ const ACTIVITY_LABELS: Record<NonNullable<StudySession["activityType"]>, string>
   review: "Ôn tập đến hạn",
   vocabulary: "Học từ vựng",
   exercises: "Làm bài tập tổng hợp",
+  speaking: "Luyện đọc phát âm",
 };
 
 export function StudyActivity({ sessions }: StudyActivityProps) {

@@ -5,6 +5,7 @@ import { ArrowLeft, CheckCircle2, Flame, Heart, Music, Timer, Volume2, VolumeX, 
 import {
   calculateComboMultiplier,
   calculatePointsForAnswer,
+  generateHanziMeaningQuestions,
   generateSpeedSprintQuestions,
 } from "@/features/learning/game-engine";
 import { playGameSfx, startGameBgm } from "@/lib/audio/game-sound-engine";
@@ -19,19 +20,29 @@ const MAX_LIVES = 3;
 interface SpeedSprintGameProps {
   pool: VocabularyItem[];
   scopeLabel: string;
+  mode?: "speed_sprint" | "hanzi_meaning";
   onExit: () => void;
 }
 
 export function SpeedSprintGame({
   pool,
   scopeLabel,
+  mode = "speed_sprint",
   onExit,
 }: SpeedSprintGameProps) {
   const { settings, progress, completeGame, rateVocabulary } = useProgress();
   const { play } = useAudio();
 
+  const buildQuestions = useCallback(
+    (count: number) =>
+      mode === "hanzi_meaning"
+        ? generateHanziMeaningQuestions(pool, count)
+        : generateSpeedSprintQuestions(pool, count, "mixed"),
+    [mode, pool]
+  );
+
   const [questions, setQuestions] = useState<GameQuestion[]>(() =>
-    generateSpeedSprintQuestions(pool, 30, "mixed")
+    buildQuestions(30)
   );
   const [index, setIndex] = useState(0);
   const [timeLeft, setTimeLeft] = useState(SPRINT_SECONDS);
@@ -55,9 +66,9 @@ export function SpeedSprintGame({
     (finalScore: number, finalMaxCombo: number, reviewed: number, elapsedSeconds: number) => {
       if (recordedRef.current) return;
       recordedRef.current = true;
-      const prevBest = progress.gameStats?.speed_sprint?.bestScore ?? 0;
+      const prevBest = progress.gameStats?.[mode]?.bestScore ?? 0;
       setIsNewRecord(finalScore > 0 && finalScore > prevBest);
-      completeGame("speed_sprint", {
+      completeGame(mode, {
         score: finalScore,
         maxCombo: finalMaxCombo,
         durationSeconds: Math.max(1, elapsedSeconds),
@@ -65,7 +76,7 @@ export function SpeedSprintGame({
       });
       setFinished(true);
     },
-    [completeGame, progress.gameStats?.speed_sprint?.bestScore]
+    [completeGame, mode, progress.gameStats]
   );
 
   // Countdown timer
@@ -146,10 +157,7 @@ export function SpeedSprintGame({
         }
 
         if (index + 1 >= questions.length) {
-          setQuestions((prev) => [
-            ...prev,
-            ...generateSpeedSprintQuestions(pool, 20, "mixed"),
-          ]);
+          setQuestions((prev) => [...prev, ...buildQuestions(20)]);
         }
         setIndex((i) => i + 1);
         setSelectedOptionId(null);
@@ -157,6 +165,7 @@ export function SpeedSprintGame({
     },
     [
       attemptedCount,
+      buildQuestions,
       combo,
       currentQuestion,
       finishGame,
@@ -165,7 +174,6 @@ export function SpeedSprintGame({
       lives,
       maxCombo,
       play,
-      pool,
       questions.length,
       rateVocabulary,
       score,
@@ -198,7 +206,7 @@ export function SpeedSprintGame({
   const handleRestart = () => {
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
     recordedRef.current = false;
-    setQuestions(generateSpeedSprintQuestions(pool, 30, "mixed"));
+    setQuestions(buildQuestions(30));
     setIndex(0);
     setTimeLeft(SPRINT_SECONDS);
     setLives(MAX_LIVES);
@@ -216,7 +224,9 @@ export function SpeedSprintGame({
     return (
       <GameResultCard
         title={lives <= 0 ? "Hết lượt rồi!" : "Hết giờ!"}
-        subtitle={`Phản xạ nhanh · ${scopeLabel}`}
+        subtitle={`${
+          mode === "hanzi_meaning" ? "Nhìn chữ chọn nghĩa" : "Phản xạ nhanh"
+        } · ${scopeLabel}`}
         score={score}
         correctCount={correctCount}
         totalAttempted={attemptedCount}

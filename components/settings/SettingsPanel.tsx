@@ -4,6 +4,7 @@ import React from "react";
 import { Check, Monitor, Moon, Sun, Type } from "lucide-react";
 import { CHINESE_FONT_OPTIONS } from "@/lib/constants";
 import { useProgress } from "@/hooks/useProgress";
+import { CustomSelect } from "@/components/common/CustomSelect";
 import { AudioSettings } from "@/components/audio/AudioSettings";
 import { LoadingState } from "@/components/common/LoadingState";
 import type { ChineseFontId, ThemeMode } from "@/types";
@@ -70,20 +71,19 @@ export function SettingsPanel() {
               {settings.dailyGoalMinutes} phút/ngày
             </span>
           </div>
-          <select
+          <CustomSelect
             id="daily-goal-select"
-            value={settings.dailyGoalMinutes}
-            onChange={(e) =>
-              updateSettings({ dailyGoalMinutes: Number.parseInt(e.target.value, 10) })
+            ariaLabel="Mục tiêu học mỗi ngày"
+            value={String(settings.dailyGoalMinutes)}
+            onChange={(val) =>
+              updateSettings({ dailyGoalMinutes: Number.parseInt(val, 10) })
             }
-            className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-sm text-[var(--color-ink)] sm:max-w-xs"
-          >
-            {[5, 10, 15, 20, 30, 45, 60].map((mins) => (
-              <option key={mins} value={mins}>
-                {mins} phút mỗi ngày
-              </option>
-            ))}
-          </select>
+            options={[5, 10, 15, 20, 30, 45, 60].map((mins) => ({
+              value: String(mins),
+              label: `${mins} phút mỗi ngày`,
+            }))}
+            className="w-full sm:max-w-xs"
+          />
         </div>
 
         <div>
@@ -187,7 +187,7 @@ export function SettingsPanel() {
 
       <section className="surface-card rounded-3xl p-6">
         <h2 className="mb-4 font-heading text-xl font-bold text-[var(--color-ink)]">
-          Cài đặt phát âm (MP3 & zh-TW)
+          Cài đặt phát âm
         </h2>
         <AudioSettings />
       </section>

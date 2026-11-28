@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Gamepad2, Headphones } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Gamepad2, Headphones, Mic } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
 import { useProgress } from "@/hooks/useProgress";
 import { Pagination } from "@/components/common/Pagination";
@@ -64,6 +64,13 @@ export function PracticeHub() {
           <p className="text-xs font-medium text-[var(--color-muted)]">
             Audio MP3 trực tiếp từ SGK Đương Đại 1 + hội thoại & quiz kiểm tra
           </p>
+          <Link
+            href="/speaking"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--color-gold-border)]/40 bg-[var(--color-gold-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)]"
+          >
+            <Mic className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+            Luyện đọc phát âm
+          </Link>
           <Link
             href="/game"
             className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-jade-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-jade)] transition-colors hover:bg-[var(--color-jade)] hover:text-white"

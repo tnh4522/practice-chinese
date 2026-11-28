@@ -3,6 +3,7 @@ import {
   calculateComboMultiplier,
   calculatePointsForAnswer,
   generateAudioDashQuestions,
+  generateHanziMeaningQuestions,
   generatePairMatchBoard,
   generateSpeedSprintQuestions,
   getVocabularyPool,
@@ -34,6 +35,20 @@ describe("Quiz Game Engine", () => {
       const ids = q.options.map((o) => o.id);
       expect(new Set(ids).size).toBe(4);
       expect(ids).toContain(q.correctOptionId);
+    }
+  });
+
+  it("generates hanzi meaning questions without pinyin subLabel", () => {
+    const pool = getVocabularyPool("A1");
+    const questions = generateHanziMeaningQuestions(pool, 10);
+
+    expect(questions).toHaveLength(10);
+    for (const q of questions) {
+      expect(q.promptIsHanzi).toBe(true);
+      expect(q.promptSubLabel).toBeUndefined();
+      expect(q.options).toHaveLength(4);
+      expect(q.options.every((o) => !o.isHanzi)).toBe(true);
+      expect(q.options.some((o) => o.id === q.correctOptionId)).toBe(true);
     }
   });
 

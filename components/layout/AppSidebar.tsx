@@ -14,6 +14,7 @@ import {
   Home,
   Info,
   Layers,
+  Mic,
   RotateCcw,
   Settings,
 } from "lucide-react";
@@ -26,6 +27,7 @@ export const NAV_ITEMS = [
   { href: "/flashcards", label: "Flashcards", icon: Layers },
   { href: "/grammar", label: "Ngữ pháp", icon: GraduationCap },
   { href: "/practice", label: "Luyện nghe", icon: Headphones },
+  { href: "/speaking", label: "Luyện đọc", icon: Mic },
   { href: "/exercises", label: "Bài tập", icon: ClipboardCheck },
   { href: "/game", label: "Quiz Game", icon: Gamepad2 },
   { href: "/review", label: "Ôn tập", icon: RotateCcw },

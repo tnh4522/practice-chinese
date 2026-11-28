@@ -1,4 +1,8 @@
-export type QuizGameMode = "speed_sprint" | "audio_dash" | "pair_match";
+export type QuizGameMode =
+  | "speed_sprint"
+  | "audio_dash"
+  | "pair_match"
+  | "hanzi_meaning";
 
 export type GameScope = "ALL" | "A1" | "A2" | string;
 

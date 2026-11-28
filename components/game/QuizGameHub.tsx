@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from "react";
 import {
   ArrowRight,
+  Eye,
   Gamepad2,
   Grid2x2,
   Headphones,
@@ -12,6 +13,7 @@ import {
 import { ALL_LESSONS } from "@/data";
 import { getVocabularyPool } from "@/features/learning/game-engine";
 import { useProgress } from "@/hooks/useProgress";
+import { CustomSelect } from "@/components/common/CustomSelect";
 import { AudioDashGame } from "./AudioDashGame";
 import { PairMatchGame } from "./PairMatchGame";
 import { SpeedSprintGame } from "./SpeedSprintGame";
@@ -54,6 +56,15 @@ const MODE_CARDS: ModeCardMeta[] = [
     badge: "Ghi nhớ",
     icon: Grid2x2,
   },
+  {
+    mode: "hanzi_meaning",
+    title: "Nhìn chữ chọn nghĩa",
+    subtitle: "60 giây · Không Pinyin · Combo x3",
+    description:
+      "Thử thách đọc mặt chữ Phồn thể thuần túy không có Pinyin gợi ý, chọn đúng nghĩa tiếng Việt.",
+    badge: "Hán tự",
+    icon: Eye,
+  },
 ];
 
 export function QuizGameHub() {
@@ -75,6 +86,18 @@ export function QuizGameHub() {
       <SpeedSprintGame
         pool={pool}
         scopeLabel={scopeLabel}
+        mode="speed_sprint"
+        onExit={() => setActiveMode(null)}
+      />
+    );
+  }
+
+  if (activeMode === "hanzi_meaning") {
+    return (
+      <SpeedSprintGame
+        pool={pool}
+        scopeLabel={scopeLabel}
+        mode="hanzi_meaning"
         onExit={() => setActiveMode(null)}
       />
     );
@@ -129,19 +152,21 @@ export function QuizGameHub() {
             })}
           </div>
 
-          <select
-            aria-label="Chọn theo bài học cụ thể"
+          <CustomSelect
+            ariaLabel="Chọn theo bài học cụ thể"
             value={scope.startsWith("lesson-") ? scope : ""}
-            onChange={(e) => setScope(e.target.value || "ALL")}
-            className="min-h-[42px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] sm:text-sm"
-          >
-            <option value="">Hoặc chọn theo bài học…</option>
-            {ALL_LESSONS.map((lesson) => (
-              <option key={lesson.id} value={lesson.id}>
-                {lesson.title} ({lesson.level})
-              </option>
-            ))}
-          </select>
+            onChange={(val) => setScope(val || "ALL")}
+            options={[
+              { value: "", label: "Hoặc chọn theo bài học…" },
+              ...ALL_LESSONS.map((lesson) => ({
+                value: lesson.id,
+                label: `${lesson.title} (${lesson.level})`,
+              })),
+            ]}
+            className="w-full sm:w-auto sm:min-w-[260px]"
+            triggerClassName="min-h-[42px] rounded-2xl border-[var(--color-border)] bg-[var(--color-card)] text-xs font-semibold sm:text-sm"
+            menuClassName="sm:min-w-[320px]"
+          />
         </div>
 
         <div className="inline-flex items-center gap-2 text-xs font-semibold text-[var(--color-jade)]">
@@ -151,7 +176,7 @@ export function QuizGameHub() {
       </div>
 
       {/* Game Mode Cards */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         {MODE_CARDS.map((card) => {
           const Icon = card.icon;
           const record = isHydrated ? progress.gameStats?.[card.mode] : undefined;

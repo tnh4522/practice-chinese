@@ -145,6 +145,39 @@ export function generateSpeedSprintQuestions(
   });
 }
 
+export function generateHanziMeaningQuestions(
+  pool: VocabularyItem[],
+  count = 30
+): GameQuestion[] {
+  const sourcePool = pool.length > 0 ? pool : ALL_VOCABULARY;
+  const selected: VocabularyItem[] = [];
+  while (selected.length < count) {
+    selected.push(...shuffleItems(sourcePool));
+  }
+
+  return selected.slice(0, count).map((target, index) => {
+    const distractors = pickDistractors(target, sourcePool, 3);
+    const options = shuffleItems([target, ...distractors]).map((item) =>
+      buildOption(item, "zh-to-vi")
+    );
+
+    return {
+      id: `hanzi-meaning-${index}-${target.id}`,
+      vocabularyId: target.id,
+      prompt: target.traditional,
+      promptSubLabel: undefined,
+      promptIsHanzi: true,
+      speechText: target.traditional,
+      promptAudioSrc: target.audioSrc,
+      meaningVi: target.vietnamese,
+      pinyin: target.pinyin,
+      traditional: target.traditional,
+      options,
+      correctOptionId: target.id,
+    };
+  });
+}
+
 export function generateAudioDashQuestions(
   pool: VocabularyItem[],
   count = 10

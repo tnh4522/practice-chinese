@@ -5,7 +5,7 @@ import { ProgressProvider } from "@/hooks/useProgress";
 import { QuizGameHub } from "@/components/game/QuizGameHub";
 
 describe("QuizGameHub", () => {
-  it("renders all 3 Group A game modes and allows entering each mode", async () => {
+  it("renders all 4 Group A game modes and allows entering each mode", async () => {
     render(
       <ProgressProvider>
         <QuizGameHub />
@@ -15,11 +15,12 @@ describe("QuizGameHub", () => {
     expect(screen.getByText("Phản xạ nhanh")).toBeInTheDocument();
     expect(screen.getByText("Nghe & Bắt chữ")).toBeInTheDocument();
     expect(screen.getByText("Ghép cặp thẻ bài")).toBeInTheDocument();
+    expect(screen.getByText("Nhìn chữ chọn nghĩa")).toBeInTheDocument();
 
     const startButtons = screen.getAllByRole("button", {
       name: /Bắt đầu chơi/i,
     });
-    expect(startButtons).toHaveLength(3);
+    expect(startButtons).toHaveLength(4);
 
     // Enter Speed Sprint
     fireEvent.click(startButtons[0]);

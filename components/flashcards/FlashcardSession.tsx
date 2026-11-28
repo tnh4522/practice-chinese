@@ -6,6 +6,7 @@ import { Award, RotateCcw } from "lucide-react";
 import { ALL_TOPICS, ALL_VOCABULARY } from "@/data";
 import { useProgress } from "@/hooks/useProgress";
 import { ProgressBar } from "@/components/common/ProgressBar";
+import { CustomSelect } from "@/components/common/CustomSelect";
 import { EmptyState } from "@/components/common/EmptyState";
 import { Flashcard } from "./Flashcard";
 import { FlashcardControls } from "./FlashcardControls";
@@ -180,21 +181,22 @@ export function FlashcardSession() {
             >
               Cấp độ
             </label>
-            <select
+            <CustomSelect
               id="flashcard-level"
+              ariaLabel="Cấp độ"
               value={level}
-              onChange={(e) => {
-                const nextLevel = e.target.value as TocflLevel | "ALL";
+              onChange={(val) => {
+                const nextLevel = val as TocflLevel | "ALL";
                 setLevel(nextLevel);
                 setTopicId("ALL");
                 resetSessionProgress(nextLevel, "ALL", onlyUnmastered);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-jade)] focus:outline-none"
-            >
-              <option value="ALL">Tất cả (A1–A2)</option>
-              <option value="A1">TOCFL A1</option>
-              <option value="A2">TOCFL A2</option>
-            </select>
+              options={[
+                { value: "ALL", label: "Tất cả (A1–A2)" },
+                { value: "A1", label: "TOCFL A1" },
+                { value: "A2", label: "TOCFL A2" },
+              ]}
+            />
           </div>
 
           <div>
@@ -204,23 +206,22 @@ export function FlashcardSession() {
             >
               Chủ đề bài học
             </label>
-            <select
+            <CustomSelect
               id="flashcard-topic"
+              ariaLabel="Chủ đề bài học"
               value={topicId}
-              onChange={(e) => {
-                const nextTopic = e.target.value;
+              onChange={(nextTopic) => {
                 setTopicId(nextTopic);
                 resetSessionProgress(level, nextTopic, onlyUnmastered);
               }}
-              className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-sm text-[var(--color-ink)] focus:border-[var(--color-jade)] focus:outline-none"
-            >
-              <option value="ALL">Tất cả chủ đề</option>
-              {availableTopics.map((topic) => (
-                <option key={topic.id} value={topic.id}>
-                  [{topic.level}] {topic.name}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: "ALL", label: "Tất cả chủ đề" },
+                ...availableTopics.map((topic) => ({
+                  value: topic.id,
+                  label: `[${topic.level}] ${topic.name}`,
+                })),
+              ]}
+            />
           </div>
 
           <div className="flex items-end">

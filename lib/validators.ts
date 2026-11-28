@@ -364,10 +364,19 @@ export const lessonExerciseSetSchema = z.object({
     .min(1),
 });
 
+export const gameBestRecordSchema = z.object({
+  bestScore: z.number().nonnegative(),
+  maxCombo: z.number().int().nonnegative(),
+  bestTimeSeconds: z.number().nonnegative().optional(),
+  gamesPlayed: z.number().int().nonnegative(),
+  lastPlayedAt: z.string().min(1),
+});
+
 export const userProgressSchema = z.object({
   vocabulary: z.record(z.string(), vocabularyProgressSchema),
   lessons: z.record(z.string(), lessonProgressSchema),
   exercises: z.record(z.string(), exerciseProgressSchema).optional(),
+  gameStats: z.record(z.string(), gameBestRecordSchema).optional(),
   sessions: z.array(studySessionSchema),
   totalStudySeconds: z.number().nonnegative(),
   updatedAt: z.string().min(1),

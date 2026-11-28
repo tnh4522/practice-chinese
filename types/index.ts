@@ -5,3 +5,4 @@ export * from "./quiz";
 export * from "./exercise";
 export * from "./progress";
 export * from "./settings";
+export * from "./game";

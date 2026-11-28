@@ -2,6 +2,8 @@ import { MAX_BACKUP_FILE_BYTES } from "@/lib/constants";
 import { BackupValidationError, migrateBackup } from "@/features/storage/migrations";
 import type {
   ExerciseProgress,
+  GameBestRecord,
+  GameModeKey,
   HanziPathBackup,
   LessonProgress,
   UserProgress,
@@ -155,11 +157,41 @@ export function mergeUserProgress(
     .sort((a, b) => (b.date > a.date ? 1 : -1))
     .slice(0, 100);
 
+  const mergedGameStats: Partial<Record<GameModeKey, GameBestRecord>> = {
+    ...(current.gameStats ?? {}),
+  };
+  for (const [key, entry] of Object.entries(incoming.gameStats ?? {})) {
+    if (!entry) continue;
+    const modeKey = key as GameModeKey;
+    const existing = mergedGameStats[modeKey];
+    if (!existing) {
+      mergedGameStats[modeKey] = entry;
+    } else {
+      const bestTimeSeconds =
+        existing.bestTimeSeconds !== undefined && entry.bestTimeSeconds !== undefined
+          ? Math.min(existing.bestTimeSeconds, entry.bestTimeSeconds)
+          : existing.bestTimeSeconds ?? entry.bestTimeSeconds;
+      mergedGameStats[modeKey] = {
+        bestScore: Math.max(existing.bestScore, entry.bestScore),
+        maxCombo: Math.max(existing.maxCombo, entry.maxCombo),
+        ...(bestTimeSeconds !== undefined ? { bestTimeSeconds } : {}),
+        gamesPlayed: Math.max(existing.gamesPlayed, entry.gamesPlayed),
+        lastPlayedAt:
+          entry.lastPlayedAt >= existing.lastPlayedAt
+            ? entry.lastPlayedAt
+            : existing.lastPlayedAt,
+      };
+    }
+  }
+
   return {
     vocabulary: mergedVocab,
     lessons: mergedLessons,
     ...(Object.keys(mergedExercises).length > 0
       ? { exercises: mergedExercises }
+      : {}),
+    ...(Object.keys(mergedGameStats).length > 0
+      ? { gameStats: mergedGameStats }
       : {}),
     sessions: mergedSessions,
     totalStudySeconds: Math.max(

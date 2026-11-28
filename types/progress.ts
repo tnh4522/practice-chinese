@@ -39,10 +39,21 @@ export interface StudySession {
   activityType?: "flashcards" | "quiz" | "review" | "vocabulary" | "exercises";
 }
 
+export type GameModeKey = "speed_sprint" | "audio_dash" | "pair_match";
+
+export interface GameBestRecord {
+  bestScore: number;
+  maxCombo: number;
+  bestTimeSeconds?: number;
+  gamesPlayed: number;
+  lastPlayedAt: string;
+}
+
 export interface UserProgress {
   vocabulary: Record<string, VocabularyProgress>;
   lessons: Record<string, LessonProgress>;
   exercises?: Record<string, ExerciseProgress>;
+  gameStats?: Partial<Record<GameModeKey, GameBestRecord>>;
   sessions: StudySession[];
   totalStudySeconds: number;
   updatedAt: string;

@@ -28,6 +28,7 @@ import {
 } from "@/features/learning/review-engine";
 import { recordQuizResult } from "@/features/learning/quiz-engine";
 import { recordExerciseResult } from "@/features/learning/exercise-engine";
+import { recordGameResult } from "@/features/learning/game-engine";
 import {
   aggregateProgress,
   type ProgressSummary,
@@ -38,6 +39,7 @@ import {
 } from "@/features/backup/import-data";
 import type {
   ChineseFontId,
+  GameModeKey,
   HanziPathBackup,
   RecallRating,
   StudySession,
@@ -71,6 +73,16 @@ interface ProgressContextValue {
     score: number,
     durationSeconds: number,
     reviewedCount: number
+  ) => void;
+  completeGame: (
+    mode: GameModeKey,
+    params: {
+      score: number;
+      maxCombo: number;
+      durationSeconds: number;
+      reviewedCount: number;
+      completedRound?: boolean;
+    }
   ) => void;
   updateSettings: (partial: Partial<UserSettings>) => void;
   restoreBackup: (backup: HanziPathBackup, mode: ImportMode) => boolean;
@@ -274,6 +286,26 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [persistProgress]
   );
 
+  const completeGame = useCallback(
+    (
+      mode: GameModeKey,
+      params: {
+        score: number;
+        maxCombo: number;
+        durationSeconds: number;
+        reviewedCount: number;
+        completedRound?: boolean;
+      }
+    ) => {
+      setProgress((prev) => {
+        const next = recordGameResult(prev, mode, params, new Date());
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
+
   const updateSettings = useCallback((partial: Partial<UserSettings>) => {
     setSettings((prev) => {
       const next: UserSettings = { ...prev, ...partial };
@@ -344,6 +376,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       recordStudySession,
       completeQuiz,
       completeExercise,
+      completeGame,
       updateSettings,
       restoreBackup,
       resetProgress,
@@ -361,6 +394,7 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       recordStudySession,
       completeQuiz,
       completeExercise,
+      completeGame,
       updateSettings,
       restoreBackup,
       resetProgress,

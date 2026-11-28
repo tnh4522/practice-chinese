@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Headphones } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Gamepad2, Headphones } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
 import { useProgress } from "@/hooks/useProgress";
 import type { TocflLevel } from "@/types";
@@ -43,9 +43,18 @@ export function PracticeHub() {
           })}
         </div>
 
-        <p className="text-xs font-medium text-[var(--color-muted)]">
-          Audio MP3 trực tiếp từ SGK Đương Đại 1 + hội thoại & quiz kiểm tra
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs font-medium text-[var(--color-muted)]">
+            Audio MP3 trực tiếp từ SGK Đương Đại 1 + hội thoại & quiz kiểm tra
+          </p>
+          <Link
+            href="/game"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-jade-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-jade)] transition-colors hover:bg-[var(--color-jade)] hover:text-white"
+          >
+            <Gamepad2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Thử Quiz Game
+          </Link>
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">

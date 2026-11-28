@@ -66,7 +66,7 @@ export const EXERCISES_01_05: LessonExerciseSet[] = [
       },
       {
         id: "ex01-1b-3",
-        meaningPrompt: "Đón (ai đó ở sân bay)",
+        meaningPrompt: "Đón",
         options: opt3(["來", "lái"], ["叫", "jiào"], ["接", "jiē"]),
         correctAnswer: "C",
         explanation: "「接」 (jiē) là đón (謝謝你來接我們 = Cảm ơn bạn đã đến đón chúng tôi).",

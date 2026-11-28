@@ -218,12 +218,6 @@ export function ExerciseHub() {
 
                 <div className="flex items-center gap-2">
                   <Link
-                    href={`/practice/${exSet.lessonId}`}
-                    className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-ink)] hover:border-[var(--color-jade)]"
-                  >
-                    Luyện nghe
-                  </Link>
-                  <Link
                     href={`/exercises/${exSet.lessonId}`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs font-bold text-white hover:bg-[var(--color-primary-dark)]"
                   >

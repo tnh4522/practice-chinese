@@ -6,7 +6,7 @@ import { VocabularyList } from "@/components/vocabulary/VocabularyList";
 
 export const metadata: Metadata = {
   title: "Kho từ vựng Phồn thể",
-  description: "Tra cứu, lọc theo TOCFL A1–A2, nghe phát âm zh-TW và đánh dấu từ vựng.",
+  description: "Tra cứu, lọc theo TOCFL A1–A2, nghe phát âm và đánh dấu từ vựng.",
 };
 
 export default function VocabularyPage() {

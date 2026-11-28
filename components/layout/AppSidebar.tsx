@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useLayoutEffect, useRef } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -15,9 +15,18 @@ import {
   Info,
   Layers,
   Mic,
+  Music,
   RotateCcw,
   Settings,
+  VolumeX,
 } from "lucide-react";
+import {
+  isAmbientBgmEnabled,
+  loadAmbientPreference,
+  setAmbientBgmEnabled,
+  subscribeAmbientBgm,
+  tryPlayAmbientAudio,
+} from "@/lib/audio/ambient-music";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 
@@ -86,6 +95,44 @@ export function AppSidebar() {
   const navRef = useRef<HTMLElement | null>(null);
   const indicatorRef = useRef<HTMLSpanElement | null>(null);
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [ambientOn, setAmbientOn] = useState(true);
+
+  useEffect(() => {
+    const preferred = loadAmbientPreference();
+    setAmbientBgmEnabled(preferred);
+
+    const unsubscribe = subscribeAmbientBgm(() => {
+      setAmbientOn(isAmbientBgmEnabled());
+    });
+
+    if (preferred) {
+      let cleanedUp = false;
+      const unlockOnGesture = () => {
+        if (cleanedUp) return;
+        void tryPlayAmbientAudio();
+      };
+
+      void tryPlayAmbientAudio().then((started) => {
+        if (!started && !cleanedUp) {
+          window.addEventListener("pointerdown", unlockOnGesture, { once: true });
+          window.addEventListener("keydown", unlockOnGesture, { once: true });
+        }
+      });
+
+      return () => {
+        cleanedUp = true;
+        unsubscribe();
+        window.removeEventListener("pointerdown", unlockOnGesture);
+        window.removeEventListener("keydown", unlockOnGesture);
+      };
+    }
+
+    return unsubscribe;
+  }, []);
+
+  const toggleAmbient = () => {
+    setAmbientBgmEnabled(!isAmbientBgmEnabled());
+  };
 
   const isActive = useCallback(
     (href: string) =>
@@ -240,6 +287,34 @@ export function AppSidebar() {
 
         <div className="mt-auto flex flex-col items-center gap-1 pt-2">
           <div className="mb-1.5 h-px w-7 bg-[#e2cf9f]/20" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={toggleAmbient}
+            aria-label={ambientOn ? "Tắt nhạc thư giãn" : "Bật nhạc thư giãn"}
+            aria-pressed={ambientOn}
+            className={cn(
+              "nav-rail-item group/nav relative z-10 flex h-10 w-10 items-center justify-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]",
+              ambientOn
+                ? "bg-white/15 text-[#f3dda8]"
+                : "text-[#cbe0d7]/75 hover:text-[#fffdf8]"
+            )}
+          >
+            {ambientOn ? (
+              <Music className="nav-rail-icon h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            ) : (
+              <VolumeX className="nav-rail-icon h-[18px] w-[18px] shrink-0" aria-hidden="true" />
+            )}
+            <span
+              role="tooltip"
+              className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-[#b8955a]/30 bg-[#143730] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(11,35,30,0.32)]"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#b8955a]/30 bg-[#143730]"
+              />
+              {ambientOn ? "Nhạc thư giãn: Bật" : "Nhạc thư giãn: Tắt"}
+            </span>
+          </button>
           {SECONDARY_NAV_ITEMS.map((item) => renderRailItem(item))}
         </div>
       </nav>

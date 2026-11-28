@@ -93,7 +93,10 @@ export default function RootLayout({
       className={`${baloo2.variable} ${beVietnamPro.variable} ${notoSansTc.variable} ${notoSerifTc.variable} ${lxgwWenKaiTc.variable} ${cactusClassicalSerif.variable} ${chocolateClassicalSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full bg-[var(--color-paper)] text-[var(--color-ink)]">
+      <body
+        suppressHydrationWarning
+        className="min-h-full bg-[var(--color-paper)] text-[var(--color-ink)]"
+      >
         <ProgressProvider>
           <AppShell>{children}</AppShell>
         </ProgressProvider>

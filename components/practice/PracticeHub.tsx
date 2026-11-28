@@ -151,12 +151,6 @@ export function PracticeHub() {
 
                 <div className="flex items-center gap-2">
                   <Link
-                    href={`/exercises/${lesson.id}`}
-                    className="inline-flex min-h-[40px] items-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-ink)] hover:border-[var(--color-jade)]"
-                  >
-                    Bài tập
-                  </Link>
-                  <Link
                     href={`/practice/${lesson.id}`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs font-bold text-white hover:bg-[var(--color-primary-dark)]"
                   >

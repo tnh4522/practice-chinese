@@ -91,7 +91,7 @@ export function AudioSettings() {
     },
     {
       value: "tts",
-      label: "Web Speech API (zh-TW)",
+      label: "Web Speech API",
       desc: "Dùng trình đọc giọng nói của trình duyệt cho mọi từ vựng và ví dụ.",
     },
   ];

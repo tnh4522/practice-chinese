@@ -1,5 +1,7 @@
 "use client";
 
+import { suppressAmbientForGame } from "./ambient-music";
+
 export type GameSfxType = "select" | "correct" | "wrong" | "victory";
 
 let sharedCtx: AudioContext | null = null;
@@ -120,9 +122,15 @@ export interface BgmController {
 }
 
 export function startGameBgm(): BgmController {
+  suppressAmbientForGame(true);
+
   const ctx = getAudioContext();
   if (!ctx) {
-    return { stop: () => {} };
+    return {
+      stop: () => {
+        suppressAmbientForGame(false);
+      },
+    };
   }
 
   let step = 0;
@@ -134,9 +142,9 @@ export function startGameBgm(): BgmController {
     const melodyFreq = BGM_MELODY[idx];
     const bassFreq = BGM_BASS[idx];
 
-    playTone(ctx, melodyFreq, 0, 0.32, "sine", 0.032);
+    playTone(ctx, melodyFreq, 0, 0.32, "sine", 0.065);
     if (idx % 2 === 0) {
-      playTone(ctx, bassFreq, 0, 0.55, "triangle", 0.025);
+      playTone(ctx, bassFreq, 0, 0.55, "triangle", 0.05);
     }
     step += 1;
   };
@@ -148,6 +156,7 @@ export function startGameBgm(): BgmController {
     stop: () => {
       stopped = true;
       window.clearInterval(interval);
+      suppressAmbientForGame(false);
     },
   };
 }

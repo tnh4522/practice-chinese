@@ -3,8 +3,10 @@ import { LoadingState } from "@/components/common/LoadingState";
 
 export default function Loading() {
   return (
-    <PageContainer title="Đang tải bài học">
-      <LoadingState />
-    </PageContainer>
+    <div className="loading-delayed">
+      <PageContainer title="Đang tải bài học">
+        <LoadingState />
+      </PageContainer>
+    </div>
   );
 }

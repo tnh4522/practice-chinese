@@ -169,14 +169,173 @@ html[data-theme="dark"] .cta-jade {
     0 16px 30px rgba(24, 63, 55, 0.2);
 }
 
+/* Floating vertical icon-rail navbar */
+.nav-rail-indicator {
+  transition:
+    transform 260ms var(--ease-scholarly),
+    opacity 160ms var(--ease-scholarly);
+  will-change: transform;
+}
+
+.nav-rail-item {
+  transition:
+    transform 150ms var(--ease-scholarly),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.nav-rail-item:active {
+  transform: scale(0.92);
+}
+
+.nav-rail-tooltip {
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: left center;
+  transform: translateY(-50%) translateX(-6px) scale(0.95);
+  transition:
+    opacity 160ms var(--ease-scholarly),
+    transform 160ms var(--ease-scholarly);
+}
+
+.nav-rail-item:focus-visible .nav-rail-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-rail-item:hover:not([aria-current="page"]) {
+    background-color: rgba(255, 255, 255, 0.09);
+  }
+
+  .nav-rail-item:hover .nav-rail-icon {
+    transform: scale(1.08);
+  }
+
+  .nav-rail-item:hover .nav-rail-tooltip {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0) scale(1);
+  }
+}
+
+.nav-rail-icon {
+  transition: transform 160ms var(--ease-scholarly);
+}
+
+.mobile-nav-indicator {
+  transition:
+    transform 240ms var(--ease-scholarly),
+    opacity 160ms var(--ease-scholarly);
+  will-change: transform;
+}
+
+/* Smooth page crossfade via React <ViewTransition> */
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(sidebar-rail),
+::view-transition-group(mobile-nav) {
+  animation: none;
+  z-index: 100;
+}
+
+::view-transition-old(sidebar-rail),
+::view-transition-old(mobile-nav) {
+  display: none;
+}
+
+::view-transition-new(sidebar-rail),
+::view-transition-new(mobile-nav) {
+  animation: none;
+}
+
+@keyframes vtFade {
+  from {
+    opacity: 0;
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+@keyframes vtSlideUp {
+  from {
+    transform: translate3d(0, 12px, 0) scale(0.992);
+  }
+  to {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes vtSlideOut {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(0, -6px, 0) scale(0.995);
+  }
+}
+
+::view-transition-old(.page-crossfade) {
+  animation:
+    150ms var(--ease-scholarly) both vtFade reverse,
+    150ms var(--ease-scholarly) both vtSlideOut;
+}
+
+::view-transition-new(.page-crossfade) {
+  animation:
+    220ms var(--ease-scholarly) 60ms both vtFade,
+    260ms var(--ease-scholarly) 40ms both vtSlideUp;
+}
+
+@keyframes pageFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loading-delayed {
+  opacity: 0;
+  animation: pageFade 180ms var(--ease-scholarly) 120ms forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .cta-jade,
-  .book-cover {
-    transition: none;
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
+  .loading-delayed {
+    animation: pageFade 150ms ease 120ms forwards;
+  }
+  .cta-jade,
+  .book-cover,
+  .nav-rail-indicator,
+  .nav-rail-item,
+  .nav-rail-icon,
+  .mobile-nav-indicator {
+    transition: opacity 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .nav-rail-tooltip {
+    transform: translateY(-50%);
+    transition: opacity 150ms ease;
+  }
+  .nav-rail-item:focus-visible .nav-rail-tooltip,
+  .nav-rail-item:hover .nav-rail-tooltip {
+    transform: translateY(-50%);
+  }
+  .nav-rail-item:active,
+  .nav-rail-item:hover .nav-rail-icon,
   .group:hover .book-cover,
   .cta-jade:hover {
     transform: none;

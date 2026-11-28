@@ -14,17 +14,28 @@ import { countExerciseQuestions } from "@/features/learning/exercise-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { QUIZ_PASS_SCORE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
+import { Pagination } from "@/components/common/Pagination";
 import { ProgressBar } from "@/components/common/ProgressBar";
 import type { TocflLevel } from "@/types";
+
+const EXERCISE_PAGE_SIZE = 6;
 
 export function ExerciseHub() {
   const { progress } = useProgress();
   const [levelFilter, setLevelFilter] = useState<"ALL" | TocflLevel>("ALL");
+  const [page, setPage] = useState(1);
 
   const filteredSets = useMemo(() => {
     if (levelFilter === "ALL") return ALL_LESSON_EXERCISES;
     return ALL_LESSON_EXERCISES.filter((item) => item.level === levelFilter);
   }, [levelFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredSets.length / EXERCISE_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedSets = useMemo(() => {
+    const start = (safePage - 1) * EXERCISE_PAGE_SIZE;
+    return filteredSets.slice(start, start + EXERCISE_PAGE_SIZE);
+  }, [filteredSets, safePage]);
 
   const stats = useMemo(() => {
     const exMap = progress.exercises ?? {};
@@ -101,7 +112,10 @@ export function ExerciseHub() {
             <button
               key={level}
               type="button"
-              onClick={() => setLevelFilter(level)}
+              onClick={() => {
+                setLevelFilter(level);
+                setPage(1);
+              }}
               className={cn(
                 "min-h-[38px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm",
                 levelFilter === level
@@ -122,7 +136,7 @@ export function ExerciseHub() {
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {filteredSets.map((exSet) => {
+        {paginatedSets.map((exSet) => {
           const exProgress = progress.exercises?.[exSet.lessonId];
           const questionCount = countExerciseQuestions(exSet);
           const passed = Boolean(exProgress?.completed);
@@ -215,6 +229,15 @@ export function ExerciseHub() {
           );
         })}
       </div>
+
+      <Pagination
+        currentPage={safePage}
+        totalPages={totalPages}
+        totalItems={filteredSets.length}
+        pageSize={EXERCISE_PAGE_SIZE}
+        onPageChange={setPage}
+        itemLabel="bài tập"
+      />
     </div>
   );
 }

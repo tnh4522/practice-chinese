@@ -5,17 +5,28 @@ import { Search } from "lucide-react";
 import { ALL_GRAMMAR } from "@/data";
 import { filterGrammar } from "@/features/learning/review-engine";
 import { EmptyState } from "@/components/common/EmptyState";
+import { Pagination } from "@/components/common/Pagination";
 import { GrammarCard } from "./GrammarCard";
 import type { TocflLevel } from "@/types";
+
+const GRAMMAR_PAGE_SIZE = 6;
 
 export function GrammarList() {
   const [level, setLevel] = useState<TocflLevel | "ALL">("ALL");
   const [query, setQuery] = useState("");
+  const [page, setPage] = useState(1);
 
   const filtered = useMemo(
     () => filterGrammar(ALL_GRAMMAR, level, query),
     [level, query]
   );
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / GRAMMAR_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * GRAMMAR_PAGE_SIZE;
+    return filtered.slice(start, start + GRAMMAR_PAGE_SIZE);
+  }, [filtered, safePage]);
 
   return (
     <div className="space-y-6">
@@ -31,7 +42,10 @@ export function GrammarList() {
               <button
                 key={lvl}
                 type="button"
-                onClick={() => setLevel(lvl)}
+                onClick={() => {
+                  setLevel(lvl);
+                  setPage(1);
+                }}
                 className={`min-h-[38px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   active
                     ? "bg-[var(--color-primary)] text-white shadow-xs"
@@ -56,7 +70,10 @@ export function GrammarList() {
             id="grammar-search"
             type="search"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
             placeholder="Tìm mẫu câu, ví dụ (是, 比, 了...)"
             className="min-h-[44px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] pl-10 pr-3 text-sm text-[var(--color-ink)] placeholder:text-[var(--color-muted)] focus:border-[var(--color-jade)] focus:outline-none"
           />
@@ -73,6 +90,7 @@ export function GrammarList() {
               onClick={() => {
                 setLevel("ALL");
                 setQuery("");
+                setPage(1);
               }}
               className="min-h-[44px] rounded-xl bg-[var(--color-primary)] px-5 py-2.5 text-sm font-bold text-white"
             >
@@ -81,11 +99,21 @@ export function GrammarList() {
           }
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2">
-          {filtered.map((item) => (
-            <GrammarCard key={item.id} item={item} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-4 md:grid-cols-2">
+            {paginatedItems.map((item) => (
+              <GrammarCard key={item.id} item={item} />
+            ))}
+          </div>
+          <Pagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            pageSize={GRAMMAR_PAGE_SIZE}
+            onPageChange={setPage}
+            itemLabel="điểm ngữ pháp"
+          />
+        </>
       )}
     </div>
   );

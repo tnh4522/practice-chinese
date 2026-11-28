@@ -6,9 +6,12 @@ import { ALL_VOCABULARY } from "@/data";
 import { filterVocabulary } from "@/features/learning/review-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { EmptyState } from "@/components/common/EmptyState";
+import { Pagination } from "@/components/common/Pagination";
 import { VocabularyCard } from "./VocabularyCard";
 import { VocabularyFilters } from "./VocabularyFilters";
 import type { TocflLevel, VocabularyStatus } from "@/types";
+
+const VOCABULARY_PAGE_SIZE = 12;
 
 function VocabularyListInner({
   initialQuery,
@@ -24,6 +27,7 @@ function VocabularyListInner({
   const [level, setLevel] = useState<TocflLevel | "ALL">(initialLevel);
   const [topicId, setTopicId] = useState(initialTopic);
   const [status, setStatus] = useState<VocabularyStatus | "ALL">("ALL");
+  const [page, setPage] = useState(1);
 
   const filtered = useMemo(
     () =>
@@ -35,11 +39,39 @@ function VocabularyListInner({
     [query, level, topicId, status, progress]
   );
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / VOCABULARY_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedItems = useMemo(() => {
+    const start = (safePage - 1) * VOCABULARY_PAGE_SIZE;
+    return filtered.slice(start, start + VOCABULARY_PAGE_SIZE);
+  }, [filtered, safePage]);
+
+  const handleQueryChange = (value: string) => {
+    setQuery(value);
+    setPage(1);
+  };
+
+  const handleLevelChange = (value: TocflLevel | "ALL") => {
+    setLevel(value);
+    setPage(1);
+  };
+
+  const handleTopicChange = (value: string) => {
+    setTopicId(value);
+    setPage(1);
+  };
+
+  const handleStatusChange = (value: VocabularyStatus | "ALL") => {
+    setStatus(value);
+    setPage(1);
+  };
+
   const handleReset = () => {
     setQuery("");
     setLevel("ALL");
     setTopicId("ALL");
     setStatus("ALL");
+    setPage(1);
   };
 
   return (
@@ -49,21 +81,26 @@ function VocabularyListInner({
         level={level}
         topicId={topicId}
         status={status}
-        onQueryChange={setQuery}
-        onLevelChange={setLevel}
-        onTopicChange={setTopicId}
-        onStatusChange={setStatus}
+        onQueryChange={handleQueryChange}
+        onLevelChange={handleLevelChange}
+        onTopicChange={handleTopicChange}
+        onStatusChange={handleStatusChange}
         onReset={handleReset}
       />
 
       <div className="flex items-center justify-between text-sm text-[var(--color-muted)]">
         <span>
-          Hiển thị{" "}
+          Tìm thấy{" "}
           <strong className="tabular-nums text-[var(--color-ink)]">
             {filtered.length}
           </strong>{" "}
           / {ALL_VOCABULARY.length} từ vựng phồn thể
         </span>
+        {totalPages > 1 && (
+          <span className="tabular-nums text-xs font-medium">
+            Trang {safePage}/{totalPages}
+          </span>
+        )}
       </div>
 
       {filtered.length === 0 ? (
@@ -81,11 +118,21 @@ function VocabularyListInner({
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
-            <VocabularyCard key={item.id} item={item} />
-          ))}
-        </div>
+        <>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {paginatedItems.map((item) => (
+              <VocabularyCard key={item.id} item={item} />
+            ))}
+          </div>
+          <Pagination
+            currentPage={safePage}
+            totalPages={totalPages}
+            totalItems={filtered.length}
+            pageSize={VOCABULARY_PAGE_SIZE}
+            onPageChange={setPage}
+            itemLabel="từ vựng"
+          />
+        </>
       )}
     </div>
   );

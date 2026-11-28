@@ -1,20 +1,34 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Clock, Gamepad2, Headphones } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
 import { useProgress } from "@/hooks/useProgress";
+import { Pagination } from "@/components/common/Pagination";
 import type { TocflLevel } from "@/types";
+
+const PRACTICE_PAGE_SIZE = 6;
 
 export function PracticeHub() {
   const { progress, isHydrated } = useProgress();
   const [levelFilter, setLevelFilter] = useState<TocflLevel | "ALL">("ALL");
+  const [page, setPage] = useState(1);
 
-  const lessons =
-    levelFilter === "ALL"
-      ? ALL_LESSONS
-      : ALL_LESSONS.filter((l) => l.level === levelFilter);
+  const lessons = useMemo(
+    () =>
+      levelFilter === "ALL"
+        ? ALL_LESSONS
+        : ALL_LESSONS.filter((l) => l.level === levelFilter),
+    [levelFilter]
+  );
+
+  const totalPages = Math.max(1, Math.ceil(lessons.length / PRACTICE_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages);
+  const paginatedLessons = useMemo(() => {
+    const start = (safePage - 1) * PRACTICE_PAGE_SIZE;
+    return lessons.slice(start, start + PRACTICE_PAGE_SIZE);
+  }, [lessons, safePage]);
 
   return (
     <div className="space-y-6">
@@ -30,7 +44,10 @@ export function PracticeHub() {
               <button
                 key={lvl}
                 type="button"
-                onClick={() => setLevelFilter(lvl)}
+                onClick={() => {
+                  setLevelFilter(lvl);
+                  setPage(1);
+                }}
                 className={`min-h-[38px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                   active
                     ? "bg-[var(--color-primary)] text-white shadow-xs"
@@ -58,7 +75,7 @@ export function PracticeHub() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {lessons.map((lesson) => {
+        {paginatedLessons.map((lesson) => {
           const lessonState = isHydrated ? progress.lessons[lesson.id] : undefined;
           const completed = Boolean(lessonState?.completed);
 
@@ -145,6 +162,15 @@ export function PracticeHub() {
           );
         })}
       </div>
+
+      <Pagination
+        currentPage={safePage}
+        totalPages={totalPages}
+        totalItems={lessons.length}
+        pageSize={PRACTICE_PAGE_SIZE}
+        onPageChange={setPage}
+        itemLabel="bài luyện nghe"
+      />
     </div>
   );
 }

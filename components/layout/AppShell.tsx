@@ -1,21 +1,19 @@
 "use client";
 
-import React from "react";
+import React, { ViewTransition } from "react";
+import { usePathname } from "next/navigation";
 import { useProgress } from "@/hooks/useProgress";
-import { AppFooter } from "./AppFooter";
-import { AppHeader } from "./AppHeader";
 import { AppSidebar } from "./AppSidebar";
 import { MobileNavigation } from "./MobileNavigation";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const { storageAvailable, storageError, isHydrated } = useProgress();
 
   return (
     <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
       <AppSidebar />
-      <div className="flex min-h-screen flex-col lg:pl-64">
-        <AppHeader />
-
+      <div className="flex min-h-screen flex-col lg:pl-[96px]">
         {isHydrated && (!storageAvailable || storageError) && (
           <div
             role="status"
@@ -26,11 +24,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        <main className="flex-1 pb-20 lg:pb-6">{children}</main>
-
-        <div className="pb-16 lg:pb-0">
-          <AppFooter />
-        </div>
+        <main className="flex-1 pb-20 lg:pb-6">
+          <ViewTransition
+            key={pathname}
+            enter="page-crossfade"
+            exit="page-crossfade"
+            default="none"
+          >
+            <div>{children}</div>
+          </ViewTransition>
+        </main>
       </div>
       <MobileNavigation />
     </div>

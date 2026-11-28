@@ -32,12 +32,24 @@ export function MobileNavigation() {
       ? pathname === "/"
       : pathname === href || pathname.startsWith(`${href}/`);
 
+  const activeIndex = MOBILE_TABS.findIndex((item) => isActive(item.href));
+
   return (
     <nav
       aria-label="Điều hướng di động"
+      style={{ viewTransitionName: "mobile-nav" }}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-[var(--color-border)] bg-[var(--color-card)]/95 backdrop-blur-md lg:hidden"
     >
-      <div className="mx-auto grid max-w-lg grid-cols-6">
+      <div className="relative mx-auto grid max-w-lg grid-cols-6">
+        {activeIndex >= 0 && (
+          <div
+            aria-hidden="true"
+            className="mobile-nav-indicator pointer-events-none absolute left-0 top-0 flex w-1/6 justify-center"
+            style={{ transform: `translateX(${activeIndex * 100}%)` }}
+          >
+            <span className="h-[2.5px] w-8 rounded-full bg-[var(--color-jade)]" />
+          </div>
+        )}
         {MOBILE_TABS.map((item) => {
           const Icon = item.icon;
           const active = isActive(item.href);
@@ -49,18 +61,12 @@ export function MobileNavigation() {
               key={item.href}
               href={item.href}
               className={cn(
-                "relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-medium transition-colors",
+                "relative flex min-h-[58px] flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-[11px] font-medium transition-transform duration-150 active:scale-95",
                 active
                   ? "font-semibold text-[var(--color-jade)]"
                   : "text-[var(--color-muted)]"
               )}
             >
-              {active && (
-                <span
-                  aria-hidden="true"
-                  className="absolute top-0 h-[2.5px] w-8 rounded-full bg-[var(--color-jade)]"
-                />
-              )}
               <span className="relative">
                 <Icon className="h-5 w-5" aria-hidden="true" />
                 {dueCount > 0 && (

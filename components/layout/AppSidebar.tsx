@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useCallback, useLayoutEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -81,101 +81,166 @@ export function BrandLogo({ inverted = false }: { inverted?: boolean }) {
 export function AppSidebar() {
   const pathname = usePathname();
   const { summary, isHydrated } = useProgress();
+  const navRef = useRef<HTMLElement | null>(null);
+  const indicatorRef = useRef<HTMLSpanElement | null>(null);
+  const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
-  const isActive = (href: string) =>
-    href === "/"
-      ? pathname === "/"
-      : pathname === href || pathname.startsWith(`${href}/`);
+  const isActive = useCallback(
+    (href: string) =>
+      href === "/"
+        ? pathname === "/"
+        : pathname === href || pathname.startsWith(`${href}/`),
+    [pathname]
+  );
+
+  const allItems = [...NAV_ITEMS, ...SECONDARY_NAV_ITEMS];
+  const activeHref = allItems.find((item) => isActive(item.href))?.href ?? null;
+
+  const syncIndicator = useCallback(() => {
+    const indicatorEl = indicatorRef.current;
+    if (!indicatorEl) return;
+
+    if (!activeHref) {
+      indicatorEl.style.opacity = "0";
+      return;
+    }
+
+    const activeEl = itemRefs.current[activeHref];
+    if (!activeEl) {
+      indicatorEl.style.opacity = "0";
+      return;
+    }
+
+    indicatorEl.style.transform = `translate3d(-50%, ${activeEl.offsetTop}px, 0)`;
+    indicatorEl.style.opacity = "1";
+  }, [activeHref]);
+
+  useLayoutEffect(() => {
+    syncIndicator();
+    const navEl = navRef.current;
+    if (!navEl || typeof ResizeObserver === "undefined") return;
+
+    const observer = new ResizeObserver(() => {
+      syncIndicator();
+    });
+    observer.observe(navEl);
+    return () => observer.disconnect();
+  }, [syncIndicator]);
+
+  const renderRailItem = (
+    item: (typeof allItems)[number],
+    badgeCount = 0
+  ) => {
+    const Icon = item.icon;
+    const active = activeHref === item.href;
+
+    return (
+      <Link
+        key={item.href}
+        ref={(el) => {
+          itemRefs.current[item.href] = el;
+        }}
+        href={item.href}
+        aria-label={item.label}
+        aria-current={active ? "page" : undefined}
+        className={cn(
+          "nav-rail-item group/nav relative z-10 flex h-10 w-10 items-center justify-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]",
+          active ? "text-[#141817]" : "text-white/60 hover:text-white"
+        )}
+      >
+        <Icon
+          className="nav-rail-icon h-[18px] w-[18px] shrink-0"
+          strokeWidth={active ? 2.25 : 1.85}
+          aria-hidden="true"
+        />
+
+        {badgeCount > 0 && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "tabular-nums absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white ring-2",
+              active
+                ? "bg-[var(--color-seal)] ring-[#fffdf8]"
+                : "bg-[var(--color-seal)] ring-[#141817]"
+            )}
+          >
+            {badgeCount > 99 ? "99+" : badgeCount}
+          </span>
+        )}
+
+        <span
+          role="tooltip"
+          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-white/10 bg-[#141817] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-white/10 bg-[#141817]"
+          />
+          <span>{item.label}</span>
+          {badgeCount > 0 && (
+            <span className="tabular-nums ml-1.5 rounded-full bg-[var(--color-seal)] px-1.5 py-0.5 text-[10px] font-bold leading-none text-white">
+              {badgeCount}
+            </span>
+          )}
+        </span>
+      </Link>
+    );
+  };
 
   return (
     <aside
       aria-label="Điều hướng chính"
-      className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-64 lg:flex-col lg:border-r lg:border-[var(--color-border)] lg:bg-[var(--color-card)]"
+      style={{ viewTransitionName: "sidebar-rail" }}
+      className="hidden lg:fixed lg:inset-y-4 lg:left-4 lg:z-30 lg:flex lg:w-[68px] lg:flex-col lg:items-center lg:rounded-[26px] lg:border lg:border-white/10 lg:bg-[#141817] lg:py-3.5 lg:shadow-[0_18px_40px_rgba(11,24,20,0.28)] dark:lg:shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
     >
-      <div className="flex h-[68px] items-center border-b border-[var(--color-border)] px-5">
-        <BrandLogo />
-      </div>
+      <Link
+        href="/"
+        aria-label="HanziPath — Trang chủ"
+        className="nav-rail-item group/nav relative mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-gold-border)]/45 bg-gradient-to-br from-[#1b594d] to-[#0b3e3a] text-[#fffdf8] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]"
+      >
+        <span className="hanzi-serif nav-rail-icon text-lg font-bold leading-none">
+          漢
+        </span>
+        <span
+          role="tooltip"
+          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-white/10 bg-[#141817] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+        >
+          <span
+            aria-hidden="true"
+            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-white/10 bg-[#141817]"
+          />
+          HanziPath
+        </span>
+      </Link>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          const showDueBadge =
-            item.href === "/review" &&
-            isHydrated &&
-            summary.dueVocabularyCount > 0;
+      <div className="mb-2.5 h-px w-7 bg-white/10" aria-hidden="true" />
 
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex min-h-[44px] items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors",
-                active
-                  ? "bg-[var(--color-jade-soft)] font-semibold text-[var(--color-jade)]"
-                  : "text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
-              )}
-            >
-              <span className="flex items-center gap-3">
-                <Icon
-                  className={cn(
-                    "h-4 w-4 shrink-0",
-                    active ? "text-[var(--color-jade)]" : "text-[var(--color-muted)]"
-                  )}
-                  aria-hidden="true"
-                />
-                <span>{item.label}</span>
-              </span>
-              {showDueBadge && (
-                <span className="tabular-nums rounded-full bg-[var(--color-seal)] px-2 py-0.5 text-xs font-bold text-white">
-                  {summary.dueVocabularyCount}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+      <nav
+        ref={navRef}
+        className="relative flex w-full flex-1 flex-col items-center gap-1"
+      >
+        <span
+          ref={indicatorRef}
+          aria-hidden="true"
+          className="nav-rail-indicator pointer-events-none absolute left-1/2 top-0 h-10 w-10 rounded-2xl bg-[#fffdf8] opacity-0 shadow-[0_6px_16px_rgba(255,255,255,0.16)]"
+          style={{ transform: "translate3d(-50%, 0px, 0)" }}
+        />
 
-        <div className="my-4 lattice-divider" />
-
-        {SECONDARY_NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const active = isActive(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={cn(
-                "flex min-h-[42px] items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors",
-                active
-                  ? "bg-[var(--color-jade-soft)] font-bold text-[var(--color-jade)]"
-                  : "text-[var(--color-muted)] hover:bg-[var(--color-paper-alt)] hover:text-[var(--color-ink)]"
-              )}
-            >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{item.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="border-t border-[var(--color-border)] p-4">
-        <div className="rounded-2xl border border-[var(--color-gold-border)]/35 bg-[var(--color-gold-soft)]/70 p-3.5">
-          <div className="flex items-center justify-between text-xs text-[var(--color-muted)]">
-            <span>Từ đã nhớ</span>
-            <span className="tabular-nums font-bold text-[var(--color-jade)]">
-              {isHydrated ? summary.knownVocabulary : 0}/{summary.totalVocabulary}
-            </span>
-          </div>
-          <div className="mt-1.5 flex items-center justify-between text-xs text-[var(--color-muted)]">
-            <span>Bài hoàn thành</span>
-            <span className="tabular-nums font-bold text-[var(--color-ink)]">
-              {isHydrated ? summary.completedLessons : 0}/{summary.totalLessons}
-            </span>
-          </div>
+        <div className="flex flex-col items-center gap-1">
+          {NAV_ITEMS.map((item) => {
+            const dueCount =
+              item.href === "/review" && isHydrated
+                ? summary.dueVocabularyCount
+                : 0;
+            return renderRailItem(item, dueCount);
+          })}
         </div>
-      </div>
+
+        <div className="mt-auto flex flex-col items-center gap-1 pt-2">
+          <div className="mb-1.5 h-px w-7 bg-white/10" aria-hidden="true" />
+          {SECONDARY_NAV_ITEMS.map((item) => renderRailItem(item))}
+        </div>
+      </nav>
     </aside>
   );
 }

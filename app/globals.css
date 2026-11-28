@@ -1,26 +1,184 @@
 @import "tailwindcss";
+@import "../styles/tokens.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --font-cjk-active: var(--font-noto-tc), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+html[data-zh-font="noto-sans"] {
+  --font-cjk-active: var(--font-noto-tc), "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+}
+
+html[data-zh-font="noto-serif"] {
+  --font-cjk-active: var(--font-noto-serif-tc), "Noto Serif TC", "PMingLiU", serif;
+}
+
+html[data-zh-font="wenkai"] {
+  --font-cjk-active: var(--font-wenkai-tc), "LXGW WenKai TC", "DFKai-SB", "KaiTi", serif;
+}
+
+html[data-zh-font="cactus-serif"] {
+  --font-cjk-active: var(--font-cactus-serif), "Cactus Classical Serif", "Noto Serif TC", "PMingLiU", serif;
+}
+
+html[data-zh-font="chocolate-sans"] {
+  --font-cjk-active: var(--font-chocolate-sans), "Chocolate Classical Sans", "Noto Sans TC", sans-serif;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-ink: var(--color-ink);
+  --color-paper: var(--color-paper);
+  --color-paper-alt: var(--color-paper-alt);
+  --color-card: var(--color-card);
+  --color-jade: var(--color-jade);
+  --color-gold: var(--color-gold);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+
+  --font-sans: var(--font-ui), "Be Vietnam Pro", var(--font-cjk-active), system-ui, -apple-system, sans-serif;
+  --font-heading: var(--font-heading), "Baloo 2", var(--font-ui), "Be Vietnam Pro", var(--font-cjk-active), system-ui, sans-serif;
+  --font-cjk: var(--font-cjk-active);
+  --font-cjk-serif: var(--font-noto-serif-tc), "Noto Serif TC", "PMingLiU", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scrollbar-color: rgba(24, 63, 55, 0.25) transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-ui), "Be Vietnam Pro", var(--font-cjk-active), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading), "Baloo 2", var(--font-ui), "Be Vietnam Pro", var(--font-cjk-active), sans-serif;
+}
+
+::selection {
+  background-color: var(--color-jade-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-gold-border);
+  outline-offset: 2px;
+}
+
+a {
+  text-underline-offset: 3px;
+}
+
+.hanzi {
+  font-family: var(--font-cjk-active);
+  line-height: 1.5;
+  font-feature-settings: "kern";
+}
+
+.hanzi-serif {
+  font-family: var(--font-cjk-active);
+  line-height: 1.4;
+}
+
+.surface-card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-elevated {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-elevated);
+}
+
+.hero-backdrop {
+  background: var(--hero-gradient);
+}
+
+.banner-emerald {
+  background: var(--banner-gradient);
+}
+
+.cta-jade {
+  background: linear-gradient(160deg, #1b594d 0%, #0b3e3a 100%);
+  color: #fffdf8;
+  box-shadow: var(--shadow-cta);
+  transition: transform 180ms var(--ease-scholarly), box-shadow 180ms var(--ease-scholarly);
+}
+
+.cta-jade:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-cta-hover);
+}
+
+.cta-jade:active {
+  transform: scale(0.98);
+}
+
+html.dark .cta-jade,
+html[data-theme="dark"] .cta-jade {
+  background: linear-gradient(160deg, #3b9c69 0%, #267049 100%);
+  color: #ffffff;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.lattice-divider {
+  background-image: linear-gradient(
+    to right,
+    transparent,
+    var(--color-border-strong) 18%,
+    var(--color-border-strong) 82%,
+    transparent
+  );
+  height: 1px;
+}
+
+/* 3D Textbook Cover Card inspired by traditional Taiwanese textbook shelves */
+.book-cover {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 14px 18px 18px 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 22px rgba(24, 63, 55, 0.14);
+  transition: transform 240ms var(--ease-scholarly), box-shadow 240ms var(--ease-scholarly);
+  transform-style: preserve-3d;
+}
+
+.group:hover .book-cover {
+  transform: perspective(760px) rotateY(-4deg) translateY(-3px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 16px 30px rgba(24, 63, 55, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-jade,
+  .book-cover {
+    transition: none;
+  }
+  .group:hover .book-cover,
+  .cta-jade:hover {
+    transform: none;
+  }
 }

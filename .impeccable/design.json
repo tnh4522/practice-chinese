@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T13:17:00.000Z",
+  "title": "Design System: HanziPath",
+  "extensions": {
+    "colorMeta": {
+      "paper": { "role": "neutral", "displayName": "Warm Rice-Paper", "canonical": "#fbf8f0", "tonalRamp": ["#183f37", "#4a6354", "#8a9b90", "#c8cfc6", "#e6dfd2", "#f3efe2", "#fbf8f0", "#fffdf8"] },
+      "primary": { "role": "primary", "displayName": "Deep Jade Forest", "canonical": "#183f37", "tonalRamp": ["#071b17", "#0b3e3a", "#183f37", "#235c4f", "#2e7d4f", "#56a076", "#a8d2ba", "#e3f1ec"] },
+      "jade": { "role": "secondary", "displayName": "Emerald Jade", "canonical": "#2e7d4f", "tonalRamp": ["#0f3621", "#1a5233", "#2e7d4f", "#3f9a55", "#60b675", "#8fd09e", "#c3e8cc", "#e3f1ec"] },
+      "gold": { "role": "tertiary", "displayName": "Imperial Seal Gold", "canonical": "#8a5f0c", "tonalRamp": ["#422b03", "#644306", "#8a5f0c", "#b8955a", "#d9a441", "#e6c57b", "#f3dda8", "#fff8e6"] },
+      "seal": { "role": "semantic", "displayName": "Vermilion Seal", "canonical": "#a32a1f", "tonalRamp": ["#4a110c", "#741c14", "#a32a1f", "#b3402f", "#d06253", "#e29186", "#f2c6c0", "#fbe9e7"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and page headlines in Baloo 2." },
+      "headline": { "displayName": "Headline", "purpose": "Section headers in Baloo 2." },
+      "body": { "displayName": "Body", "purpose": "Vietnamese instructional copy in Be Vietnam Pro." },
+      "hanzi": { "displayName": "Hanzi", "purpose": "Traditional Chinese text bound to --font-cjk-active." }
+    },
+    "shadows": [
+      { "name": "card", "value": "0 2px 8px rgba(24, 63, 55, 0.04), 0 6px 20px rgba(24, 63, 55, 0.03)", "purpose": "Ambient lift for cream paper cards." },
+      { "name": "cta", "value": "0 0 0 1px #b8955a, 0 14px 28px rgba(11, 62, 58, 0.24)", "purpose": "Signature gold hairline + jade shadow on primary CTAs." }
+    ],
+    "motion": [
+      { "name": "ease-scholarly", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Smooth deceleration for CTA hover and 3D book tilt." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Jade CTA",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action button with deep jade gradient and 1px gold hairline ring.",
+      "html": "<button class=\"ds-btn-jade\">Tiếp tục học →</button>",
+      "css": ".ds-btn-jade { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 16px; background: linear-gradient(160deg, #1b594d 0%, #0b3e3a 100%); color: #fffdf8; font-weight: 700; font-size: 15px; cursor: pointer; box-shadow: 0 0 0 1px #b8955a, 0 14px 28px rgba(11, 62, 58, 0.24); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); } .ds-btn-jade:hover { transform: translateY(-2px); }"
+    },
+    {
+      "name": "Gold Filter Track",
+      "kind": "chip",
+      "description": "Warm gold-tinted pill container for TOCFL level and exercise part tabs.",
+      "html": "<div class=\"ds-track\"><button class=\"ds-tab is-active\">Tất cả (15 bài)</button><button class=\"ds-tab\">TOCFL A1</button><button class=\"ds-tab\">TOCFL A2</button></div>",
+      "css": ".ds-track { display: inline-flex; gap: 6px; padding: 6px; border-radius: 16px; border: 1px solid rgba(184, 149, 90, 0.3); background: #fff8e6; } .ds-tab { min-height: 38px; padding: 6px 14px; border: 0; border-radius: 12px; background: transparent; color: #183f37; font-size: 13px; font-weight: 700; cursor: pointer; } .ds-tab.is-active { background: #183f37; color: #fffdf8; }"
+    },
+    {
+      "name": "3D Textbook Lesson Cover",
+      "kind": "card",
+      "refersTo": "card-surface",
+      "description": "Tactile textbook cover with bookmark ribbon and paper-edge spine depth.",
+      "html": "<div class=\"ds-book\"><span class=\"ds-ribbon\"></span><span class=\"ds-tag\">Đương Đại 1 · A1</span><div class=\"ds-title\">Bài 1</div><span class=\"ds-pill\">Sơ cấp A1</span></div>",
+      "css": ".ds-book { position: relative; display: flex; flex-direction: column; justify-content: space-between; width: 220px; height: 176px; padding: 16px; border-radius: 14px 18px 18px 14px; background: linear-gradient(135deg, #237552, #0f3f33); color: #fff; box-shadow: inset 4px 0 0 rgba(255,255,255,0.18), inset -3px 0 0 rgba(255,250,240,0.72), 0 8px 20px rgba(24,63,55,0.14); } .ds-ribbon { position: absolute; right: 14px; top: 0; width: 14px; height: 28px; border-radius: 0 0 3px 3px; background: linear-gradient(180deg, #f3dda8, #c9a352); } .ds-tag { font-size: 10px; font-weight: 700; opacity: 0.9; } .ds-title { font-size: 28px; font-weight: 800; } .ds-pill { align-self: flex-start; padding: 2px 10px; border-radius: 999px; background: #fffdf8; color: #183f37; font-size: 11px; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Jade & Parchment Study Room",
+    "overview": "HanziPath pairs warm scholarly rice-paper surfaces with deep jade-forest ink and measured seal-gold accents, inspired by modern Taiwanese-Vietnamese language academies.",
+    "keyCharacteristics": [
+      "Warm rice-paper ground (#fbf8f0) with elevated cream-white cards (#fffdf8) and jade-tinted hairline borders.",
+      "Fixed left vertical sidebar (256px) on desktop with single-line navigation items, top search header (68px), and bottom tab navigation on mobile.",
+      "Tactile 3D textbook-cover cards with gold bookmark ribbons and subtle page-edge depth.",
+      "Complete dark mode rendered in deep night-jade (#0d1a17) with luminous emerald and warm gold accents."
+    ],
+    "rules": [
+      { "name": "The Restrained Gold Rule", "body": "Gold accents act strictly as hairline framing, bookmark ribbons, and dark-banner CTAs—never as large bright text fills on light paper.", "section": "colors" }
+    ],
+    "dos": [
+      "Do preserve data-zh-font switching and Traditional Chinese legibility (line-height: 1.5) across every Chinese character block.",
+      "Do keep all progress numbers strictly bound to real LocalStorage state via useProgress with tabular-nums.",
+      "Do maintain >= 44px touch targets and visible gold-ring :focus-visible outlines on interactive controls."
+    ],
+    "donts": [
+      "Don't introduce login gates, fabricated leaderboards, or commercial subscription upsells.",
+      "Don't mix Simplified Chinese characters into learning content or UI badges.",
+      "Don't place bright saturated accents over inactive states or omit reduced-motion fallbacks on 3D cover tilts."
+    ]
+  }
+}

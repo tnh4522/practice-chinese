@@ -26,8 +26,8 @@ export const NAV_ITEMS = [
   { href: "/flashcards", label: "Flashcards", icon: Layers },
   { href: "/grammar", label: "Ngữ pháp", icon: GraduationCap },
   { href: "/practice", label: "Luyện nghe", icon: Headphones },
-  { href: "/game", label: "Quiz Game", icon: Gamepad2 },
   { href: "/exercises", label: "Bài tập", icon: ClipboardCheck },
+  { href: "/game", label: "Quiz Game", icon: Gamepad2 },
   { href: "/review", label: "Ôn tập", icon: RotateCcw },
   { href: "/progress", label: "Tiến độ", icon: BarChart3 },
 ] as const;
@@ -145,7 +145,7 @@ export function AppSidebar() {
         aria-current={active ? "page" : undefined}
         className={cn(
           "nav-rail-item group/nav relative z-10 flex h-10 w-10 items-center justify-center rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]",
-          active ? "text-[#141817]" : "text-white/60 hover:text-white"
+          active ? "text-[#183f37]" : "text-[#cbe0d7]/75 hover:text-[#fffdf8]"
         )}
       >
         <Icon
@@ -161,7 +161,7 @@ export function AppSidebar() {
               "tabular-nums absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full px-1 text-[10px] font-bold text-white ring-2",
               active
                 ? "bg-[var(--color-seal)] ring-[#fffdf8]"
-                : "bg-[var(--color-seal)] ring-[#141817]"
+                : "bg-[var(--color-seal)] ring-[#153932]"
             )}
           >
             {badgeCount > 99 ? "99+" : badgeCount}
@@ -170,11 +170,11 @@ export function AppSidebar() {
 
         <span
           role="tooltip"
-          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-white/10 bg-[#141817] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-[#b8955a]/30 bg-[#143730] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(11,35,30,0.32)]"
         >
           <span
             aria-hidden="true"
-            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-white/10 bg-[#141817]"
+            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#b8955a]/30 bg-[#143730]"
           />
           <span>{item.label}</span>
           {badgeCount > 0 && (
@@ -191,29 +191,29 @@ export function AppSidebar() {
     <aside
       aria-label="Điều hướng chính"
       style={{ viewTransitionName: "sidebar-rail" }}
-      className="hidden lg:fixed lg:inset-y-4 lg:left-4 lg:z-30 lg:flex lg:w-[68px] lg:flex-col lg:items-center lg:rounded-[26px] lg:border lg:border-white/10 lg:bg-[#141817] lg:py-3.5 lg:shadow-[0_18px_40px_rgba(11,24,20,0.28)] dark:lg:shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+      className="hidden lg:fixed lg:inset-y-4 lg:left-4 lg:z-30 lg:flex lg:w-[68px] lg:flex-col lg:items-center lg:rounded-[26px] lg:border lg:border-[#b8955a]/25 lg:bg-gradient-to-b lg:from-[#183f37] lg:via-[#13352e] lg:to-[#0b2a26] lg:py-3.5 lg:shadow-[0_18px_40px_rgba(11,62,58,0.28)] dark:lg:border-white/10 dark:lg:from-[#163831] dark:lg:to-[#0c201c] dark:lg:shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
     >
       <Link
         href="/"
         aria-label="HanziPath — Trang chủ"
-        className="nav-rail-item group/nav relative mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--color-gold-border)]/45 bg-gradient-to-br from-[#1b594d] to-[#0b3e3a] text-[#fffdf8] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]"
+        className="nav-rail-item group/nav relative mb-3 flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#e2cf9f]/45 bg-white/10 text-[#f3dda8] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-gold-light)]"
       >
         <span className="hanzi-serif nav-rail-icon text-lg font-bold leading-none">
           漢
         </span>
         <span
           role="tooltip"
-          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-white/10 bg-[#141817] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(0,0,0,0.28)]"
+          className="nav-rail-tooltip absolute left-[calc(100%+14px)] top-1/2 z-50 flex items-center whitespace-nowrap rounded-xl border border-[#b8955a]/30 bg-[#143730] px-3 py-1.5 text-xs font-semibold text-[#fffdf8] shadow-[0_10px_24px_rgba(11,35,30,0.32)]"
         >
           <span
             aria-hidden="true"
-            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-white/10 bg-[#141817]"
+            className="absolute -left-1 top-1/2 h-2 w-2 -translate-y-1/2 rotate-45 border-b border-l border-[#b8955a]/30 bg-[#143730]"
           />
           HanziPath
         </span>
       </Link>
 
-      <div className="mb-2.5 h-px w-7 bg-white/10" aria-hidden="true" />
+      <div className="mb-2.5 h-px w-7 bg-[#e2cf9f]/20" aria-hidden="true" />
 
       <nav
         ref={navRef}
@@ -237,7 +237,7 @@ export function AppSidebar() {
         </div>
 
         <div className="mt-auto flex flex-col items-center gap-1 pt-2">
-          <div className="mb-1.5 h-px w-7 bg-white/10" aria-hidden="true" />
+          <div className="mb-1.5 h-px w-7 bg-[#e2cf9f]/20" aria-hidden="true" />
           {SECONDARY_NAV_ITEMS.map((item) => renderRailItem(item))}
         </div>
       </nav>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -11,6 +11,7 @@ import {
   Eye,
   EyeOff,
   RotateCcw,
+  Save,
   Sparkles,
   XCircle,
 } from "lucide-react";
@@ -23,6 +24,11 @@ import {
 } from "@/features/learning/exercise-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { QUIZ_PASS_SCORE } from "@/lib/constants";
+import {
+  clearExerciseDraft,
+  loadExerciseDraft,
+  saveExerciseDraft,
+} from "@/lib/storage/exercise-draft";
 import { cn } from "@/lib/utils";
 import { AudioButton } from "@/components/audio/AudioButton";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -59,13 +65,41 @@ export function LessonExerciseWorksheet({
   const [onlyWrong, setOnlyWrong] = useState(false);
   const [manualOverrides, setManualOverrides] = useState<Record<string, boolean>>({});
   const [showPassageTranslation, setShowPassageTranslation] = useState(false);
+  const [draftRestored, setDraftRestored] = useState(false);
 
   const startedAtRef = useRef<number | null>(null);
   const answerKeyRef = useRef<HTMLDivElement | null>(null);
+  const draftHydratedRef = useRef(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     startedAtRef.current = Date.now();
-  }, [exerciseSet.id]);
+    draftHydratedRef.current = false;
+
+    const draft = loadExerciseDraft(exerciseSet.lessonId);
+    queueMicrotask(() => {
+      if (draft) {
+        setAnswers(draft.answers);
+        setOrderSelections(draft.orderSelections);
+        setManualOverrides(draft.manualOverrides);
+        setSubmitted(draft.submitted);
+        setDraftRestored(
+          Object.values(draft.answers).some((v) => v.trim().length > 0) ||
+            draft.submitted
+        );
+      }
+      draftHydratedRef.current = true;
+    });
+  }, [exerciseSet.id, exerciseSet.lessonId]);
+
+  useEffect(() => {
+    if (!draftHydratedRef.current) return;
+    saveExerciseDraft(exerciseSet.lessonId, {
+      answers,
+      orderSelections,
+      manualOverrides,
+      submitted,
+    });
+  }, [answers, exerciseSet.lessonId, manualOverrides, orderSelections, submitted]);
 
   const totalQuestions = useMemo(
     () => countExerciseQuestions(exerciseSet),
@@ -167,12 +201,14 @@ export function LessonExerciseWorksheet({
   };
 
   const handleReset = () => {
+    clearExerciseDraft(exerciseSet.lessonId);
     setAnswers({});
     setOrderSelections({});
     setManualOverrides({});
     setSubmitted(false);
     setOnlyWrong(false);
     setShowPassageTranslation(false);
+    setDraftRestored(false);
     startedAtRef.current = Date.now();
   };
 
@@ -202,6 +238,26 @@ export function LessonExerciseWorksheet({
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
+          {answeredCount > 0 && (
+            <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-jade-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-jade)]">
+              <Save className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>
+                {draftRestored ? "Đã khôi phục bài làm" : "Đã tự động lưu"}
+              </span>
+            </span>
+          )}
+
+          {answeredCount > 0 && !submitted && (
+            <button
+              type="button"
+              onClick={handleReset}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-medium text-[var(--color-muted)] hover:border-[var(--color-seal)] hover:text-[var(--color-seal)]"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Làm lại</span>
+            </button>
+          )}
+
           <button
             type="button"
             onClick={() => setShowPinyin((prev) => !prev)}

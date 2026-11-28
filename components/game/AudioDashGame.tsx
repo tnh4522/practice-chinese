@@ -7,7 +7,9 @@ import {
   CheckCircle2,
   Flame,
   Heart,
+  Music,
   Volume2,
+  VolumeX,
   XCircle,
 } from "lucide-react";
 import {
@@ -15,6 +17,7 @@ import {
   calculatePointsForAnswer,
   generateAudioDashQuestions,
 } from "@/features/learning/game-engine";
+import { playGameSfx, startGameBgm } from "@/lib/audio/game-sound-engine";
 import { useAudio } from "@/hooks/useAudio";
 import { useProgress } from "@/hooks/useProgress";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -52,6 +55,7 @@ export function AudioDashGame({
   const [finished, setFinished] = useState(false);
   const [isNewRecord, setIsNewRecord] = useState(false);
   const [finalDuration, setFinalDuration] = useState(0);
+  const [bgmEnabled, setBgmEnabled] = useState(true);
 
   const startTimeRef = useRef<number | null>(null);
   const recordedRef = useRef(false);
@@ -59,6 +63,12 @@ export function AudioDashGame({
   useEffect(() => {
     startTimeRef.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (finished || !bgmEnabled || !settings.audioEnabled) return;
+    const bgm = startGameBgm();
+    return () => bgm.stop();
+  }, [bgmEnabled, finished, settings.audioEnabled]);
 
   const currentQuestion = questions[index];
 
@@ -110,13 +120,18 @@ export function AudioDashGame({
 
       if (isCorrect) {
         setCorrectCount((c) => c + 1);
+        playGameSfx("correct");
+        if (settings.audioEnabled) {
+          void play(currentQuestion.speechText, currentQuestion.promptAudioSrc);
+        }
       } else {
         setLives((l) => l - 1);
+        playGameSfx("wrong");
       }
 
       rateVocabulary(currentQuestion.vocabularyId, isCorrect ? "known" : "again");
     },
-    [combo, currentQuestion, finished, rateVocabulary, selectedOptionId]
+    [combo, currentQuestion, finished, play, rateVocabulary, selectedOptionId, settings.audioEnabled]
   );
 
   const handleNext = useCallback(() => {
@@ -202,14 +217,31 @@ export function AudioDashGame({
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="surface-card rounded-3xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onExit}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)]"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Thoát
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onExit}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Thoát
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBgmEnabled((v) => !v)}
+              aria-label={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+              title={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] px-2.5 text-xs font-semibold text-[var(--color-muted)] transition-colors hover:border-[var(--color-jade)] hover:text-[var(--color-ink)]"
+            >
+              {bgmEnabled ? (
+                <Music className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{bgmEnabled ? "Nhạc nền" : "Đã tắt"}</span>
+            </button>
+          </div>
 
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1" aria-label={`Còn ${lives} tim`}>

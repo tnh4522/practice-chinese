@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, Check, Flame, RotateCcw, Timer } from "lucide-react";
+import { ArrowLeft, Check, Flame, Music, RotateCcw, Timer, VolumeX } from "lucide-react";
 import { generatePairMatchBoard } from "@/features/learning/game-engine";
+import { playGameSfx, startGameBgm } from "@/lib/audio/game-sound-engine";
 import { useAudio } from "@/hooks/useAudio";
 import { useProgress } from "@/hooks/useProgress";
 import { GameResultCard } from "./GameResultCard";
@@ -36,6 +37,7 @@ export function PairMatchGame({
   const [finished, setFinished] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
   const [isNewRecord, setIsNewRecord] = useState(false);
+  const [bgmEnabled, setBgmEnabled] = useState(true);
 
   const mismatchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const recordedRef = useRef(false);
@@ -54,6 +56,12 @@ export function PairMatchGame({
       if (mismatchTimerRef.current) clearTimeout(mismatchTimerRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    if (finished || !bgmEnabled || !settings.audioEnabled) return;
+    const bgm = startGameBgm();
+    return () => bgm.stop();
+  }, [bgmEnabled, finished, settings.audioEnabled]);
 
   const resetBoard = useCallback(
     (nextPairCount: 6 | 8 = pairCount) => {
@@ -87,6 +95,7 @@ export function PairMatchGame({
 
     if (selectedIds.length === 0) {
       setSelectedIds([card.id]);
+      playGameSfx("select");
       if (card.kind === "hanzi" && settings.audioEnabled) {
         void play(card.speechText, card.audioSrc);
       }
@@ -99,6 +108,7 @@ export function PairMatchGame({
     // If user clicked another card of the same kind, switch selection
     if (firstCard.kind === card.kind) {
       setSelectedIds([card.id]);
+      playGameSfx("select");
       if (card.kind === "hanzi" && settings.audioEnabled) {
         void play(card.speechText, card.audioSrc);
       }
@@ -116,6 +126,7 @@ export function PairMatchGame({
       setCombo(nextCombo);
       setMaxCombo(nextMaxCombo);
 
+      playGameSfx("correct");
       if (settings.audioEnabled) {
         void play(card.speechText, card.audioSrc);
       }
@@ -123,6 +134,7 @@ export function PairMatchGame({
 
       if (nextMatched.size >= pairCount && !recordedRef.current) {
         recordedRef.current = true;
+        playGameSfx("victory");
         const duration = Math.max(1, elapsedSeconds);
         const computedScore = Math.max(
           100,
@@ -141,6 +153,7 @@ export function PairMatchGame({
         setFinished(true);
       }
     } else {
+      playGameSfx("wrong");
       const nextMistakes = mistakes + 1;
       setMistakes(nextMistakes);
       setCombo(0);
@@ -204,6 +217,21 @@ export function PairMatchGame({
               </button>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => setBgmEnabled((v) => !v)}
+            aria-label={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+            title={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] px-2.5 text-xs font-semibold text-[var(--color-muted)] transition-colors hover:border-[var(--color-jade)] hover:text-[var(--color-ink)]"
+          >
+            {bgmEnabled ? (
+              <Music className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+            )}
+            <span className="hidden sm:inline">{bgmEnabled ? "Nhạc nền" : "Đã tắt"}</span>
+          </button>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 text-sm">

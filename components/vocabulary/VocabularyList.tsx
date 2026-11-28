@@ -11,7 +11,7 @@ import { VocabularyCard } from "./VocabularyCard";
 import { VocabularyFilters } from "./VocabularyFilters";
 import type { TocflLevel, VocabularyStatus } from "@/types";
 
-const VOCABULARY_PAGE_SIZE = 12;
+const VOCABULARY_PAGE_SIZE = 9;
 
 function VocabularyListInner({
   initialQuery,

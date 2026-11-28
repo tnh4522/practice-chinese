@@ -19,13 +19,17 @@ import {
 import { ALL_GRAMMAR, ALL_LESSONS, ALL_VOCABULARY } from "@/data";
 import { cn, formatStudyDuration } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
+import { Pagination } from "@/components/common/Pagination";
 import { ProgressBar } from "@/components/common/ProgressBar";
 import { StudyActivity } from "@/components/progress/StudyActivity";
 import type { TocflLevel } from "@/types";
 
+const SHELF_PAGE_SIZE = 8;
+
 export function DashboardView() {
   const { progress, settings, summary, isHydrated } = useProgress();
   const [shelfFilter, setShelfFilter] = useState<"ALL" | TocflLevel>("ALL");
+  const [shelfPage, setShelfPage] = useState(1);
 
   const goalSeconds = settings.dailyGoalMinutes * 60;
   const recommended = summary.recommendedLesson;
@@ -34,6 +38,13 @@ export function DashboardView() {
     if (shelfFilter === "ALL") return ALL_LESSONS;
     return ALL_LESSONS.filter((lesson) => lesson.level === shelfFilter);
   }, [shelfFilter]);
+
+  const shelfTotalPages = Math.max(1, Math.ceil(visibleLessons.length / SHELF_PAGE_SIZE));
+  const safeShelfPage = Math.min(shelfPage, shelfTotalPages);
+  const paginatedLessons = useMemo(() => {
+    const start = (safeShelfPage - 1) * SHELF_PAGE_SIZE;
+    return visibleLessons.slice(start, start + SHELF_PAGE_SIZE);
+  }, [visibleLessons, safeShelfPage]);
 
   const activeLevelStats =
     shelfFilter === "ALL"
@@ -476,7 +487,10 @@ export function DashboardView() {
                   <button
                     key={lvl}
                     type="button"
-                    onClick={() => setShelfFilter(lvl)}
+                    onClick={() => {
+                      setShelfFilter(lvl);
+                      setShelfPage(1);
+                    }}
                     className={cn(
                       "min-h-[38px] whitespace-nowrap rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors sm:text-sm",
                       active
@@ -526,7 +540,7 @@ export function DashboardView() {
 
           {/* 3D Textbook Cards Grid */}
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {visibleLessons.map((lesson) => {
+            {paginatedLessons.map((lesson) => {
               const lessonState = isHydrated
                 ? progress.lessons[lesson.id]
                 : undefined;
@@ -632,6 +646,16 @@ export function DashboardView() {
               );
             })}
           </div>
+
+          <Pagination
+            currentPage={safeShelfPage}
+            totalPages={shelfTotalPages}
+            totalItems={visibleLessons.length}
+            pageSize={SHELF_PAGE_SIZE}
+            onPageChange={setShelfPage}
+            itemLabel="bài học"
+            scrollToTop={false}
+          />
         </section>
 
         {/* 5. Dark Jade Banner — Spaced Repetition & Local Backup */}

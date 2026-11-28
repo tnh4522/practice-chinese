@@ -11,6 +11,7 @@ interface PaginationProps {
   pageSize: number;
   onPageChange: (page: number) => void;
   itemLabel?: string;
+  scrollToTop?: boolean;
 }
 
 function getPageNumbers(current: number, total: number): Array<number | "ellipsis"> {
@@ -46,6 +47,7 @@ export function Pagination({
   pageSize,
   onPageChange,
   itemLabel = "mục",
+  scrollToTop = true,
 }: PaginationProps) {
   if (totalPages <= 1) return null;
 
@@ -56,7 +58,7 @@ export function Pagination({
   const handleChange = (page: number) => {
     if (page < 1 || page > totalPages || page === currentPage) return;
     onPageChange(page);
-    if (typeof window !== "undefined") {
+    if (scrollToTop && typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   };

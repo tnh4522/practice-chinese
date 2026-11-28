@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowLeft, CheckCircle2, Flame, Heart, Timer, Volume2, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Flame, Heart, Music, Timer, Volume2, VolumeX, XCircle } from "lucide-react";
 import {
   calculateComboMultiplier,
   calculatePointsForAnswer,
   generateSpeedSprintQuestions,
 } from "@/features/learning/game-engine";
+import { playGameSfx, startGameBgm } from "@/lib/audio/game-sound-engine";
 import { useAudio } from "@/hooks/useAudio";
 import { useProgress } from "@/hooks/useProgress";
 import { GameResultCard } from "./GameResultCard";
@@ -43,6 +44,7 @@ export function SpeedSprintGame({
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [isNewRecord, setIsNewRecord] = useState(false);
+  const [bgmEnabled, setBgmEnabled] = useState(true);
 
   const recordedRef = useRef(false);
   const advanceTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -94,6 +96,12 @@ export function SpeedSprintGame({
     };
   }, []);
 
+  useEffect(() => {
+    if (finished || !bgmEnabled || !settings.audioEnabled) return;
+    const bgm = startGameBgm();
+    return () => bgm.stop();
+  }, [bgmEnabled, finished, settings.audioEnabled]);
+
   const handleSelectOption = useCallback(
     (optionId: string) => {
       if (finished || selectedOptionId !== null || !currentQuestion) return;
@@ -114,14 +122,20 @@ export function SpeedSprintGame({
       setScore(nextScore);
       if (isCorrect) {
         setCorrectCount((c) => c + 1);
+        playGameSfx("correct");
+        if (settings.audioEnabled) {
+          void play(currentQuestion.speechText, currentQuestion.promptAudioSrc);
+        }
       } else {
         setLives(nextLives);
+        playGameSfx("wrong");
       }
 
       rateVocabulary(currentQuestion.vocabularyId, isCorrect ? "known" : "again");
 
       advanceTimerRef.current = setTimeout(() => {
         if (nextLives <= 0) {
+          playGameSfx("victory");
           finishGame(
             nextScore,
             nextMaxCombo,
@@ -139,7 +153,7 @@ export function SpeedSprintGame({
         }
         setIndex((i) => i + 1);
         setSelectedOptionId(null);
-      }, 450);
+      }, isCorrect ? 950 : 600);
     },
     [
       attemptedCount,
@@ -150,11 +164,13 @@ export function SpeedSprintGame({
       index,
       lives,
       maxCombo,
+      play,
       pool,
       questions.length,
       rateVocabulary,
       score,
       selectedOptionId,
+      settings.audioEnabled,
       timeLeft,
     ]
   );
@@ -223,14 +239,31 @@ export function SpeedSprintGame({
       {/* Top HUD */}
       <div className="surface-card rounded-3xl p-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onExit}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)]"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            Thoát
-          </button>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onExit}
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-2.5 text-sm font-semibold text-[var(--color-muted)] transition-colors hover:bg-[var(--color-paper)] hover:text-[var(--color-ink)]"
+            >
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              Thoát
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setBgmEnabled((v) => !v)}
+              aria-label={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+              title={bgmEnabled ? "Tắt nhạc nền" : "Bật nhạc nền"}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] px-2.5 text-xs font-semibold text-[var(--color-muted)] transition-colors hover:border-[var(--color-jade)] hover:text-[var(--color-ink)]"
+            >
+              {bgmEnabled ? (
+                <Music className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+              ) : (
+                <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span className="hidden sm:inline">{bgmEnabled ? "Nhạc nền" : "Đã tắt"}</span>
+            </button>
+          </div>
 
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-1" aria-label={`Còn ${lives} tim`}>

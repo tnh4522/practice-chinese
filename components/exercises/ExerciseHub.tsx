@@ -13,6 +13,7 @@ import { ALL_LESSON_EXERCISES } from "@/data";
 import { countExerciseQuestions } from "@/features/learning/exercise-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { QUIZ_PASS_SCORE } from "@/lib/constants";
+import { countDraftAnswered, loadExerciseDraft } from "@/lib/storage/exercise-draft";
 import { cn } from "@/lib/utils";
 import { Pagination } from "@/components/common/Pagination";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -21,7 +22,7 @@ import type { TocflLevel } from "@/types";
 const EXERCISE_PAGE_SIZE = 6;
 
 export function ExerciseHub() {
-  const { progress } = useProgress();
+  const { progress, isHydrated } = useProgress();
   const [levelFilter, setLevelFilter] = useState<"ALL" | TocflLevel>("ALL");
   const [page, setPage] = useState(1);
 
@@ -79,7 +80,7 @@ export function ExerciseHub() {
             </h2>
             <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
               Mỗi bài gồm đầy đủ 5 dạng đề chuẩn: Từ vựng & Pinyin, Điền từ vào chỗ trống,
-              Sắp xếp câu, Dịch thuật hai chiều và Đọc hiểu đoạn văn — tự làm trực tiếp và chấm điểm kèm đáp án giải thích chi tiết.
+              Sắp xếp câu, Dịch thuật hai chiều và Đọc hiểu đoạn văn.
             </p>
           </div>
 
@@ -140,6 +141,8 @@ export function ExerciseHub() {
           const exProgress = progress.exercises?.[exSet.lessonId];
           const questionCount = countExerciseQuestions(exSet);
           const passed = Boolean(exProgress?.completed);
+          const draft = isHydrated ? loadExerciseDraft(exSet.lessonId) : null;
+          const draftCount = draft && !draft.submitted ? countDraftAnswered(draft) : 0;
 
           return (
             <div
@@ -160,7 +163,11 @@ export function ExerciseHub() {
                     </p>
                   </div>
 
-                  {passed ? (
+                  {draftCount > 0 ? (
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-gold-soft)] px-2.5 py-1 text-xs font-bold text-[var(--color-gold)]">
+                      Đang làm · {draftCount}/{questionCount}
+                    </span>
+                  ) : passed ? (
                     <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-jade-soft)] px-2.5 py-1 text-xs font-bold text-[var(--color-jade)]">
                       <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                       Đã đạt
@@ -220,7 +227,13 @@ export function ExerciseHub() {
                     href={`/exercises/${exSet.lessonId}`}
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs font-bold text-white hover:bg-[var(--color-primary-dark)]"
                   >
-                    <span>{exProgress ? "Làm lại bài tập" : "Làm bài tập"}</span>
+                    <span>
+                      {draftCount > 0
+                        ? "Tiếp tục làm"
+                        : exProgress
+                          ? "Làm lại bài tập"
+                          : "Làm bài tập"}
+                    </span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </div>

@@ -291,22 +291,35 @@ export function SpeakingStudio() {
     <div className="space-y-6">
       {/* Header Banner & Web Speech API Config */}
       <section className="surface-card rounded-3xl p-4 sm:p-6">
-        <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-border)]/40 bg-[var(--color-gold-soft)] px-3 py-1 text-xs font-bold text-[var(--color-gold)]">
-            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Web Speech API</span>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-border)]/40 bg-[var(--color-gold-soft)] px-3 py-1 text-xs font-bold text-[var(--color-gold)]">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Web Speech API</span>
+            </div>
+            <h2 className="font-heading text-2xl font-extrabold text-[var(--color-ink)]">
+              Luyện đọc tiếng Trung Phồn thể
+            </h2>
+            <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
+              Nghe phát âm mẫu Đài Loan, bấm micro để đọc thành tiếng và xem chữ Hán nhận diện theo thời gian thực ngay trên trình duyệt.
+            </p>
           </div>
-          <h2 className="font-heading text-2xl font-extrabold text-[var(--color-ink)]">
-            Luyện đọc tiếng Trung Phồn thể
-          </h2>
-          <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
-            Nghe phát âm mẫu Đài Loan, bấm micro để đọc thành tiếng và xem chữ Hán nhận diện theo thời gian thực ngay trên trình duyệt.
-          </p>
+
+          <div className="hidden shrink-0 items-center lg:flex">
+            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] px-4 py-2.5 text-center">
+              <div className="tabular-nums text-lg font-extrabold text-[var(--color-jade)]">
+                {practiceStats.passed}/{practiceStats.attempts}
+              </div>
+              <div className="text-[11px] font-medium text-[var(--color-muted)]">
+                Lượt đạt (≥70%)
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Stats + Dialect Selector on one shared row */}
+        {/* Dialect Selector (+ mobile-only compact stats on the same row) */}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-3 sm:p-4">
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5">
+          <div className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 lg:hidden">
             <span className="tabular-nums text-base font-extrabold text-[var(--color-jade)]">
               {practiceStats.passed}/{practiceStats.attempts}
             </span>
@@ -315,10 +328,10 @@ export function SpeakingStudio() {
             </span>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <span className="hidden items-center gap-1 text-xs font-bold text-[var(--color-ink)] sm:inline-flex">
+          <div className="flex items-center gap-2">
+            <span className="hidden items-center gap-1.5 text-xs font-bold text-[var(--color-ink)] sm:inline-flex">
               <Globe className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
-              Nhận diện:
+              Ngôn ngữ nhận diện:
             </span>
             <div className="inline-flex rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] p-0.5">
               {SPEECH_LANG_OPTIONS.map((option) => {

@@ -194,14 +194,14 @@ export function SpeedSprintGame({
           e.preventDefault();
           handleSelectOption(opt.id);
         }
-      } else if (e.code === "Space") {
+      } else if (e.code === "Space" && mode !== "hanzi_meaning") {
         e.preventDefault();
         void play(currentQuestion.speechText, currentQuestion.promptAudioSrc);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [currentQuestion, finished, handleSelectOption, play]);
+  }, [currentQuestion, finished, handleSelectOption, mode, play]);
 
   const handleRestart = () => {
     if (advanceTimerRef.current) clearTimeout(advanceTimerRef.current);
@@ -343,17 +343,19 @@ export function SpeedSprintGame({
           <span className="rounded-lg bg-[var(--color-jade-soft)] px-2.5 py-1 text-xs font-bold text-[var(--color-jade)]">
             Câu {index + 1} · {scopeLabel}
           </span>
-          <button
-            type="button"
-            onClick={() =>
-              void play(currentQuestion.speechText, currentQuestion.promptAudioSrc)
-            }
-            aria-label="Nghe phát âm từ vựng"
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3 text-xs font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)]"
-          >
-            <Volume2 className="h-4 w-4 text-[var(--color-jade)]" aria-hidden="true" />
-            Nghe (Space)
-          </button>
+          {mode !== "hanzi_meaning" && (
+            <button
+              type="button"
+              onClick={() =>
+                void play(currentQuestion.speechText, currentQuestion.promptAudioSrc)
+              }
+              aria-label="Nghe phát âm từ vựng"
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3 text-xs font-semibold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)]"
+            >
+              <Volume2 className="h-4 w-4 text-[var(--color-jade)]" aria-hidden="true" />
+              Nghe (Space)
+            </button>
+          )}
         </div>
 
         <div className="my-6 text-center">
@@ -429,8 +431,14 @@ export function SpeedSprintGame({
 
         <p className="mt-4 text-center text-xs text-[var(--color-muted)]">
           Mẹo: Dùng phím <kbd className="rounded border px-1.5 py-0.5">1</kbd>–
-          <kbd className="rounded border px-1.5 py-0.5">4</kbd> để chọn nhanh,{" "}
-          <kbd className="rounded border px-1.5 py-0.5">Space</kbd> để nghe lại.
+          <kbd className="rounded border px-1.5 py-0.5">4</kbd> để chọn nhanh
+          {mode !== "hanzi_meaning" ? (
+            <>
+              , <kbd className="rounded border px-1.5 py-0.5">Space</kbd> để nghe lại.
+            </>
+          ) : (
+            "."
+          )}
         </p>
       </div>
     </div>

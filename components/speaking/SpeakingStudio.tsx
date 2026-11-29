@@ -17,6 +17,7 @@ import { ALL_LESSONS } from "@/data";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "@/components/audio/AudioButton";
+import { CustomSelect } from "@/components/common/CustomSelect";
 import {
   evaluateSpokenReading,
   getSpeakingPrompts,
@@ -377,26 +378,29 @@ export function SpeakingStudio() {
             <label htmlFor="speaking-scope-select" className="text-xs font-bold text-[var(--color-muted)]">
               Phạm vi:
             </label>
-            <select
+            <CustomSelect
               id="speaking-scope-select"
+              ariaLabel="Phạm vi luyện nói"
               value={scope}
-              onChange={(e) => {
-                setScope(e.target.value);
+              onChange={(nextScope) => {
+                setScope(nextScope);
                 setCurrentIndex(0);
                 setEvaluation(null);
                 setLiveTranscript("");
               }}
-              className="min-h-[40px] rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-xs font-semibold text-[var(--color-ink)] focus:border-[var(--color-jade)] focus:outline-none sm:text-sm"
-            >
-              <option value="ALL">Tất cả 15 bài Đương Đại 1</option>
-              <option value="A1">TOCFL A1 (Bài 1–7)</option>
-              <option value="A2">TOCFL A2 (Bài 8–15)</option>
-              {ALL_LESSONS.map((lesson) => (
-                <option key={lesson.id} value={lesson.id}>
-                  {lesson.title}
-                </option>
-              ))}
-            </select>
+              options={[
+                { value: "ALL", label: "Tất cả 15 bài Đương Đại 1" },
+                { value: "A1", label: "TOCFL A1 (Bài 1–7)" },
+                { value: "A2", label: "TOCFL A2 (Bài 8–15)" },
+                ...ALL_LESSONS.map((lesson) => ({
+                  value: lesson.id,
+                  label: lesson.title,
+                })),
+              ]}
+              className="w-full sm:w-auto sm:min-w-[230px]"
+              triggerClassName="min-h-[40px] text-xs font-semibold sm:text-sm"
+              menuClassName="sm:min-w-[290px]"
+            />
 
             <button
               type="button"

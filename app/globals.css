@@ -321,11 +321,28 @@ html[data-theme="dark"] .cta-jade {
   animation: selectMenuIn 160ms var(--ease-scholarly) both;
 }
 
+@keyframes mobileMenuIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mobile-menu-panel {
+  transform-origin: bottom right;
+  animation: mobileMenuIn 180ms var(--ease-scholarly) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .custom-select-menu {
+  .custom-select-menu,
+  .mobile-menu-panel {
     animation: pageFade 140ms ease both;
   }
   ::view-transition-old(*),

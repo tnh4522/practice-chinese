@@ -7,7 +7,6 @@ import {
   BarChart3,
   BookOpen,
   ClipboardCheck,
-  Database,
   Gamepad2,
   GraduationCap,
   Headphones,
@@ -45,7 +44,6 @@ export const NAV_ITEMS = [
 
 export const SECONDARY_NAV_ITEMS = [
   { href: "/settings", label: "Cài đặt", icon: Settings },
-  { href: "/backup", label: "Sao lưu", icon: Database },
   { href: "/about", label: "Giới thiệu", icon: Info },
 ] as const;
 

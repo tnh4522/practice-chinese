@@ -75,7 +75,7 @@ export default function AboutPage() {
             Làm bài kiểm tra & nghe MP3
           </Link>
           <Link
-            href="/backup"
+            href="/settings"
             className="inline-flex min-h-[44px] items-center rounded-2xl border border-white/25 bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/15"
           >
             Sao lưu dữ liệu JSON

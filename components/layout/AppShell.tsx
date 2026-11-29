@@ -24,7 +24,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        <main className="flex-1 pb-20 lg:pb-6">
+        <main className="flex-1 pb-24 lg:pb-6">
           <ViewTransition
             key={pathname}
             enter="page-crossfade"

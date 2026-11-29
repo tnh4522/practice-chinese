@@ -80,7 +80,7 @@ export function AppFooter() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/backup" className="hover:text-white">
+                  <Link href="/settings" className="hover:text-white">
                     Xuất / Nhập sao lưu JSON
                   </Link>
                 </li>

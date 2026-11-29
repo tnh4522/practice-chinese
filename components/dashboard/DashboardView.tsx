@@ -12,7 +12,6 @@ import {
   GraduationCap,
   Headphones,
   Layers,
-  Mic,
   RotateCcw,
   Sparkles,
   Volume2,
@@ -88,31 +87,31 @@ export function DashboardView() {
           className="pointer-events-none absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(217,164,65,0.10)_0%,transparent_70%)]"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            <div className="space-y-5 lg:col-span-7">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-border)]/50 bg-[var(--color-gold-soft)] px-3.5 py-1.5 text-xs font-semibold text-[var(--color-ink)]">
+        <div className="relative mx-auto max-w-6xl px-4 py-7 sm:px-6 sm:py-12 lg:px-8 lg:py-14">
+          <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
+            <div className="space-y-4 sm:space-y-5 lg:col-span-7">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-border)]/50 bg-[var(--color-gold-soft)] px-3 py-1 text-[11px] font-semibold text-[var(--color-ink)] sm:px-3.5 sm:py-1.5 sm:text-xs">
                 <span className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-[var(--color-ink)] font-serif text-[11px] font-bold text-[#fffdf8]">
                   繁
                 </span>
                 <span>Phồn thể Đài Loan · Giáo trình Đương Đại 1 (TOCFL A1–A2)</span>
               </div>
 
-              <h1 className="font-heading text-4xl font-extrabold leading-[1.1] tracking-tight text-[var(--color-ink)] sm:text-5xl lg:text-[54px]">
+              <h1 className="font-heading text-3xl font-extrabold leading-[1.12] tracking-tight text-[var(--color-ink)] sm:text-5xl lg:text-[54px]">
                 Từ một chữ Hán,{" "}
                 <span className="text-[var(--color-jade)]">
                   làm chủ tiếng Trung Phồn thể.
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
+              <p className="max-w-xl text-sm leading-relaxed text-[var(--color-muted)] sm:text-lg">
                 Tự học 15 bài Giáo trình Đương Đại 1 với từ vựng Phồn thể, thẻ ghi nhớ Flashcard, ngữ pháp tiếng Việt, audio MP3 chuẩn Đài Loan và bài tập tự chấm điểm.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1 sm:gap-3">
                 <Link
                   href={`/practice/${recommended.id}`}
-                  className="cta-jade inline-flex min-h-[52px] items-center gap-2.5 rounded-2xl px-6 py-3 text-base font-bold"
+                  className="cta-jade inline-flex min-h-[46px] items-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-bold sm:min-h-[52px] sm:gap-2.5 sm:px-6 sm:py-3 sm:text-base"
                 >
                   <span>Tiếp tục: {recommended.title.split(":")[0]}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -120,7 +119,7 @@ export function DashboardView() {
 
                 <Link
                   href="/exercises"
-                  className="inline-flex min-h-[52px] items-center gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-5 py-3 text-sm font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)] hover:bg-[var(--color-paper-alt)]"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 py-2.5 text-sm font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)] hover:bg-[var(--color-paper-alt)] sm:min-h-[52px] sm:px-5 sm:py-3"
                 >
                   <ClipboardCheck className="h-4 w-4 text-[var(--color-jade)]" aria-hidden="true" />
                   <span>Làm bài tập 5 dạng</span>
@@ -128,7 +127,7 @@ export function DashboardView() {
 
                 <Link
                   href="/flashcards"
-                  className="inline-flex min-h-[48px] items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold text-[var(--color-jade)] hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-2xl border border-transparent px-3 py-2 text-sm font-bold text-[var(--color-jade)] hover:bg-[var(--color-jade-soft)]/50"
                 >
                   <Layers className="h-4 w-4" aria-hidden="true" />
                   <span>Mở Flashcards</span>
@@ -680,7 +679,7 @@ export function DashboardView() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
             <Link
-              href="/backup"
+              href="/settings"
               className="inline-flex min-h-[48px] items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-white/15"
             >
               <Database className="h-4 w-4" aria-hidden="true" />

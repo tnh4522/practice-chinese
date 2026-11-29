@@ -19,7 +19,7 @@ export function PageContainer({
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8",
+        "mx-auto w-full max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 lg:px-8 lg:py-8",
         className
       )}
     >
@@ -29,7 +29,7 @@ export function PageContainer({
           {actions}
         </div>
       )}
-      <div className="space-y-7">{children}</div>
+      <div className="space-y-5 sm:space-y-7">{children}</div>
     </div>
   );
 }

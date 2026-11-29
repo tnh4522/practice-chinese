@@ -102,7 +102,7 @@ export function AudioSettings() {
         <div>
           <p className="font-medium text-[var(--color-ink)]">Bật âm thanh phát âm</p>
           <p className="text-sm text-[var(--color-muted)]">
-            Cho phép phát MP3 và giọng đọc tiếng Trung phồn thể (zh-TW).
+            Cho phép phát MP3 và giọng đọc tiếng Trung phồn thể.
           </p>
         </div>
         <button
@@ -210,7 +210,7 @@ export function AudioSettings() {
           </div>
           <AudioButton
             text="你好，我在台灣學中文。"
-            label="Nghe thử zh-TW"
+            label="Nghe thử"
           />
         </div>
       </div>

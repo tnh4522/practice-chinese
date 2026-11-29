@@ -101,7 +101,7 @@ export function VocabularyDetail({ item }: VocabularyDetailProps) {
           <AudioButton
             text={item.traditional}
             audioSrc={item.audioSrc}
-            label="Phát âm chuẩn (zh-TW)"
+            label="Phát âm chuẩn"
           />
         </div>
 

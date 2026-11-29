@@ -482,7 +482,7 @@ export function SpeakingStudio() {
                 <div>
                   <AudioButton
                     text={customTarget.trim()}
-                    label="Nghe đọc mẫu (zh-TW)"
+                    label="Nghe đọc mẫu"
                   />
                 </div>
               )}

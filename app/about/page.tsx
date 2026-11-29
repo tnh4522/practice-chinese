@@ -45,10 +45,10 @@ export default function AboutPage() {
             <Volume2 className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2 className="font-heading text-lg font-bold text-[var(--color-ink)]">
-            Audio SGK & Web Speech zh-TW
+            Audio SGK & Web Speech
           </h2>
           <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-            Kết hợp tệp nghe MP3 từ thư mục Sách giáo trình (SGK) Đương Đại 1 và trình đọc giọng nói Web Speech API (ưu tiên giọng Đài Loan zh-TW).
+            Kết hợp tệp nghe MP3 từ thư mục Sách giáo trình (SGK) Đương Đại 1 và trình đọc giọng nói Web Speech API (ưu tiên giọng Đài Loan).
           </p>
         </div>
       </div>

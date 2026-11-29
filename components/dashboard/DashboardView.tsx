@@ -285,7 +285,6 @@ export function DashboardView() {
                     <span>Đương Đại 1 · Bài 1</span>
                     <span className="inline-flex items-center gap-1 rounded-full bg-[var(--color-jade-soft)] px-2 py-0.5 font-semibold text-[var(--color-jade)]">
                       <Volume2 className="h-3 w-3" aria-hidden="true" />
-                      zh-TW
                     </span>
                   </div>
                   <p className="hanzi mt-2 text-lg font-bold text-[var(--color-ink)]">

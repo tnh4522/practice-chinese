@@ -41,7 +41,7 @@ const MODE_CARDS: ModeCardMeta[] = [
   {
     mode: "audio_dash",
     title: "Nghe & Bắt chữ",
-    subtitle: "10 câu · Audio zh-TW",
+    subtitle: "10 câu · Audio",
     description:
       "Tự động phát âm tiếng Trung Đài Loan, nghe và chọn đúng mặt chữ Phồn thể tương ứng.",
     badge: "Luyện nghe",

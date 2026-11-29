@@ -33,7 +33,7 @@ export function MultipleChoiceQuestion({
             <AudioButton
               text={question.promptSpeechText ?? ""}
               audioSrc={question.promptAudioSrc}
-              label="Nghe câu hỏi (zh-TW)"
+              label="Nghe câu hỏi"
             />
           </div>
         )}

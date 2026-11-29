@@ -76,7 +76,7 @@ export function AppFooter() {
               <ul className="space-y-2 text-sm text-[#b9cec6]">
                 <li>
                   <Link href="/settings" className="hover:text-white">
-                    Phông chữ & Phát âm zh-TW
+                    Phông chữ & Phát âm
                   </Link>
                 </li>
                 <li>

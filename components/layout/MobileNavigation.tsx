@@ -30,7 +30,7 @@ import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 
 const MOBILE_PRIMARY_TABS = [
-  { href: "/", label: "Tổng quan", icon: Home },
+  { href: "/", label: "Trang chủ", icon: Home },
   { href: "/vocabulary", label: "Từ vựng", icon: BookOpen },
   { href: "/flashcards", label: "Thẻ nhớ", icon: Layers },
   { href: "/exercises", label: "Bài tập", icon: ClipboardCheck },

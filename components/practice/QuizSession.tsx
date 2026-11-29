@@ -8,7 +8,11 @@ import {
   getAudioTrackContent,
   getVocabularyByLessonId,
 } from "@/data";
-import { calculateQuizScore, checkQuizAnswer } from "@/features/learning/quiz-engine";
+import {
+  buildQuestionsForTrack,
+  calculateQuizScore,
+  checkQuizAnswer,
+} from "@/features/learning/quiz-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "@/components/audio/AudioButton";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -51,9 +55,46 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
     [lesson.order]
   );
 
-  const questions = quiz.questions;
+  const audioTracks = useMemo(() => lesson.audioTracks ?? [], [lesson.audioTracks]);
+  const currentTrack =
+    audioTracks.find((track) => track.id === selectedTrackId) ??
+    audioTracks[0] ??
+    null;
+  const matchingDialogue = currentTrack
+    ? lesson.dialogues?.find((d) => d.audioSrc === currentTrack.src)
+    : lesson.dialogues?.[0];
+  const trackContent = currentTrack
+    ? getAudioTrackContent(currentTrack.id)
+    : undefined;
+
+  const { questions, isTrackSpecific } = useMemo(() => {
+    if (!currentTrack) {
+      return { questions: quiz.questions, isTrackSpecific: false };
+    }
+    return buildQuestionsForTrack({
+      trackId: currentTrack.id,
+      trackTitle: currentTrack.title,
+      isDefaultTrack: currentTrack.id === audioTracks[0]?.id,
+      matchingDialogue,
+      trackContent,
+      fallbackQuestions: quiz.questions,
+    });
+  }, [audioTracks, currentTrack, matchingDialogue, quiz.questions, trackContent]);
+
   const total = questions.length;
   const currentQuestion = questions[currentIndex];
+
+  const handleSelectTrack = (nextTrackId: string) => {
+    setSelectedTrackId(nextTrackId);
+    setCurrentIndex(0);
+    setAnswer("");
+    setSubmitted(false);
+    setIsCorrect(false);
+    setCorrectCount(0);
+    setFinished(false);
+    setFinalDuration(0);
+    startTimeRef.current = Date.now();
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -107,17 +148,6 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
   };
 
   const finalScore = calculateQuizScore(correctCount, total);
-  const audioTracks = lesson.audioTracks ?? [];
-  const currentTrack =
-    audioTracks.find((track) => track.id === selectedTrackId) ??
-    audioTracks[0] ??
-    null;
-  const matchingDialogue = currentTrack
-    ? lesson.dialogues?.find((d) => d.audioSrc === currentTrack.src)
-    : lesson.dialogues?.[0];
-  const trackContent = currentTrack
-    ? getAudioTrackContent(currentTrack.id)
-    : undefined;
   const isVocabTrack = Boolean(
     trackContent?.category === "vocabulary" ||
       (currentTrack &&
@@ -161,7 +191,7 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
           tracks={audioTracks}
           heading={`Audio bài nghe · ${lesson.traditionalTitle}`}
           selectedTrackId={currentTrack?.id}
-          onSelectTrack={(track) => setSelectedTrackId(track.id)}
+          onSelectTrack={(track) => handleSelectTrack(track.id)}
         />
       )}
 
@@ -350,7 +380,7 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
             {firstDialogueTrack && (
               <button
                 type="button"
-                onClick={() => setSelectedTrackId(firstDialogueTrack.id)}
+                onClick={() => handleSelectTrack(firstDialogueTrack.id)}
                 className="inline-flex min-h-[40px] shrink-0 items-center rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3.5 py-2 text-xs font-semibold text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
               >
                 Xem {firstDialogueTrack.title}
@@ -375,6 +405,16 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
           onSubmit={handleSubmit}
           className="surface-card space-y-6 rounded-3xl p-6 sm:p-8"
         >
+          {currentTrack && (
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center rounded-lg bg-[var(--color-jade-soft)] px-2.5 py-1 text-xs font-bold text-[var(--color-jade)]">
+                {isTrackSpecific
+                  ? `Câu hỏi theo: ${currentTrack.title}`
+                  : `Quiz tổng hợp: ${lesson.title}`}
+              </span>
+            </div>
+          )}
+
           <ProgressBar
             value={currentIndex + 1}
             max={total}

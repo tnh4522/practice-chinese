@@ -107,34 +107,11 @@ export function ListeningTrackPlayer({
         </div>
       </div>
 
-      {tracks.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {tracks.map((track) => {
-            const active = track.id === currentTrack.id;
-            return (
-              <button
-                key={track.id}
-                type="button"
-                aria-pressed={active}
-                onClick={() => handleSelectTrack(track)}
-                className={`min-h-[40px] rounded-xl px-3 py-1.5 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-[var(--color-ink)] text-[var(--color-card)]"
-                    : "border border-[var(--color-border)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
-                }`}
-              >
-                {track.title}
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="mt-4 flex flex-wrap items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:gap-3">
         <button
           type="button"
           onClick={handleTogglePlay}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary-dark)]"
+          className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-sm font-semibold text-white hover:bg-[var(--color-primary-dark)] sm:flex-none"
         >
           {isPlaying ? (
             <>
@@ -176,9 +153,32 @@ export function ListeningTrackPlayer({
             setPlayingTrackId(null);
             setErrorMsg("Không tải được tệp MP3 cục bộ.");
           }}
-          className="h-10 min-w-[200px] flex-1"
+          className="h-10 w-full sm:min-w-[200px] sm:flex-1"
         />
       </div>
+
+      {tracks.length > 1 && (
+        <div className="mt-3.5 grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:gap-2">
+          {tracks.map((track) => {
+            const active = track.id === currentTrack.id;
+            return (
+              <button
+                key={track.id}
+                type="button"
+                aria-pressed={active}
+                onClick={() => handleSelectTrack(track)}
+                className={`min-h-[38px] truncate rounded-xl px-2.5 py-1.5 text-left text-xs font-medium transition-colors sm:min-h-[40px] sm:px-3 sm:text-center ${
+                  active
+                    ? "bg-[var(--color-ink)] text-[var(--color-card)]"
+                    : "border border-[var(--color-border)] bg-[var(--color-paper)] text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
+                }`}
+              >
+                {track.title}
+              </button>
+            );
+          })}
+        </div>
+      )}
 
       {errorMsg && (
         <p role="alert" className="mt-2 text-xs text-[var(--color-danger)]">

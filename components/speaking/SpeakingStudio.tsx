@@ -318,13 +318,13 @@ export function SpeakingStudio() {
         </div>
 
         {/* Dialect Selector */}
-        <div className="mt-5 grid gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-4 md:grid-cols-12 md:items-center">
-          <div className="space-y-2 md:col-span-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-ink)]">
-                <Globe className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
-                Ngôn ngữ nhận diện:
-              </span>
+        <div className="mt-5 flex flex-col gap-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-3.5 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--color-ink)]">
+              <Globe className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+              Nhận diện:
+            </span>
+            <div className="inline-flex rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] p-0.5">
               {SPEECH_LANG_OPTIONS.map((option) => {
                 const selected = option.id === speechLang;
                 return (
@@ -334,10 +334,10 @@ export function SpeakingStudio() {
                     disabled={isListening}
                     onClick={() => setSpeechLang(option.id)}
                     className={cn(
-                      "min-h-[36px] rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors disabled:opacity-60",
+                      "min-h-[34px] rounded-lg px-3 py-1 text-xs font-bold transition-colors disabled:opacity-60",
                       selected
-                        ? "border-[var(--color-primary)] bg-[var(--color-primary)] text-white"
-                        : "border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-ink)] hover:border-[var(--color-jade)]"
+                        ? "bg-[var(--color-primary)] text-white"
+                        : "text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
                     )}
                   >
                     {option.label}
@@ -347,7 +347,7 @@ export function SpeakingStudio() {
             </div>
           </div>
 
-          <div className="flex items-center justify-start md:col-span-4 md:justify-end">
+          <div className="flex items-center justify-start sm:justify-end">
             <span
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
@@ -364,9 +364,9 @@ export function SpeakingStudio() {
       </section>
 
       {/* Filter Bar: Mode & Scope */}
-      <div className="surface-card flex flex-wrap items-center justify-between gap-4 rounded-3xl p-4 sm:p-5">
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-3.5 sm:gap-4 sm:p-5">
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5"
+          className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5 sm:inline-flex sm:w-auto sm:flex-wrap"
           role="group"
           aria-label="Chọn chế độ luyện đọc"
         >

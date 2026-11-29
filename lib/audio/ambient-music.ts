@@ -9,6 +9,7 @@ const AMBIENT_VOLUME = 0.25;
 let audioEl: HTMLAudioElement | null = null;
 let userEnabled = true;
 let suppressedByGame = false;
+let suppressedByRoute = false;
 let isActuallyPlaying = false;
 const listeners = new Set<(playing: boolean) => void>();
 
@@ -38,7 +39,7 @@ function getAudioElement(): HTMLAudioElement | null {
 }
 
 export async function tryPlayAmbientAudio(): Promise<boolean> {
-  if (!userEnabled || suppressedByGame) return false;
+  if (!userEnabled || suppressedByGame || suppressedByRoute) return false;
   const el = getAudioElement();
   if (!el) return false;
 
@@ -97,7 +98,7 @@ export function setAmbientBgmEnabled(enabled: boolean): void {
     }
   }
 
-  if (enabled && !suppressedByGame) {
+  if (enabled && !suppressedByGame && !suppressedByRoute) {
     void tryPlayAmbientAudio();
   } else {
     pauseAmbientAudio();
@@ -107,7 +108,17 @@ export function setAmbientBgmEnabled(enabled: boolean): void {
 
 export function suppressAmbientForGame(suppressed: boolean): void {
   suppressedByGame = suppressed;
-  if (suppressed) {
+  if (suppressed || suppressedByRoute) {
+    pauseAmbientAudio();
+  } else if (userEnabled) {
+    void tryPlayAmbientAudio();
+  }
+  notifyListeners();
+}
+
+export function suppressAmbientForRoute(suppressed: boolean): void {
+  suppressedByRoute = suppressed;
+  if (suppressed || suppressedByGame) {
     pauseAmbientAudio();
   } else if (userEnabled) {
     void tryPlayAmbientAudio();

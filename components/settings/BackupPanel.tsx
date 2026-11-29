@@ -81,7 +81,11 @@ export function BackupPanel() {
   };
 
   return (
-    <div className="space-y-5">
+    <section className="surface-card space-y-5 rounded-3xl p-6">
+      <h2 className="font-heading text-xl font-bold text-[var(--color-ink)]">
+        Sao lưu &amp; Khôi phục dữ liệu
+      </h2>
+
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h3 className="text-base font-semibold text-[var(--color-ink)]">
@@ -284,6 +288,6 @@ export function BackupPanel() {
         onConfirm={handleConfirmReset}
         onCancel={() => setConfirmResetOpen(false)}
       />
-    </div>
+    </section>
   );
 }

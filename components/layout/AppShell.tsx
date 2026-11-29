@@ -1,7 +1,8 @@
 "use client";
 
-import React, { ViewTransition } from "react";
+import React, { useEffect, ViewTransition } from "react";
 import { usePathname } from "next/navigation";
+import { suppressAmbientForRoute } from "@/lib/audio/ambient-music";
 import { useProgress } from "@/hooks/useProgress";
 import { AppSidebar } from "./AppSidebar";
 import { MobileNavigation } from "./MobileNavigation";
@@ -9,6 +10,17 @@ import { MobileNavigation } from "./MobileNavigation";
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { storageAvailable, storageError, isHydrated } = useProgress();
+
+  const isAudioFocusRoute =
+    pathname === "/practice" ||
+    pathname.startsWith("/practice/") ||
+    pathname === "/speaking" ||
+    pathname.startsWith("/speaking/");
+
+  useEffect(() => {
+    suppressAmbientForRoute(isAudioFocusRoute);
+    return () => suppressAmbientForRoute(false);
+  }, [isAudioFocusRoute]);
 
   return (
     <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">

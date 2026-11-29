@@ -14,6 +14,7 @@ import {
   Square,
 } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
+import { suppressAmbientForGame } from "@/lib/audio/ambient-music";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "@/components/audio/AudioButton";
@@ -27,6 +28,7 @@ import {
   type SpeakingScope,
 } from "@/features/speaking/pronunciation-engine";
 import {
+  detectSpeechPlatformContext,
   getSpeechRecognitionConstructor,
   mapSpeechErrorToVietnamese,
   SPEECH_LANG_OPTIONS,
@@ -57,6 +59,8 @@ export function SpeakingStudio() {
   const [listeningSeconds, setListeningSeconds] = useState(0);
   const [liveTranscript, setLiveTranscript] = useState("");
   const [speechError, setSpeechError] = useState<string | null>(null);
+  const [manualTranscript, setManualTranscript] = useState("");
+  const [showManualFallback, setShowManualFallback] = useState(false);
 
   const [evaluation, setEvaluation] = useState<PronunciationEvaluation | null>(
     null
@@ -95,6 +99,7 @@ export function SpeakingStudio() {
   useEffect(() => {
     return () => {
       clearTimer();
+      suppressAmbientForGame(false);
       recognitionRef.current?.abort();
       recognitionRef.current = null;
     };
@@ -145,10 +150,12 @@ export function SpeakingStudio() {
 
   const handleStartListening = () => {
     setSpeechError(null);
+    const platform = detectSpeechPlatformContext();
     const RecognitionCtor = getSpeechRecognitionConstructor();
     if (!RecognitionCtor) {
+      setShowManualFallback(true);
       setSpeechError(
-        "Trình duyệt hiện tại chưa hỗ trợ Web Speech API (SpeechRecognition). Vui lòng dùng Google Chrome hoặc Microsoft Edge."
+        "Trình duyệt hiện tại chưa hỗ trợ Web Speech API (SpeechRecognition). Bạn hãy dùng Google Chrome/Safari hoặc đọc bằng micro bàn phím (🎙️) ở ô bên dưới."
       );
       return;
     }
@@ -159,9 +166,12 @@ export function SpeakingStudio() {
       // Ignore cleanup error
     }
 
+    suppressAmbientForGame(true);
+
     const recognition = new RecognitionCtor();
     recognition.lang = speechLang;
-    recognition.continuous = true;
+    // iOS Safari & mobile WebKit fail with "network" when continuous = true
+    recognition.continuous = !platform.isIOS && !platform.isMobile;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
 
@@ -196,6 +206,7 @@ export function SpeakingStudio() {
     recognition.onerror = (event) => {
       clearTimer();
       setIsListening(false);
+      suppressAmbientForGame(false);
       // If user clicked stop or got partial text before no-speech, still evaluate if text exists
       const combined = `${finalTranscriptRef.current}${interimTranscriptRef.current}`.trim();
       if (combined.length > 0 && event.error === "aborted") {
@@ -206,12 +217,16 @@ export function SpeakingStudio() {
         finalizeTranscript(combined, elapsed);
         return;
       }
-      setSpeechError(mapSpeechErrorToVietnamese(event.error));
+      if (event.error === "network" || event.error === "service-not-allowed") {
+        setShowManualFallback(true);
+      }
+      setSpeechError(mapSpeechErrorToVietnamese(event.error, platform));
     };
 
     recognition.onend = () => {
       clearTimer();
       setIsListening(false);
+      suppressAmbientForGame(false);
       recognitionRef.current = null;
       const elapsed = Math.max(
         1,
@@ -237,9 +252,20 @@ export function SpeakingStudio() {
     } catch {
       clearTimer();
       setIsListening(false);
+      suppressAmbientForGame(false);
       recognitionRef.current = null;
-      setSpeechError("Không thể khởi động micro. Hãy thử lại.");
+      setShowManualFallback(true);
+      setSpeechError("Không thể khởi động micro. Hãy thử lại hoặc dùng micro bàn phím bên dưới.");
     }
+  };
+
+  const handleManualEvaluate = (e: React.FormEvent) => {
+    e.preventDefault();
+    const text = manualTranscript.trim();
+    if (!text) return;
+    finalizedRef.current = false;
+    setSpeechError(null);
+    finalizeTranscript(text, 3);
   };
 
   const handleStopListening = () => {
@@ -257,12 +283,9 @@ export function SpeakingStudio() {
     setEvaluation(null);
     setFreeTranscript(null);
     setLiveTranscript("");
+    setManualTranscript("");
     setSpeechError(null);
   };
-
-  const activeLangMeta =
-    SPEECH_LANG_OPTIONS.find((item) => item.id === speechLang) ??
-    SPEECH_LANG_OPTIONS[0];
 
   return (
     <div className="space-y-6">
@@ -591,6 +614,43 @@ export function SpeakingStudio() {
                 <span>{speechError}</span>
               </div>
             )}
+
+            <div className="border-t border-[var(--color-border)] pt-3">
+              {!showManualFallback ? (
+                <button
+                  type="button"
+                  onClick={() => setShowManualFallback(true)}
+                  className="text-xs font-semibold text-[var(--color-jade)] hover:underline"
+                >
+                  Đọc bằng micro bàn phím điện thoại (khi Web Speech lỗi) →
+                </button>
+              ) : (
+                <form onSubmit={handleManualEvaluate} className="space-y-2">
+                  <label
+                    htmlFor="manual-dictation-input"
+                    className="block text-xs font-semibold text-[var(--color-ink)]"
+                  >
+                    Đọc bằng micro bàn phím (🎙️) hoặc nhập câu vừa đọc:
+                  </label>
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <input
+                      id="manual-dictation-input"
+                      type="text"
+                      value={manualTranscript}
+                      onChange={(e) => setManualTranscript(e.target.value)}
+                      placeholder="Bấm vào đây rồi nhấn 🎙️ trên bàn phím..."
+                      className="hanzi min-h-[44px] min-w-0 flex-1 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-paper)] px-3 text-base text-[var(--color-ink)] placeholder:font-sans placeholder:text-xs focus:border-[var(--color-jade)] focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="min-h-[44px] shrink-0 rounded-xl bg-[var(--color-jade)] px-4 text-xs font-bold text-white hover:opacity-95"
+                    >
+                      Chấm điểm
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
         </section>
       </div>

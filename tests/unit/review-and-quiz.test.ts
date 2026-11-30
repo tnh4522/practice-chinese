@@ -77,8 +77,10 @@ describe("Review, Search, Quiz & Progress Engines", () => {
       level: "A1",
       topicId: "dd1-l01",
     });
-    expect(byLevelAndTopic.length).toBe(10);
-    expect(byLevelAndTopic.every((v) => v.level === "A1")).toBe(true);
+    expect(byLevelAndTopic.length).toBeGreaterThanOrEqual(40);
+    expect(
+      byLevelAndTopic.every((v) => v.level === "A1" && v.topicId === "dd1-l01")
+    ).toBe(true);
   });
 
   it("filters grammar by level and keyword", () => {

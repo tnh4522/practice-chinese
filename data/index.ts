@@ -13,12 +13,24 @@ import {
   ALL_LESSON_EXERCISES,
   getExerciseSetByLessonId,
 } from "./exercises";
+import {
+  buildCompleteTextbookVocabulary,
+  enrichLessonsWithFullVocabulary,
+} from "./vocabulary/merge-textbook-vocab";
+import { SLIDE_SUPPLEMENT_VOCABULARY } from "./vocabulary/slide-supplements";
 import type { GrammarItem, Lesson, Quiz, TocflLevel, Topic, VocabularyItem } from "@/types";
 
-export const ALL_VOCABULARY: VocabularyItem[] = [...A1_VOCABULARY, ...A2_VOCABULARY];
+export const ALL_VOCABULARY: VocabularyItem[] = buildCompleteTextbookVocabulary(
+  [...A1_VOCABULARY, ...A2_VOCABULARY, ...SLIDE_SUPPLEMENT_VOCABULARY],
+  LESSONS,
+  ALL_AUDIO_TRACK_CONTENTS
+);
 export const ALL_GRAMMAR: GrammarItem[] = [...A1_GRAMMAR, ...A2_GRAMMAR];
 export const ALL_TOPICS: Topic[] = TOPICS;
-export const ALL_LESSONS: Lesson[] = LESSONS;
+export const ALL_LESSONS: Lesson[] = enrichLessonsWithFullVocabulary(
+  LESSONS,
+  ALL_VOCABULARY
+);
 export const ALL_QUIZZES: Quiz[] = QUIZZES;
 
 const vocabMap = new Map(ALL_VOCABULARY.map((item) => [item.id, item]));

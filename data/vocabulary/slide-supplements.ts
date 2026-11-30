@@ -1,0 +1,436 @@
+import type { VocabularyItem } from "@/types";
+
+/**
+ * Từ vựng bổ sung từ slide bài giảng (Bài 1-1, Bài 1-2, Bài 2-1)
+ * chưa có trong danh sách từ vựng gốc của từng bài.
+ */
+export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
+  // Bài 1 (dd1-l01) — Ngôi nhân xưng, quốc gia/quốc tịch, giao tiếp & đồ uống mở rộng
+  {
+    id: "dd1-slide-01-01",
+    traditional: "她",
+    pinyin: "tā",
+    vietnamese: "Cô ấy, chị ấy, bà ấy",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "她是日本人。",
+        pinyin: "Tā shì Rìběn rén.",
+        vietnamese: "Cô ấy là người Nhật.",
+      },
+    ],
+    tags: ["bài 1", "slide", "đại từ"],
+  },
+  {
+    id: "dd1-slide-01-02",
+    traditional: "他們",
+    pinyin: "tāmen",
+    vietnamese: "Họ, các anh ấy (nhóm nam hoặc hỗn hợp)",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "他們是美國人。",
+        pinyin: "Tāmen shì Měiguó rén.",
+        vietnamese: "Họ là người Mỹ.",
+      },
+    ],
+    tags: ["bài 1", "slide", "đại từ"],
+  },
+  {
+    id: "dd1-slide-01-03",
+    traditional: "她們",
+    pinyin: "tāmen",
+    vietnamese: "Họ, các chị ấy (nhóm nữ)",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "她們是越南人嗎？",
+        pinyin: "Tāmen shì Yuènán rén ma?",
+        vietnamese: "Các chị ấy là người Việt Nam phải không?",
+      },
+    ],
+    tags: ["bài 1", "slide", "đại từ"],
+  },
+  {
+    id: "dd1-slide-01-04",
+    traditional: "老師",
+    pinyin: "lǎoshī",
+    vietnamese: "Giáo viên, thầy giáo, cô giáo",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "謝謝老師！",
+        pinyin: "Xièxie lǎoshī!",
+        vietnamese: "Cảm ơn thầy/cô giáo!",
+      },
+    ],
+    tags: ["bài 1", "slide", "trường học"],
+  },
+  {
+    id: "dd1-slide-01-05",
+    traditional: "同學",
+    pinyin: "tóngxué",
+    vietnamese: "Bạn học, học sinh",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "同學們好！",
+        pinyin: "Tóngxuémen hǎo!",
+        vietnamese: "Chào các em học sinh!",
+      },
+    ],
+    tags: ["bài 1", "slide", "trường học"],
+  },
+  {
+    id: "dd1-slide-01-06",
+    traditional: "學生",
+    pinyin: "xuéshēng",
+    vietnamese: "Học sinh, sinh viên",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "是的，我是學生。",
+        pinyin: "Shì de, wǒ shì xuéshēng.",
+        vietnamese: "Vâng, tôi là học sinh.",
+      },
+    ],
+    tags: ["bài 1", "slide", "trường học"],
+  },
+  {
+    id: "dd1-slide-01-07",
+    traditional: "沒關係",
+    pinyin: "méi guānxi",
+    vietnamese: "Không có gì, không sao đâu",
+    partOfSpeech: "other",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "對不起！— 沒關係。",
+        pinyin: "Duìbuqǐ! — Méi guānxi.",
+        vietnamese: "Xin lỗi! — Không sao đâu.",
+      },
+    ],
+    tags: ["bài 1", "slide", "giao tiếp"],
+  },
+  {
+    id: "dd1-slide-01-08",
+    traditional: "越南",
+    pinyin: "Yuènán",
+    vietnamese: "Việt Nam",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "歡迎你來越南！",
+        pinyin: "Huānyíng nǐ lái Yuènán!",
+        vietnamese: "Chào mừng bạn đến Việt Nam!",
+      },
+    ],
+    tags: ["bài 1", "slide", "quốc gia"],
+  },
+  {
+    id: "dd1-slide-01-09",
+    traditional: "中國",
+    pinyin: "Zhōngguó",
+    vietnamese: "Trung Quốc",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "他是中國人。",
+        pinyin: "Tā shì Zhōngguó rén.",
+        vietnamese: "Anh ấy là người Trung Quốc.",
+      },
+    ],
+    tags: ["bài 1", "slide", "quốc gia"],
+  },
+  {
+    id: "dd1-slide-01-10",
+    traditional: "韓國",
+    pinyin: "Hánguó",
+    vietnamese: "Hàn Quốc",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "她是韓國人。",
+        pinyin: "Tā shì Hánguó rén.",
+        vietnamese: "Cô ấy là người Hàn Quốc.",
+      },
+    ],
+    tags: ["bài 1", "slide", "quốc gia"],
+  },
+  {
+    id: "dd1-slide-01-11",
+    traditional: "果汁",
+    pinyin: "guǒzhī",
+    vietnamese: "Nước ép trái cây",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "我要喝果汁。",
+        pinyin: "Wǒ yào hē guǒzhī.",
+        vietnamese: "Tôi muốn uống nước ép.",
+      },
+    ],
+    tags: ["bài 1", "slide", "đồ uống"],
+  },
+  {
+    id: "dd1-slide-01-12",
+    traditional: "酒",
+    pinyin: "jiǔ",
+    vietnamese: "Rượu",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "他不喝酒。",
+        pinyin: "Tā bù hē jiǔ.",
+        vietnamese: "Anh ấy không uống rượu.",
+      },
+    ],
+    tags: ["bài 1", "slide", "đồ uống"],
+  },
+  {
+    id: "dd1-slide-01-13",
+    traditional: "啤酒",
+    pinyin: "píjiǔ",
+    vietnamese: "Bia",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "你要不要喝啤酒？",
+        pinyin: "Nǐ yào bu yào hē píjiǔ?",
+        vietnamese: "Bạn có muốn uống bia không?",
+      },
+    ],
+    tags: ["bài 1", "slide", "đồ uống"],
+  },
+  {
+    id: "dd1-slide-01-14",
+    traditional: "可樂",
+    pinyin: "kělè",
+    vietnamese: "Coca, nước ngọt có ga",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "我喜歡喝可樂。",
+        pinyin: "Wǒ xǐhuan hē kělè.",
+        vietnamese: "Tôi thích uống coca.",
+      },
+    ],
+    tags: ["bài 1", "slide", "đồ uống"],
+  },
+  {
+    id: "dd1-slide-01-15",
+    traditional: "奶茶",
+    pinyin: "nǎichá",
+    vietnamese: "Trà sữa",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "臺灣奶茶好喝嗎？",
+        pinyin: "Táiwān nǎichá hǎohē ma?",
+        vietnamese: "Trà sữa Đài Loan ngon không?",
+      },
+    ],
+    tags: ["bài 1", "slide", "đồ uống"],
+  },
+  {
+    id: "dd1-slide-01-16",
+    traditional: "峴港",
+    pinyin: "Xiàngǎng",
+    vietnamese: "Đà Nẵng",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "峴港人喜歡喝咖啡，河內人呢？",
+        pinyin: "Xiàngǎng rén xǐhuan hē kāfēi, Hénèi rén ne?",
+        vietnamese: "Người Đà Nẵng thích uống cà phê, còn người Hà Nội thì sao?",
+      },
+    ],
+    tags: ["bài 1", "slide", "địa danh"],
+  },
+  {
+    id: "dd1-slide-01-17",
+    traditional: "河內",
+    pinyin: "Hénèi",
+    vietnamese: "Hà Nội",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "我是河內人。",
+        pinyin: "Wǒ shì Hénèi rén.",
+        vietnamese: "Tôi là người Hà Nội.",
+      },
+    ],
+    tags: ["bài 1", "slide", "địa danh"],
+  },
+  {
+    id: "dd1-slide-01-18",
+    traditional: "胡志明",
+    pinyin: "Húzhìmíng",
+    vietnamese: "Hồ Chí Minh (TP.HCM)",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l01",
+    examples: [
+      {
+        traditional: "他來胡志明接我們。",
+        pinyin: "Tā lái Húzhìmíng jiē wǒmen.",
+        vietnamese: "Anh ấy đến Hồ Chí Minh đón chúng tôi.",
+      },
+    ],
+    tags: ["bài 1", "slide", "địa danh"],
+  },
+
+  // Bài 2 (dd1-l02) — Gia đình & từ mở rộng
+  {
+    id: "dd1-slide-02-01",
+    traditional: "家人",
+    pinyin: "jiārén",
+    vietnamese: "Người nhà, gia đình",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "他們是我的家人。",
+        pinyin: "Tāmen shì wǒ de jiārén.",
+        vietnamese: "Họ là người nhà của tôi.",
+      },
+    ],
+    tags: ["bài 2", "slide", "gia đình"],
+  },
+  {
+    id: "dd1-slide-02-02",
+    traditional: "沒有",
+    pinyin: "méiyǒu",
+    vietnamese: "Không có",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "他沒有哥哥。",
+        pinyin: "Tā méiyǒu gēge.",
+        vietnamese: "Anh ấy không có anh trai.",
+      },
+    ],
+    tags: ["bài 2", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-02-03",
+    traditional: "哥哥",
+    pinyin: "gēge",
+    vietnamese: "Anh trai",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "我沒有哥哥。",
+        pinyin: "Wǒ méiyǒu gēge.",
+        vietnamese: "Tôi không có anh trai.",
+      },
+    ],
+    tags: ["bài 2", "slide", "gia đình"],
+  },
+  {
+    id: "dd1-slide-02-04",
+    traditional: "弟弟",
+    pinyin: "dìdi",
+    vietnamese: "Em trai",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "這是我弟弟。",
+        pinyin: "Zhè shì wǒ dìdi.",
+        vietnamese: "Đây là em trai tôi.",
+      },
+    ],
+    tags: ["bài 2", "slide", "gia đình"],
+  },
+  {
+    id: "dd1-slide-02-05",
+    traditional: "個",
+    pinyin: "gè",
+    vietnamese: "Cái, chiếc, người (lượng từ phổ biến)",
+    partOfSpeech: "measure_word",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "這個人是我的老師。",
+        pinyin: "Zhège rén shì wǒ de lǎoshī.",
+        vietnamese: "Người này là thầy/cô giáo của tôi.",
+      },
+    ],
+    tags: ["bài 2", "slide", "lượng từ"],
+  },
+  {
+    id: "dd1-slide-02-06",
+    traditional: "書",
+    pinyin: "shū",
+    vietnamese: "Sách",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "這是一本書。",
+        pinyin: "Zhè shì yì běn shū.",
+        vietnamese: "Đây là một quyển sách.",
+      },
+    ],
+    tags: ["bài 2", "slide", "đồ vật"],
+  },
+  {
+    id: "dd1-slide-02-07",
+    traditional: "大家",
+    pinyin: "dàjiā",
+    vietnamese: "Mọi người",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l02",
+    examples: [
+      {
+        traditional: "歡迎大家，請進！",
+        pinyin: "Huānyíng dàjiā, qǐng jìn!",
+        vietnamese: "Chào mừng mọi người, mời vào!",
+      },
+    ],
+    tags: ["bài 2", "slide", "đại từ"],
+  },
+];

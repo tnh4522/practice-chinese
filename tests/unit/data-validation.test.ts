@@ -51,9 +51,9 @@ const CHECKED_SIMPLIFIED = TRUE_SIMPLIFIED_ONLY.filter(
 );
 
 describe("Static Giáo Trình Đương Đại 1 Curriculum Validation", () => {
-  it("validates all 15 topics, 150 vocabulary, 30 grammar, 15 lessons, and 15 quizzes with Zod", () => {
+  it("validates all 15 topics, full textbook vocabulary, 30 grammar, 15 lessons, and 15 quizzes with Zod", () => {
     expect(ALL_TOPICS.length).toBe(15);
-    expect(ALL_VOCABULARY.length).toBe(150);
+    expect(ALL_VOCABULARY.length).toBeGreaterThanOrEqual(500);
     expect(ALL_GRAMMAR.length).toBe(30);
     expect(ALL_LESSONS.length).toBe(15);
     expect(ALL_QUIZZES.length).toBe(15);

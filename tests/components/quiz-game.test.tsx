@@ -22,19 +22,23 @@ describe("QuizGameHub", () => {
     });
     expect(startButtons).toHaveLength(4);
 
-    // Enter Speed Sprint
+    // Enter Speed Sprint via scope selection modal
     fireEvent.click(startButtons[0]);
+    expect(await screen.findByText(/Chọn nguồn từ vựng/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Vào chơi ngay/i }));
     expect(await screen.findByText(/60s/i)).toBeInTheDocument();
 
     // Exit back to hub
     fireEvent.click(screen.getByRole("button", { name: /Thoát/i }));
     expect(await screen.findByText("Ghép cặp thẻ bài")).toBeInTheDocument();
 
-    // Enter Pair Match
+    // Enter Pair Match via scope selection modal
     const updatedStartButtons = screen.getAllByRole("button", {
       name: /Bắt đầu chơi/i,
     });
     fireEvent.click(updatedStartButtons[2]);
+    expect(await screen.findByText(/Chọn nguồn từ vựng/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Vào chơi ngay/i }));
     expect(await screen.findByText(/Đã ghép: 0\/6/i)).toBeInTheDocument();
   });
 });

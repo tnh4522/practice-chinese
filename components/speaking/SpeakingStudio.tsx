@@ -3,11 +3,14 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   AlertCircle,
+  ArrowLeft,
+  BookOpen,
   ChevronLeft,
   ChevronRight,
   Eye,
   EyeOff,
   Globe,
+  Layers,
   Mic,
   RotateCcw,
   Sparkles,
@@ -18,7 +21,7 @@ import { suppressAmbientForGame } from "@/lib/audio/ambient-music";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "@/components/audio/AudioButton";
-import { CustomSelect } from "@/components/common/CustomSelect";
+import { Pagination } from "@/components/common/Pagination";
 import {
   evaluateSpokenReading,
   getSpeakingPrompts,
@@ -38,6 +41,8 @@ import {
 
 type StudioMode = SpeakingCategory | "free";
 
+const CATALOG_PAGE_SIZE = 6;
+
 const MODE_TABS: Array<{ id: StudioMode; label: string }> = [
   { id: "vocabulary", label: "Từ vựng" },
   { id: "dialogue", label: "Hội thoại" },
@@ -48,7 +53,11 @@ const MODE_TABS: Array<{ id: StudioMode; label: string }> = [
 export function SpeakingStudio() {
   const { settings, recordStudySession } = useProgress();
 
-  const [scope, setScope] = useState<SpeakingScope>("ALL");
+  const [selectedScope, setSelectedScope] = useState<SpeakingScope | null>(null);
+  const [catalogLevel, setCatalogLevel] = useState<"ALL" | "A1" | "A2">("ALL");
+  const [catalogPage, setCatalogPage] = useState(1);
+
+  const scope: SpeakingScope = selectedScope ?? "ALL";
   const [mode, setMode] = useState<StudioMode>("vocabulary");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [pinyinOverride, setPinyinOverride] = useState<boolean | null>(null);
@@ -79,6 +88,40 @@ export function SpeakingStudio() {
   const finalizedRef = useRef<boolean>(false);
 
   const showPinyin = pinyinOverride ?? settings.showPinyin;
+
+  const filteredLessons = useMemo(() => {
+    if (catalogLevel === "ALL") return ALL_LESSONS;
+    return ALL_LESSONS.filter((lesson) => lesson.level === catalogLevel);
+  }, [catalogLevel]);
+
+  const totalCatalogPages = Math.max(
+    1,
+    Math.ceil(filteredLessons.length / CATALOG_PAGE_SIZE)
+  );
+  const safeCatalogPage = Math.min(catalogPage, totalCatalogPages);
+  const paginatedLessons = useMemo(() => {
+    const start = (safeCatalogPage - 1) * CATALOG_PAGE_SIZE;
+    return filteredLessons.slice(start, start + CATALOG_PAGE_SIZE);
+  }, [filteredLessons, safeCatalogPage]);
+
+  const selectedLesson = useMemo(
+    () => ALL_LESSONS.find((lesson) => lesson.id === selectedScope) ?? null,
+    [selectedScope]
+  );
+
+  const handleEnterScope = (
+    nextScope: SpeakingScope,
+    nextMode: StudioMode = "vocabulary"
+  ) => {
+    setSelectedScope(nextScope);
+    setMode(nextMode);
+    setCurrentIndex(0);
+    setEvaluation(null);
+    setFreeTranscript(null);
+    setLiveTranscript("");
+    setManualTranscript("");
+    setSpeechError(null);
+  };
 
   const prompts = useMemo(() => {
     if (mode === "free") return [];
@@ -370,8 +413,179 @@ export function SpeakingStudio() {
         </div>
       </section>
 
+      {selectedScope === null ? (
+        <div className="space-y-6">
+          <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { value: "ALL", label: `Tất cả ${ALL_LESSONS.length} bài` },
+                  { value: "A1", label: "TOCFL A1" },
+                  { value: "A2", label: "TOCFL A2" },
+                ] as const
+              ).map((opt) => {
+                const active = catalogLevel === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setCatalogLevel(opt.value);
+                      setCatalogPage(1);
+                    }}
+                    className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                      active
+                        ? "bg-[var(--color-primary)] text-white shadow-sm"
+                        : "bg-[var(--color-card)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  handleEnterScope(
+                    catalogLevel === "ALL" ? "ALL" : catalogLevel,
+                    "vocabulary"
+                  )
+                }
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 py-2 text-xs font-bold text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+              >
+                <Layers className="h-4 w-4 text-[var(--color-primary)]" />
+                Luyện tất cả {filteredLessons.length} bài
+              </button>
+              <button
+                type="button"
+                onClick={() => handleEnterScope("ALL", "free")}
+                className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white transition hover:bg-[var(--color-primary-dark)]"
+              >
+                <Mic className="h-4 w-4" />
+                Đọc tự do
+              </button>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {paginatedLessons.map((lesson) => (
+              <button
+                key={lesson.id}
+                type="button"
+                onClick={() => handleEnterScope(lesson.id, "vocabulary")}
+                className="card-surface group flex flex-col justify-between gap-4 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
+              >
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)]/10 px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary)]">
+                      TOCFL {lesson.level}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-[var(--color-muted)]">
+                      <BookOpen className="h-3.5 w-3.5" />
+                      {lesson.vocabularyIds.length} từ
+                    </span>
+                  </div>
+
+                  <div>
+                    <p
+                      className="font-chinese text-base font-bold text-[var(--color-ink)]"
+                      lang="zh-Hant"
+                    >
+                      {lesson.traditionalTitle}
+                    </p>
+                    <h2 className="mt-0.5 text-base font-bold text-[var(--color-ink)] group-hover:text-[var(--color-primary)]">
+                      {lesson.title}
+                    </h2>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--color-muted)]">
+                      {lesson.description}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3 text-xs font-semibold">
+                  <span className="text-[var(--color-muted)]">
+                    Từ vựng · Hội thoại · Ví dụ
+                  </span>
+                  <span className="text-[var(--color-primary)] group-hover:underline">
+                    Luyện nói →
+                  </span>
+                </div>
+              </button>
+            ))}
+          </div>
+
+          <Pagination
+            currentPage={safeCatalogPage}
+            totalPages={totalCatalogPages}
+            totalItems={filteredLessons.length}
+            pageSize={CATALOG_PAGE_SIZE}
+            onPageChange={setCatalogPage}
+            itemLabel="bài học"
+          />
+        </div>
+      ) : (
+        <>
       {/* Filter Bar: Mode & Scope */}
       <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-3.5 sm:gap-4 sm:p-5">
+        <div className="flex w-full flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border)] pb-3">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => {
+                handleStopListening();
+                setSelectedScope(null);
+              }}
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-bold text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Chọn bài khác
+            </button>
+            <div className="flex flex-wrap items-center gap-2">
+              {selectedLesson ? (
+                <>
+                  <span className="rounded-full bg-[var(--color-primary)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-primary)]">
+                    TOCFL {selectedLesson.level}
+                  </span>
+                  <span className="text-sm font-bold text-[var(--color-ink)]">
+                    {selectedLesson.title}
+                  </span>
+                </>
+              ) : (
+                <span className="text-sm font-bold text-[var(--color-ink)]">
+                  {selectedScope === "A1"
+                    ? "TOCFL A1 (Bài 1–7)"
+                    : selectedScope === "A2"
+                      ? "TOCFL A2 (Bài 8–15)"
+                      : "Tất cả 15 bài Đương Đại 1"}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {mode !== "free" && (
+            <button
+              type="button"
+              onClick={() => setPinyinOverride(!(pinyinOverride ?? settings.showPinyin))}
+              className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 text-xs font-bold text-[var(--color-ink)] hover:border-[var(--color-jade)]"
+            >
+              {showPinyin ? (
+                <>
+                  <EyeOff className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
+                  <span>Ẩn Pinyin</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
+                  <span>Hiện Pinyin</span>
+                </>
+              )}
+            </button>
+          )}
+        </div>
+
         <div
           className="grid w-full grid-cols-2 gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5 sm:inline-flex sm:w-auto sm:flex-wrap"
           role="group"
@@ -402,58 +616,6 @@ export function SpeakingStudio() {
             );
           })}
         </div>
-
-        {mode !== "free" && (
-          <div className="flex w-full items-center gap-2 sm:w-auto">
-            <label
-              htmlFor="speaking-scope-select"
-              className="hidden shrink-0 text-xs font-bold text-[var(--color-muted)] sm:inline"
-            >
-              Phạm vi:
-            </label>
-            <CustomSelect
-              id="speaking-scope-select"
-              ariaLabel="Phạm vi luyện nói"
-              value={scope}
-              onChange={(nextScope) => {
-                setScope(nextScope);
-                setCurrentIndex(0);
-                setEvaluation(null);
-                setLiveTranscript("");
-              }}
-              options={[
-                { value: "ALL", label: "Tất cả 15 bài Đương Đại 1" },
-                { value: "A1", label: "TOCFL A1 (Bài 1–7)" },
-                { value: "A2", label: "TOCFL A2 (Bài 8–15)" },
-                ...ALL_LESSONS.map((lesson) => ({
-                  value: lesson.id,
-                  label: lesson.title,
-                })),
-              ]}
-              className="min-w-0 flex-1 sm:w-auto sm:min-w-[230px]"
-              triggerClassName="min-h-[40px] text-xs font-semibold sm:text-sm"
-              menuClassName="sm:min-w-[290px]"
-            />
-
-            <button
-              type="button"
-              onClick={() => setPinyinOverride(!(pinyinOverride ?? settings.showPinyin))}
-              className="inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 text-xs font-bold text-[var(--color-ink)] hover:border-[var(--color-jade)]"
-            >
-              {showPinyin ? (
-                <>
-                  <EyeOff className="h-3.5 w-3.5 text-[var(--color-muted)]" aria-hidden="true" />
-                  <span>Ẩn Pinyin</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
-                  <span>Hiện Pinyin</span>
-                </>
-              )}
-            </button>
-          </div>
-        )}
       </div>
 
       {/* Main Prompt + Mic Workspace */}
@@ -762,6 +924,8 @@ export function SpeakingStudio() {
             </div>
           )}
         </section>
+      )}
+        </>
       )}
     </div>
   );

@@ -18,6 +18,7 @@ describe("SpeakingStudio (Web Speech API)", () => {
       </ProgressProvider>
     );
 
+    fireEvent.click(screen.getByRole("button", { name: /Luyện tất cả/i }));
     fireEvent.click(screen.getByRole("button", { name: /Bấm để đọc/i }));
     expect(screen.getByRole("alert")).toHaveTextContent(
       /chưa hỗ trợ Web Speech API/i
@@ -59,6 +60,7 @@ describe("SpeakingStudio (Web Speech API)", () => {
     );
 
     expect(screen.getByText(/Web Speech API/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Luyện tất cả/i }));
     fireEvent.click(screen.getByRole("button", { name: "Hội thoại" }));
     expect(screen.getByText("請問你是陳月美小姐嗎？")).toBeInTheDocument();
 
@@ -126,7 +128,8 @@ describe("SpeakingStudio (Web Speech API)", () => {
         </ProgressProvider>
       );
 
-      fireEvent.click(screen.getByRole("button", { name: /Bấm để đọc/i }));
+      fireEvent.click(screen.getByRole("button", { name: /Luyện tất cả/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Bấm để đọc/i }));
       const instance = instances[0];
       expect(instance).toBeDefined();
       expect(instance.continuous).toBe(false);

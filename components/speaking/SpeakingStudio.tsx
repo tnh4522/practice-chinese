@@ -388,8 +388,8 @@ export function SpeakingStudio() {
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)]/10 px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary)]">
-                      TOCFL {lesson.level}
+                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      {lesson.level}
                     </span>
                     <span className="inline-flex items-center gap-1 text-xs font-semibold tabular-nums text-[var(--color-muted)]">
                       <BookOpen className="h-3.5 w-3.5" />
@@ -454,8 +454,8 @@ export function SpeakingStudio() {
             <div className="flex flex-wrap items-center gap-2">
               {selectedLesson ? (
                 <>
-                  <span className="rounded-full bg-[var(--color-primary)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-primary)]">
-                    TOCFL {selectedLesson.level}
+                  <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                    {selectedLesson.level}
                   </span>
                   <span className="text-sm font-bold text-[var(--color-ink)]">
                     {selectedLesson.title}

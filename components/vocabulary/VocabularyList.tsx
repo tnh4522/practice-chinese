@@ -207,8 +207,8 @@ function VocabularyListInner({
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)]/10 px-2.5 py-1 text-[11px] font-bold text-[var(--color-primary)]">
-                      TOCFL {topic.level}
+                    <span className="inline-flex items-center rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                      {topic.level}
                     </span>
                     <span
                       className={`text-xs font-semibold tabular-nums ${
@@ -285,8 +285,8 @@ function VocabularyListInner({
           <div className="flex flex-wrap items-center gap-2">
             {selectedTopic ? (
               <>
-                <span className="rounded-full bg-[var(--color-primary)]/10 px-2.5 py-0.5 text-[11px] font-bold text-[var(--color-primary)]">
-                  TOCFL {selectedTopic.level}
+                <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+                  {selectedTopic.level}
                 </span>
                 <span className="text-sm font-bold text-[var(--color-ink)]">
                   {selectedTopic.name}

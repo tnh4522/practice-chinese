@@ -146,7 +146,7 @@ function VocabularyListInner({
   if (viewMode === "catalog") {
     return (
       <div className="space-y-6">
-        <div className="card-surface flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-2">
             {(
               [
@@ -199,7 +199,7 @@ function VocabularyListInner({
                 key={topic.id}
                 type="button"
                 onClick={() => handleSelectTopic(topic.id)}
-                className="card-surface group flex flex-col justify-between gap-4 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
+                className="surface-card group flex flex-col justify-between gap-4 rounded-3xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
@@ -268,7 +268,7 @@ function VocabularyListInner({
 
   return (
     <div className="space-y-6">
-      <div className="card-surface flex flex-wrap items-center justify-between gap-3 p-4">
+      <div className="surface-card flex flex-wrap items-center justify-between gap-3 rounded-3xl p-4">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"

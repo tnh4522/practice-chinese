@@ -476,7 +476,7 @@ export function SpeakingStudio() {
                 key={lesson.id}
                 type="button"
                 onClick={() => handleEnterScope(lesson.id, "vocabulary")}
-                className="card-surface group flex flex-col justify-between gap-4 p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
+                className="surface-card group flex flex-col justify-between gap-4 rounded-3xl p-5 text-left transition hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:shadow-md"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-center justify-between gap-2">

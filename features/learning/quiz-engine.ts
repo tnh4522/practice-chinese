@@ -7,7 +7,10 @@ import type {
   QuizOption,
   QuizQuestion,
   UserProgress,
+  VocabularyItem,
 } from "@/types";
+
+const TARGET_QUIZ_QUESTION_COUNT = 10;
 
 export function checkQuizAnswer(
   question: QuizQuestion,
@@ -85,7 +88,9 @@ export function recordQuizResult(
 }
 
 interface TrackItem {
+  id?: string;
   traditional: string;
+  simplified?: string;
   pinyin?: string;
   vietnamese: string;
   speaker?: string;
@@ -137,15 +142,20 @@ function buildQuestionsFromItems(
   items: TrackItem[],
   kindLabel: string
 ): QuizQuestion[] {
-  const maxQuestions = Math.min(6, items.length);
+  if (items.length === 0) return [];
   const result: QuizQuestion[] = [];
 
-  for (let i = 0; i < maxQuestions; i += 1) {
-    const item = items[i];
-    const isListening = i % 2 === 0;
+  for (let i = 0; i < TARGET_QUIZ_QUESTION_COUNT; i += 1) {
+    const itemIndex = i % items.length;
+    const item = items[itemIndex];
+    const variant = i % 3;
 
-    if (isListening) {
-      const { options, correctAnswer } = pickTrackOptions(items, i, "meaning");
+    if (variant === 0) {
+      const { options, correctAnswer } = pickTrackOptions(
+        items,
+        itemIndex,
+        "meaning"
+      );
       result.push({
         id: `${trackId}-q-${i + 1}`,
         type: "listening",
@@ -156,21 +166,150 @@ function buildQuestionsFromItems(
         options,
         correctAnswer,
         explanation: `${item.traditional}${item.pinyin ? ` (${item.pinyin})` : ""} — ${item.vietnamese}`,
+        vocabularyId: item.id,
       });
-    } else {
-      const { options, correctAnswer } = pickTrackOptions(items, i, "hanzi");
+    } else if (variant === 1) {
+      const { options } = pickTrackOptions(items, itemIndex, "hanzi");
+      const acceptedAnswers = [item.pinyin, item.simplified].filter(
+        (v): v is string => Boolean(v && v.trim())
+      );
       result.push({
         id: `${trackId}-q-${i + 1}`,
-        type: "multiple_choice",
-        prompt: `Chọn câu / từ tiếng Trung đúng nghĩa với: «${item.vietnamese}»`,
+        type: "fill_blank",
+        prompt: `Nghe phát âm (${trackTitle}) và gõ lại chữ Hán hoặc Pinyin (${item.vietnamese}):`,
+        promptSpeechText: item.traditional,
+        options,
+        correctAnswer: item.traditional,
+        acceptedAnswers,
+        explanation: `Đáp án đúng: ${item.traditional}${item.pinyin ? ` (${item.pinyin})` : ""} — ${item.vietnamese}`,
+        vocabularyId: item.id,
+      });
+    } else {
+      const { options, correctAnswer } = pickTrackOptions(
+        items,
+        itemIndex,
+        "hanzi"
+      );
+      result.push({
+        id: `${trackId}-q-${i + 1}`,
+        type: "listening",
+        prompt: `Nghe phát âm (${trackTitle}) và chọn chữ Hán đúng:`,
+        promptSpeechText: item.traditional,
         options,
         correctAnswer,
         explanation: `${item.traditional}${item.pinyin ? ` (${item.pinyin})` : ""} có nghĩa là «${item.vietnamese}».`,
+        vocabularyId: item.id,
       });
     }
   }
 
   return result;
+}
+
+export function buildComprehensiveQuestions(params: {
+  lessonId?: string;
+  fallbackQuestions: QuizQuestion[];
+  lessonVocab?: VocabularyItem[];
+  dialogues?: LessonDialogue[];
+  targetCount?: number;
+}): QuizQuestion[] {
+  const {
+    lessonId = "lesson",
+    fallbackQuestions,
+    lessonVocab = [],
+    dialogues = [],
+    targetCount = TARGET_QUIZ_QUESTION_COUNT,
+  } = params;
+
+  if (fallbackQuestions.length >= targetCount) {
+    return fallbackQuestions;
+  }
+
+  const pool: TrackItem[] = [
+    ...lessonVocab.map((v) => ({
+      id: v.id,
+      traditional: v.traditional,
+      pinyin: v.pinyin,
+      vietnamese: v.vietnamese,
+    })),
+    ...dialogues.flatMap((d) =>
+      d.lines.map((line) => ({
+        speaker: line.speaker,
+        traditional: line.traditional,
+        pinyin: line.pinyin,
+        vietnamese: line.vietnamese,
+      }))
+    ),
+  ];
+
+  if (pool.length < 2) {
+    return fallbackQuestions;
+  }
+
+  const existingPrompts = new Set(fallbackQuestions.map((q) => q.prompt));
+  const existingSpeech = new Set(
+    fallbackQuestions
+      .map((q) => q.promptSpeechText)
+      .filter((v): v is string => Boolean(v))
+  );
+
+  // Prioritize items not already tested by speech in fallbackQuestions
+  const orderedPool = [
+    ...pool.filter((item) => !existingSpeech.has(item.traditional)),
+    ...pool.filter((item) => existingSpeech.has(item.traditional)),
+  ];
+
+  const extraQuestions: QuizQuestion[] = [];
+  const needed = targetCount - fallbackQuestions.length;
+
+  for (let i = 0; i < needed; i += 1) {
+    const itemIndex = i % orderedPool.length;
+    const item = orderedPool[itemIndex];
+    const isTyping = i % 2 === 1;
+
+    if (isTyping) {
+      const { options } = pickTrackOptions(orderedPool, itemIndex, "hanzi");
+      const acceptedAnswers = [item.pinyin, item.simplified].filter(
+        (v): v is string => Boolean(v && v.trim())
+      );
+      extraQuestions.push({
+        id: `${lessonId}-extra-q-${i + 1}`,
+        type: "fill_blank",
+        prompt: `Nghe và gõ lại đáp án tiếng Trung hoặc Pinyin («${item.vietnamese}»):`,
+        promptSpeechText: item.traditional,
+        options,
+        correctAnswer: item.traditional,
+        acceptedAnswers,
+        explanation: `Đáp án đúng: ${item.traditional}${item.pinyin ? ` (${item.pinyin})` : ""} — ${item.vietnamese}`,
+        vocabularyId: item.id,
+      });
+    } else {
+      const { options, correctAnswer } = pickTrackOptions(
+        orderedPool,
+        itemIndex,
+        i % 4 === 0 ? "meaning" : "hanzi"
+      );
+      const prompt =
+        i % 4 === 0
+          ? `Nghe phát âm và chọn nghĩa tiếng Việt đúng:`
+          : `Nghe phát âm và chọn chữ Hán đúng («${item.vietnamese}»):`;
+
+      extraQuestions.push({
+        id: `${lessonId}-extra-q-${i + 1}`,
+        type: "listening",
+        prompt: existingPrompts.has(prompt)
+          ? `${prompt} (#${i + 1})`
+          : prompt,
+        promptSpeechText: item.traditional,
+        options,
+        correctAnswer,
+        explanation: `${item.traditional}${item.pinyin ? ` (${item.pinyin})` : ""} — ${item.vietnamese}`,
+        vocabularyId: item.id,
+      });
+    }
+  }
+
+  return [...fallbackQuestions, ...extraQuestions];
 }
 
 export function buildQuestionsForTrack(params: {
@@ -180,6 +319,9 @@ export function buildQuestionsForTrack(params: {
   matchingDialogue?: LessonDialogue;
   trackContent?: AudioTrackContent;
   fallbackQuestions: QuizQuestion[];
+  lessonId?: string;
+  lessonVocab?: VocabularyItem[];
+  dialogues?: LessonDialogue[];
 }): { questions: QuizQuestion[]; isTrackSpecific: boolean } {
   const {
     trackId,
@@ -188,10 +330,20 @@ export function buildQuestionsForTrack(params: {
     matchingDialogue,
     trackContent,
     fallbackQuestions,
+    lessonId,
+    lessonVocab,
+    dialogues,
   } = params;
 
+  const comprehensive = buildComprehensiveQuestions({
+    lessonId,
+    fallbackQuestions,
+    lessonVocab,
+    dialogues,
+  });
+
   if (isDefaultTrack) {
-    return { questions: fallbackQuestions, isTrackSpecific: false };
+    return { questions: comprehensive, isTrackSpecific: false };
   }
 
   if (matchingDialogue && matchingDialogue.lines.length >= 2) {
@@ -234,5 +386,5 @@ export function buildQuestionsForTrack(params: {
     }
   }
 
-  return { questions: fallbackQuestions, isTrackSpecific: false };
+  return { questions: comprehensive, isTrackSpecific: false };
 }

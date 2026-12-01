@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { AudioButton } from "@/components/audio/AudioButton";
 import type { QuizQuestion } from "@/types";
 
 interface FillBlankQuestionProps {
@@ -18,9 +19,21 @@ export function FillBlankQuestion({
 }: FillBlankQuestionProps) {
   return (
     <div className="space-y-4">
-      <p className="hanzi text-lg font-semibold leading-relaxed text-[var(--color-ink)]">
-        {question.prompt}
-      </p>
+      <div className="space-y-3">
+        <p className="hanzi text-lg font-semibold leading-relaxed text-[var(--color-ink)]">
+          {question.prompt}
+        </p>
+
+        {(question.promptSpeechText || question.promptAudioSrc) && (
+          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-paper)] p-4">
+            <AudioButton
+              text={question.promptSpeechText ?? ""}
+              audioSrc={question.promptAudioSrc}
+              label="Nghe câu hỏi"
+            />
+          </div>
+        )}
+      </div>
 
       <div>
         <label

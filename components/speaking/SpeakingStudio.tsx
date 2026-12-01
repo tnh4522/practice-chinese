@@ -509,7 +509,7 @@ export function SpeakingStudio() {
                   <span className="text-[var(--color-muted)]">
                     Từ vựng · Hội thoại · Ví dụ
                   </span>
-                  <span className="text-[var(--color-primary)] group-hover:underline">
+                  <span className="inline-flex items-center gap-1 rounded-xl bg-[var(--color-primary)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition group-hover:bg-[var(--color-primary-dark)]">
                     Luyện nói →
                   </span>
                 </div>

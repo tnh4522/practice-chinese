@@ -244,7 +244,7 @@ function VocabularyListInner({
                       <BookOpen className="h-3.5 w-3.5" />
                       {stats.total} từ vựng
                     </span>
-                    <span className="text-[var(--color-primary)] group-hover:underline">
+                    <span className="inline-flex items-center gap-1 rounded-xl bg-[var(--color-primary)] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition group-hover:bg-[var(--color-primary-dark)]">
                       Xem từ vựng →
                     </span>
                   </div>

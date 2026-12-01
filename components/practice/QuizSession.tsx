@@ -9,6 +9,7 @@ import {
   getVocabularyByLessonId,
 } from "@/data";
 import {
+  buildComprehensiveQuestions,
   buildQuestionsForTrack,
   calculateQuizScore,
   checkQuizAnswer,
@@ -69,7 +70,15 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
 
   const { questions, isTrackSpecific } = useMemo(() => {
     if (!currentTrack) {
-      return { questions: quiz.questions, isTrackSpecific: false };
+      return {
+        questions: buildComprehensiveQuestions({
+          lessonId: lesson.id,
+          fallbackQuestions: quiz.questions,
+          lessonVocab,
+          dialogues: lesson.dialogues,
+        }),
+        isTrackSpecific: false,
+      };
     }
     return buildQuestionsForTrack({
       trackId: currentTrack.id,
@@ -78,8 +87,20 @@ export function QuizSession({ lesson, quiz }: QuizSessionProps) {
       matchingDialogue,
       trackContent,
       fallbackQuestions: quiz.questions,
+      lessonId: lesson.id,
+      lessonVocab,
+      dialogues: lesson.dialogues,
     });
-  }, [audioTracks, currentTrack, matchingDialogue, quiz.questions, trackContent]);
+  }, [
+    audioTracks,
+    currentTrack,
+    lesson.dialogues,
+    lesson.id,
+    lessonVocab,
+    matchingDialogue,
+    quiz.questions,
+    trackContent,
+  ]);
 
   const total = questions.length;
   const currentQuestion = questions[currentIndex];

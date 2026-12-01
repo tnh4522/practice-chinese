@@ -9,11 +9,9 @@ import {
   ChevronRight,
   Eye,
   EyeOff,
-  Globe,
   Layers,
   Mic,
   RotateCcw,
-  Sparkles,
   Square,
 } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
@@ -34,13 +32,13 @@ import {
   detectSpeechPlatformContext,
   getSpeechRecognitionConstructor,
   mapSpeechErrorToVietnamese,
-  SPEECH_LANG_OPTIONS,
   type SpeechRecognitionInstance,
   type SpeechRecognitionLang,
 } from "@/features/speaking/web-speech-client";
 
 type StudioMode = SpeakingCategory | "free";
 
+const DEFAULT_SPEECH_LANG: SpeechRecognitionLang = "zh-TW";
 const CATALOG_PAGE_SIZE = 6;
 
 const MODE_TABS: Array<{ id: StudioMode; label: string }> = [
@@ -62,7 +60,6 @@ export function SpeakingStudio() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [pinyinOverride, setPinyinOverride] = useState<boolean | null>(null);
   const [customTarget, setCustomTarget] = useState("");
-  const [speechLang, setSpeechLang] = useState<SpeechRecognitionLang>("zh-TW");
 
   const [isListening, setIsListening] = useState(false);
   const [listeningSeconds, setListeningSeconds] = useState(0);
@@ -75,10 +72,6 @@ export function SpeakingStudio() {
     null
   );
   const [freeTranscript, setFreeTranscript] = useState<string | null>(null);
-  const [practiceStats, setPracticeStats] = useState({
-    attempts: 0,
-    passed: 0,
-  });
 
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -167,20 +160,12 @@ export function SpeakingStudio() {
           reviewedCount: 1,
           activityType: "speaking",
         });
-        setPracticeStats((prev) => ({
-          attempts: prev.attempts + 1,
-          passed: prev.passed + (trimmed.length > 0 ? 1 : 0),
-        }));
         return;
       }
 
       const evalResult = evaluateSpokenReading(targetText, trimmed);
       setEvaluation(evalResult);
       setFreeTranscript(null);
-      setPracticeStats((prev) => ({
-        attempts: prev.attempts + 1,
-        passed: prev.passed + (evalResult.passed ? 1 : 0),
-      }));
       recordStudySession({
         durationSeconds: Math.max(3, Math.round(durationSec)),
         learnedCount: evalResult.passed ? 1 : 0,
@@ -212,7 +197,7 @@ export function SpeakingStudio() {
     suppressAmbientForGame(true);
 
     const recognition = new RecognitionCtor();
-    recognition.lang = speechLang;
+    recognition.lang = DEFAULT_SPEECH_LANG;
     // iOS Safari & mobile WebKit fail with "network" when continuous = true
     recognition.continuous = !platform.isIOS && !platform.isMobile;
     recognition.interimResults = true;
@@ -332,87 +317,6 @@ export function SpeakingStudio() {
 
   return (
     <div className="space-y-6">
-      {/* Header Banner & Web Speech API Config */}
-      <section className="surface-card rounded-3xl p-4 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-[var(--color-gold-border)]/40 bg-[var(--color-gold-soft)] px-3 py-1 text-xs font-bold text-[var(--color-gold)]">
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Web Speech API</span>
-            </div>
-            <h2 className="font-heading text-2xl font-extrabold text-[var(--color-ink)]">
-              Luyện đọc tiếng Trung Phồn thể
-            </h2>
-            <p className="max-w-2xl text-sm leading-relaxed text-[var(--color-muted)]">
-              Nghe phát âm mẫu Đài Loan, bấm micro để đọc thành tiếng và xem chữ Hán nhận diện theo thời gian thực ngay trên trình duyệt.
-            </p>
-          </div>
-
-          <div className="hidden shrink-0 items-center lg:flex">
-            <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] px-4 py-2.5 text-center">
-              <div className="tabular-nums text-lg font-extrabold text-[var(--color-jade)]">
-                {practiceStats.passed}/{practiceStats.attempts}
-              </div>
-              <div className="text-[11px] font-medium text-[var(--color-muted)]">
-                Lượt đạt (≥70%)
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Dialect Selector (+ mobile-only compact stats on the same row) */}
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-3 sm:p-4">
-          <div className="flex items-center gap-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-card)] px-3 py-1.5 lg:hidden">
-            <span className="tabular-nums text-base font-extrabold text-[var(--color-jade)]">
-              {practiceStats.passed}/{practiceStats.attempts}
-            </span>
-            <span className="text-[11px] font-medium leading-tight text-[var(--color-muted)]">
-              Lượt đạt (≥70%)
-            </span>
-          </div>
-
-          <div className="flex items-center gap-2">
-            <span className="hidden items-center gap-1.5 text-xs font-bold text-[var(--color-ink)] sm:inline-flex">
-              <Globe className="h-3.5 w-3.5 text-[var(--color-jade)]" aria-hidden="true" />
-              Ngôn ngữ nhận diện:
-            </span>
-            <div className="inline-flex rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] p-0.5">
-              {SPEECH_LANG_OPTIONS.map((option) => {
-                const selected = option.id === speechLang;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    disabled={isListening}
-                    onClick={() => setSpeechLang(option.id)}
-                    className={cn(
-                      "min-h-[34px] rounded-lg px-2.5 py-1 text-xs font-bold transition-colors disabled:opacity-60 sm:px-3",
-                      selected
-                        ? "bg-[var(--color-primary)] text-white"
-                        : "text-[var(--color-ink)] hover:bg-[var(--color-paper-alt)]"
-                    )}
-                  >
-                    {option.label}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <span
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold",
-              isListening
-                ? "bg-[var(--color-danger-soft)] text-[var(--color-seal)]"
-                : "bg-[var(--color-jade-soft)] text-[var(--color-jade)]"
-            )}
-          >
-            <Mic className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>{isListening ? "Đang thu âm..." : "Sẵn sàng nhận diện"}</span>
-          </span>
-        </div>
-      </section>
-
       {selectedScope === null ? (
         <div className="space-y-6">
           <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">

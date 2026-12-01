@@ -204,7 +204,7 @@ For simple tasks, proceed directly after verifying the relevant code and documen
 - Preserve existing uncommitted user changes.
 - Never overwrite unrelated modifications.
 - Do not reset, clean, or force-push without explicit authorization.
-- Do not commit or push unless explicitly requested.
+- After completing a task and passing all relevant checks (`lint`, `typecheck`, `test`), automatically stage, commit, and push changes to `origin/master` unless the user explicitly asks not to.
 - Review `git diff` before completing the task.
 - Include framework-generated instruction changes when required to keep the working tree clean.
 

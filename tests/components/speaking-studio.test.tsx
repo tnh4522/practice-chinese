@@ -59,7 +59,7 @@ describe("SpeakingStudio (Web Speech API)", () => {
       </ProgressProvider>
     );
 
-    expect(screen.getByText(/Web Speech API/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Ngôn ngữ nhận diện/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Luyện tất cả/i }));
     fireEvent.click(screen.getByRole("button", { name: "Hội thoại" }));
     expect(screen.getByText("請問你是陳月美小姐嗎？")).toBeInTheDocument();

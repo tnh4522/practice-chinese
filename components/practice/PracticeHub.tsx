@@ -61,9 +61,6 @@ export function PracticeHub() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <p className="text-xs font-medium text-[var(--color-muted)]">
-            Audio MP3 trực tiếp từ SGK Đương Đại 1 + hội thoại & quiz kiểm tra
-          </p>
           <Link
             href="/speaking"
             className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border border-[var(--color-gold-border)]/40 bg-[var(--color-gold-soft)] px-3 py-1.5 text-xs font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)]"

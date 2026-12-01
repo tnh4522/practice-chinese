@@ -320,7 +320,11 @@ export function SpeakingStudio() {
       {selectedScope === null ? (
         <div className="space-y-6">
           <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
+            <div
+              className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5"
+              role="group"
+              aria-label="Lọc bài luyện đọc theo cấp độ"
+            >
               {(
                 [
                   { value: "ALL", label: `Tất cả ${ALL_LESSONS.length} bài` },
@@ -337,10 +341,10 @@ export function SpeakingStudio() {
                       setCatalogLevel(opt.value);
                       setCatalogPage(1);
                     }}
-                    className={`min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                    className={`min-h-[38px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
                       active
-                        ? "bg-[var(--color-primary)] text-white shadow-sm"
-                        : "bg-[var(--color-card)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+                        ? "bg-[var(--color-primary)] text-white shadow-xs"
+                        : "text-[var(--color-ink)] hover:bg-[var(--color-card)]"
                     }`}
                   >
                     {opt.label}

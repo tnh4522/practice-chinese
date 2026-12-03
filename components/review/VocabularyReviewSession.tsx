@@ -96,6 +96,7 @@ export function VocabularyReviewSession({
     masterVocabulary,
     toggleBookmarkVocabulary,
     recordStudySession,
+    updateSettings,
   } = useProgress();
   const { play, isPlaying } = useAudio();
 
@@ -113,8 +114,7 @@ export function VocabularyReviewSession({
   const [selectedTopicId, setSelectedTopicId] = useState<string>(
     initialTopicId ?? ALL_TOPICS[0]?.id ?? "ALL"
   );
-  const [pinyinOverride, setPinyinOverride] = useState<boolean | null>(null);
-  const showPinyin = pinyinOverride ?? settings.showPinyin;
+  const showPinyin = settings.showPinyin;
   const [autoPlayAudio, setAutoPlayAudio] = useState<boolean>(false);
   const [showNote, setShowNote] = useState<boolean>(false);
 
@@ -394,7 +394,7 @@ export function VocabularyReviewSession({
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => setPinyinOverride(!showPinyin)}
+                onClick={() => updateSettings({ showPinyin: !showPinyin })}
                 aria-pressed={showPinyin}
                 className={cn(
                   "inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
@@ -408,7 +408,7 @@ export function VocabularyReviewSession({
                 ) : (
                   <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
                 )}
-                <span>Pinyin</span>
+                <span>{showPinyin ? "Pinyin: Bật" : "Pinyin: Tắt"}</span>
               </button>
 
               <button
@@ -599,7 +599,7 @@ export function VocabularyReviewSession({
               </h2>
 
               <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 text-sm text-[var(--color-muted)]">
-                {(showPinyin || selectedOptionId !== null) && (
+                {showPinyin && (
                   <span className="font-mono text-base font-medium text-[var(--color-muted)]">
                     /{currentItem.pinyin}/
                   </span>
@@ -717,9 +717,11 @@ export function VocabularyReviewSession({
                     >
                       {currentItem.examples[0].traditional}
                     </p>
-                    <p className="text-xs text-[var(--color-muted)]">
-                      {currentItem.examples[0].pinyin}
-                    </p>
+                    {showPinyin && (
+                      <p className="text-xs text-[var(--color-muted)]">
+                        {currentItem.examples[0].pinyin}
+                      </p>
+                    )}
                     <p className="text-xs font-medium text-[var(--color-ink)]">
                       {currentItem.examples[0].vietnamese}
                     </p>

@@ -312,6 +312,11 @@ describe("HanziPath UI Components", () => {
     fireEvent.click(saveBtn);
     expect(screen.getByRole("button", { name: /^Đã lưu$/i })).toBeInTheDocument();
 
+    const pinyinToggle = screen.getByRole("button", { name: /Pinyin: Bật/i });
+    fireEvent.click(pinyinToggle);
+    expect(screen.getByRole("button", { name: /Pinyin: Tắt/i })).toBeInTheDocument();
+    expect(screen.queryByText(new RegExp(`/${ALL_VOCABULARY[0].pinyin}/`))).not.toBeInTheDocument();
+
     const radioGroup = screen.getByRole("radiogroup", {
       name: /Chọn nghĩa tiếng Việt đúng/i,
     });

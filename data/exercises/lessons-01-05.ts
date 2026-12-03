@@ -475,7 +475,7 @@ export const EXERCISES_01_05: LessonExerciseSet[] = [
       },
       {
         id: "ex02-4a-2",
-        vietnamese: "Đây là bác sĩ/giáo viên của anh trai tôi. (sách của anh trai tôi)",
+        vietnamese: "Đây là sách của anh trai tôi.",
         correctChinese: "這是我哥哥的書。",
         pinyin: "Zhè shì wǒ gēge de shū.",
         explanation: "Sử dụng 「我哥哥的書」 (sách của anh trai tôi).",

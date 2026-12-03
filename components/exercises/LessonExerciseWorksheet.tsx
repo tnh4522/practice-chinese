@@ -628,7 +628,7 @@ export function LessonExerciseWorksheet({
                             "font-bold",
                             isOk
                               ? "text-[var(--color-jade)]"
-                              : "text-[var(--color-primary)]"
+                              : "text-[var(--color-seal)]"
                           )}
                         >
                           {isOk ? "Đúng" : "Chưa đúng"} · Đáp án {q.correctAnswer}.{" "}
@@ -666,7 +666,14 @@ export function LessonExerciseWorksheet({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--color-border)] p-4"
+                  className={cn(
+                    "rounded-xl border p-4",
+                    submitted
+                      ? isOk
+                        ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
+                      : "border-[var(--color-border)]"
+                  )}
                 >
                   <div className="flex flex-wrap items-baseline gap-1 text-xl font-semibold text-[var(--color-ink)]">
                     <span className="mr-1.5 font-sans text-sm font-bold text-[var(--color-muted)]">
@@ -766,7 +773,14 @@ export function LessonExerciseWorksheet({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--color-border)] p-4"
+                  className={cn(
+                    "rounded-xl border p-4",
+                    submitted
+                      ? isOk
+                        ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
+                      : "border-[var(--color-border)]"
+                  )}
                 >
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="text-sm font-bold text-[var(--color-muted)]">
@@ -836,7 +850,7 @@ export function LessonExerciseWorksheet({
                             "font-bold",
                             isOk
                               ? "text-[var(--color-jade)]"
-                              : "text-[var(--color-primary)]"
+                              : "text-[var(--color-seal)]"
                           )}
                         >
                           {isOk ? "Đúng" : "Sai"} · Đáp án chuẩn:{" "}
@@ -882,7 +896,14 @@ export function LessonExerciseWorksheet({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--color-border)] p-4"
+                  className={cn(
+                    "rounded-xl border p-4",
+                    submitted
+                      ? isOk
+                        ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
+                      : "border-[var(--color-border)]"
+                  )}
                 >
                   <p className="text-sm font-semibold text-[var(--color-ink)]">
                     {idx + 1}. {q.vietnamese}
@@ -907,7 +928,7 @@ export function LessonExerciseWorksheet({
                               "font-bold",
                               isOk
                                 ? "text-[var(--color-jade)]"
-                                : "text-[var(--color-primary)]"
+                                : "text-[var(--color-seal)]"
                             )}
                           >
                             {isOk ? "Đúng" : "Sai"} · Đáp án mẫu:{" "}
@@ -949,7 +970,14 @@ export function LessonExerciseWorksheet({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--color-border)] p-4"
+                  className={cn(
+                    "rounded-xl border p-4",
+                    submitted
+                      ? isOk
+                        ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
+                      : "border-[var(--color-border)]"
+                  )}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-baseline gap-2 text-xl font-semibold text-[var(--color-ink)]">
@@ -980,7 +1008,7 @@ export function LessonExerciseWorksheet({
                               "font-bold",
                               isOk
                                 ? "text-[var(--color-jade)]"
-                                : "text-[var(--color-primary)]"
+                                : "text-[var(--color-seal)]"
                             )}
                           >
                             {isOk ? "Đúng" : "Cần kiểm tra lại"} · Đáp án mẫu:{" "}
@@ -1069,7 +1097,14 @@ export function LessonExerciseWorksheet({
               return (
                 <div
                   key={q.id}
-                  className="rounded-xl border border-[var(--color-border)] p-4"
+                  className={cn(
+                    "rounded-xl border p-4",
+                    submitted
+                      ? isOk
+                        ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
+                      : "border-[var(--color-border)]"
+                  )}
                 >
                   <div className="flex flex-wrap items-baseline gap-1 text-lg font-semibold text-[var(--color-ink)]">
                     <span className="mr-1 font-sans text-sm font-bold text-[var(--color-muted)]">

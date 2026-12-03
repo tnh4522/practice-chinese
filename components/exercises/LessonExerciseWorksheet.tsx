@@ -839,7 +839,7 @@ export function LessonExerciseWorksheet({
                               : "text-[var(--color-primary)]"
                           )}
                         >
-                          {isOk ? "Đúng" : "Chưa khớp"} · Đáp án chuẩn:{" "}
+                          {isOk ? "Đúng" : "Sai"} · Đáp án chuẩn:{" "}
                         </span>
                         <span className="hanzi text-sm font-bold text-[var(--color-ink)]">
                           {q.correctSentence}
@@ -910,7 +910,7 @@ export function LessonExerciseWorksheet({
                                 : "text-[var(--color-primary)]"
                             )}
                           >
-                            {isOk ? "Đúng" : "Chưa khớp tự động"} · Đáp án mẫu:{" "}
+                            {isOk ? "Đúng" : "Sai"} · Đáp án mẫu:{" "}
                           </span>
                           <span className="hanzi text-sm font-bold text-[var(--color-ink)]">
                             {q.correctChinese}

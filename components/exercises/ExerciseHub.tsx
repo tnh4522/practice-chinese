@@ -7,13 +7,18 @@ import {
   Award,
   CheckCircle2,
   ClipboardCheck,
+  Eye,
   FileText,
 } from "lucide-react";
 import { ALL_LESSON_EXERCISES } from "@/data";
 import { countExerciseQuestions } from "@/features/learning/exercise-engine";
 import { useProgress } from "@/hooks/useProgress";
 import { QUIZ_PASS_SCORE } from "@/lib/constants";
-import { countDraftAnswered, loadExerciseDraft } from "@/lib/storage/exercise-draft";
+import {
+  countDraftAnswered,
+  loadExerciseDraft,
+  loadLastExerciseSubmission,
+} from "@/lib/storage/exercise-draft";
 import { cn } from "@/lib/utils";
 import { Pagination } from "@/components/common/Pagination";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -142,6 +147,10 @@ export function ExerciseHub() {
           const questionCount = countExerciseQuestions(exSet);
           const passed = Boolean(exProgress?.completed);
           const draft = isHydrated ? loadExerciseDraft(exSet.lessonId) : null;
+          const lastSubmission = isHydrated
+            ? loadLastExerciseSubmission(exSet.lessonId)
+            : null;
+          const canReview = Boolean(lastSubmission || draft?.submitted);
           const draftCount = draft && !draft.submitted ? countDraftAnswered(draft) : 0;
 
           return (
@@ -216,15 +225,29 @@ export function ExerciseHub() {
                   {questionCount} câu hỏi tự luyện
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  {canReview && (
+                    <Link
+                      href={`/exercises/${exSet.lessonId}?mode=review`}
+                      className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3.5 py-1.5 text-xs font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-jade)] hover:text-[var(--color-jade)]"
+                    >
+                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Xem lại bài đã làm</span>
+                    </Link>
+                  )}
+
                   <Link
-                    href={`/exercises/${exSet.lessonId}`}
+                    href={
+                      draftCount > 0 || !canReview
+                        ? `/exercises/${exSet.lessonId}`
+                        : `/exercises/${exSet.lessonId}?mode=new`
+                    }
                     className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full bg-[var(--color-primary)] px-4 py-1.5 text-xs font-bold text-white hover:bg-[var(--color-primary-dark)]"
                   >
                     <span>
                       {draftCount > 0
                         ? "Tiếp tục làm"
-                        : exProgress
+                        : canReview || exProgress
                           ? "Làm lại bài tập"
                           : "Làm bài tập"}
                     </span>

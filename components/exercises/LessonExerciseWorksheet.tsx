@@ -27,7 +27,10 @@ import { QUIZ_PASS_SCORE } from "@/lib/constants";
 import {
   clearExerciseDraft,
   loadExerciseDraft,
+  loadLastExerciseSubmission,
   saveExerciseDraft,
+  saveLastExerciseSubmission,
+  type ExerciseSubmissionRecord,
 } from "@/lib/storage/exercise-draft";
 import { cn } from "@/lib/utils";
 import { AudioButton } from "@/components/audio/AudioButton";
@@ -66,6 +69,9 @@ export function LessonExerciseWorksheet({
   const [manualOverrides, setManualOverrides] = useState<Record<string, boolean>>({});
   const [showPassageTranslation, setShowPassageTranslation] = useState(false);
   const [draftRestored, setDraftRestored] = useState(false);
+  const [lastSubmission, setLastSubmission] =
+    useState<ExerciseSubmissionRecord | null>(null);
+  const [isReviewingHistory, setIsReviewingHistory] = useState(false);
 
   const startedAtRef = useRef<number | null>(null);
   const answerKeyRef = useRef<HTMLDivElement | null>(null);
@@ -76,12 +82,36 @@ export function LessonExerciseWorksheet({
     draftHydratedRef.current = false;
 
     const draft = loadExerciseDraft(exerciseSet.lessonId);
+    const savedSubmission = loadLastExerciseSubmission(exerciseSet.lessonId);
+    const mode =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("mode")
+        : null;
+
     queueMicrotask(() => {
-      if (draft) {
+      setLastSubmission(savedSubmission);
+
+      if (mode === "review" && savedSubmission) {
+        setAnswers(savedSubmission.answers);
+        setOrderSelections(savedSubmission.orderSelections);
+        setManualOverrides(savedSubmission.manualOverrides);
+        setSubmitted(true);
+        setIsReviewingHistory(true);
+        setDraftRestored(false);
+      } else if (mode === "new") {
+        clearExerciseDraft(exerciseSet.lessonId);
+        setAnswers({});
+        setOrderSelections({});
+        setManualOverrides({});
+        setSubmitted(false);
+        setIsReviewingHistory(false);
+        setDraftRestored(false);
+      } else if (draft) {
         setAnswers(draft.answers);
         setOrderSelections(draft.orderSelections);
         setManualOverrides(draft.manualOverrides);
         setSubmitted(draft.submitted);
+        setIsReviewingHistory(false);
         setDraftRestored(
           Object.values(draft.answers).some((v) => v.trim().length > 0) ||
             draft.submitted
@@ -92,14 +122,21 @@ export function LessonExerciseWorksheet({
   }, [exerciseSet.id, exerciseSet.lessonId]);
 
   useEffect(() => {
-    if (!draftHydratedRef.current) return;
+    if (!draftHydratedRef.current || isReviewingHistory) return;
     saveExerciseDraft(exerciseSet.lessonId, {
       answers,
       orderSelections,
       manualOverrides,
       submitted,
     });
-  }, [answers, exerciseSet.lessonId, manualOverrides, orderSelections, submitted]);
+  }, [
+    answers,
+    exerciseSet.lessonId,
+    isReviewingHistory,
+    manualOverrides,
+    orderSelections,
+    submitted,
+  ]);
 
   const totalQuestions = useMemo(
     () => countExerciseQuestions(exerciseSet),
@@ -181,12 +218,26 @@ export function LessonExerciseWorksheet({
     }
     setAnswers(normalizedAnswers);
     setSubmitted(true);
+    setIsReviewingHistory(false);
 
     const result = gradeLessonExerciseSet(
       exerciseSet,
       normalizedAnswers,
       manualOverrides
     );
+    saveLastExerciseSubmission(exerciseSet.lessonId, {
+      answers: normalizedAnswers,
+      orderSelections,
+      manualOverrides,
+      score: result.percentage,
+    });
+    setLastSubmission({
+      answers: normalizedAnswers,
+      orderSelections,
+      manualOverrides,
+      score: result.percentage,
+      submittedAt: new Date().toISOString(),
+    });
     const startedAt = startedAtRef.current ?? Date.now();
     const durationSeconds = Math.max(
       10,
@@ -206,16 +257,55 @@ export function LessonExerciseWorksheet({
     setOrderSelections({});
     setManualOverrides({});
     setSubmitted(false);
+    setIsReviewingHistory(false);
     setOnlyWrong(false);
     setShowPassageTranslation(false);
     setDraftRestored(false);
     startedAtRef.current = Date.now();
   };
 
+  const handleEnterReviewHistory = () => {
+    if (!lastSubmission) return;
+    setAnswers(lastSubmission.answers);
+    setOrderSelections(lastSubmission.orderSelections);
+    setManualOverrides(lastSubmission.manualOverrides);
+    setSubmitted(true);
+    setIsReviewingHistory(true);
+    setOnlyWrong(false);
+  };
+
+  const handleExitReviewHistory = () => {
+    const draft = loadExerciseDraft(exerciseSet.lessonId);
+    setIsReviewingHistory(false);
+    setOnlyWrong(false);
+    if (draft && !draft.submitted) {
+      setAnswers(draft.answers);
+      setOrderSelections(draft.orderSelections);
+      setManualOverrides(draft.manualOverrides);
+      setSubmitted(false);
+      setDraftRestored(true);
+    } else {
+      handleReset();
+    }
+  };
+
   const handleManualOverride = (questionId: string, isCorrect: boolean) => {
     const nextOverrides = { ...manualOverrides, [questionId]: isCorrect };
     setManualOverrides(nextOverrides);
     const updated = gradeLessonExerciseSet(exerciseSet, answers, nextOverrides);
+    saveLastExerciseSubmission(exerciseSet.lessonId, {
+      answers,
+      orderSelections,
+      manualOverrides: nextOverrides,
+      score: updated.percentage,
+    });
+    setLastSubmission({
+      answers,
+      orderSelections,
+      manualOverrides: nextOverrides,
+      score: updated.percentage,
+      submittedAt: new Date().toISOString(),
+    });
     completeExercise(exerciseSet.lessonId, updated.percentage, 10, totalQuestions);
   };
 
@@ -238,13 +328,43 @@ export function LessonExerciseWorksheet({
         </Link>
 
         <div className="flex flex-wrap items-center gap-2">
-          {answeredCount > 0 && (
-            <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-jade-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-jade)]">
-              <Save className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>
-                {draftRestored ? "Đã khôi phục bài làm" : "Đã tự động lưu"}
+          {isReviewingHistory ? (
+            <>
+              <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-gold-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-gold)]">
+                <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Đang xem lại bài đã nộp</span>
               </span>
-            </span>
+              <button
+                type="button"
+                onClick={handleExitReviewHistory}
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-primary)]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Quay lại bài đang làm</span>
+              </button>
+            </>
+          ) : (
+            <>
+              {answeredCount > 0 && (
+                <span className="inline-flex min-h-[36px] items-center gap-1.5 rounded-xl bg-[var(--color-jade-soft)] px-3 py-1 text-xs font-semibold text-[var(--color-jade)]">
+                  <Save className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>
+                    {draftRestored ? "Đã khôi phục bài làm" : "Đã tự động lưu"}
+                  </span>
+                </span>
+              )}
+
+              {!submitted && lastSubmission && (
+                <button
+                  type="button"
+                  onClick={handleEnterReviewHistory}
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)] hover:border-[var(--color-jade)] hover:text-[var(--color-jade)]"
+                >
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Xem lại bài đã làm</span>
+                </button>
+              )}
+            </>
           )}
 
           {answeredCount > 0 && !submitted && (

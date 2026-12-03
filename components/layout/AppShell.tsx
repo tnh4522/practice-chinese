@@ -23,9 +23,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [isAudioFocusRoute]);
 
   return (
-    <div className="min-h-screen bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <div className="min-h-screen overflow-x-hidden bg-[var(--color-paper)] text-[var(--color-ink)]">
       <AppSidebar />
-      <div className="flex min-h-screen flex-col lg:pl-[96px]">
+      <div className="flex min-h-screen min-w-0 flex-col lg:pl-[96px]">
         {isHydrated && (!storageAvailable || storageError) && (
           <div
             role="status"
@@ -36,7 +36,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         )}
 
-        <main className="flex-1 pb-24 lg:pb-6">
+        <main className="min-w-0 flex-1 pb-24 lg:pb-6">
           <ViewTransition
             key={pathname}
             enter="page-crossfade"

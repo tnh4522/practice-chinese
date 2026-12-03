@@ -16,11 +16,11 @@ export function GrammarCard({ item }: GrammarCardProps) {
   const preview = item.examples[0];
 
   return (
-    <article className="surface-card flex flex-col justify-between rounded-3xl p-5 transition-all hover:border-[var(--color-jade)]/50 hover:shadow-md">
-      <div>
-        <div className="flex items-center justify-between gap-2">
-          <span className="rounded-lg bg-[var(--color-primary)] px-2.5 py-0.5 text-xs font-bold text-white">
-            TOCFL {item.level}
+    <article className="surface-card flex min-w-0 flex-col justify-between rounded-3xl p-4 transition-all hover:border-[var(--color-jade)]/50 hover:shadow-md sm:p-5">
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="rounded-full bg-[var(--color-primary)] px-2.5 py-0.5 text-[11px] font-bold text-white">
+            {item.level}
           </span>
           {item.notes && item.notes.length > 0 && (
             <span className="rounded-lg bg-[var(--color-gold-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--color-gold)]">
@@ -30,13 +30,13 @@ export function GrammarCard({ item }: GrammarCardProps) {
         </div>
 
         <Link href={`/grammar/${item.id}`} className="group mt-3.5 block">
-          <h3 className="font-heading text-xl font-bold text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-jade)]">
+          <h3 className="font-heading text-lg font-bold text-[var(--color-ink)] transition-colors group-hover:text-[var(--color-jade)] sm:text-xl">
             {item.title}
           </h3>
         </Link>
 
         <div className="mt-2.5 rounded-2xl border border-[var(--color-jade)]/25 bg-[var(--color-jade-soft)]/55 px-3.5 py-2.5">
-          <p className="hanzi text-sm font-bold text-[var(--color-ink)]">
+          <p className="hanzi break-words text-sm font-bold text-[var(--color-ink)]">
             {item.pattern}
           </p>
         </div>

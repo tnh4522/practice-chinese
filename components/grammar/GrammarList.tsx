@@ -32,7 +32,7 @@ export function GrammarList() {
     <div className="space-y-6">
       <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:flex-row sm:items-center sm:justify-between">
         <div
-          className="inline-flex flex-wrap gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5"
+          className="flex w-full flex-wrap gap-1.5 rounded-2xl border border-[var(--color-gold-border)]/30 bg-[var(--color-gold-soft)] p-1.5 sm:inline-flex sm:w-auto"
           role="group"
           aria-label="Lọc ngữ pháp theo cấp độ"
         >
@@ -46,7 +46,7 @@ export function GrammarList() {
                   setLevel(lvl);
                   setPage(1);
                 }}
-                className={`min-h-[38px] rounded-xl px-4 py-1.5 text-xs font-bold transition-colors sm:text-sm ${
+                className={`min-h-[38px] flex-1 rounded-xl px-3 py-1.5 text-xs font-bold transition-colors sm:flex-initial sm:px-4 sm:text-sm ${
                   active
                     ? "bg-[var(--color-primary)] text-white shadow-xs"
                     : "text-[var(--color-ink)] hover:bg-[var(--color-card)]"
@@ -100,7 +100,7 @@ export function GrammarList() {
         />
       ) : (
         <>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {paginatedItems.map((item) => (
               <GrammarCard key={item.id} item={item} />
             ))}

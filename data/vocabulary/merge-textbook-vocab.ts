@@ -81,9 +81,14 @@ export function buildCompleteTextbookVocabulary(
     contentsByLesson.set(content.lessonId, list);
   }
 
-  const seenKeys = new Set<string>(
-    curatedVocabulary.map((item) => `${item.topicId}::${item.traditional.trim()}`)
-  );
+  const seenTraditional = new Set<string>();
+  const dedupedCurated: VocabularyItem[] = [];
+  for (const item of curatedVocabulary) {
+    const key = item.traditional.trim();
+    if (seenTraditional.has(key)) continue;
+    seenTraditional.add(key);
+    dedupedCurated.push(item);
+  }
 
   const additions: VocabularyItem[] = [];
 
@@ -96,9 +101,8 @@ export function buildCompleteTextbookVocabulary(
 
     for (const entry of content.vocabulary) {
       const traditional = entry.traditional.trim();
-      const dedupeKey = `${lesson.topicId}::${traditional}`;
-      if (seenKeys.has(dedupeKey)) continue;
-      seenKeys.add(dedupeKey);
+      if (seenTraditional.has(traditional)) continue;
+      seenTraditional.add(traditional);
 
       const example = findExampleForWord(
         traditional,
@@ -122,7 +126,7 @@ export function buildCompleteTextbookVocabulary(
     }
   }
 
-  return [...curatedVocabulary, ...additions];
+  return [...dedupedCurated, ...additions];
 }
 
 export function enrichLessonsWithFullVocabulary(

@@ -1,7 +1,7 @@
 import type { VocabularyItem } from "@/types";
 
 /**
- * Từ vựng bổ sung từ slide bài giảng (Bài 1-1, Bài 1-2, Bài 2-1)
+ * Từ vựng bổ sung từ slide bài giảng (Bài 1-1, Bài 1-2, Bài 2-1, Bài 3-1, Bài 3-2)
  * chưa có trong danh sách từ vựng gốc của từng bài.
  */
 export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
@@ -432,5 +432,296 @@ export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
       },
     ],
     tags: ["bài 2", "slide", "đại từ"],
+  },
+
+  // Bài 3 (dd1-l03) — Thời gian, hoạt động cuối tuần, giao tiếp & ẩm thực mở rộng
+  {
+    id: "dd1-slide-03-01",
+    traditional: "前天",
+    pinyin: "qiántiān",
+    vietnamese: "Hôm kia",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "前天晚上我去喝咖啡。",
+        pinyin: "Qiántiān wǎnshang wǒ qù hē kāfēi.",
+        vietnamese: "Tối hôm kia tôi đi uống cà phê.",
+      },
+    ],
+    tags: ["bài 3", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-03-02",
+    traditional: "昨天",
+    pinyin: "zuótiān",
+    vietnamese: "Hôm qua",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "昨天我和爸爸去運動。",
+        pinyin: "Zuótiān wǒ hé bàba qù yùndòng.",
+        vietnamese: "Hôm qua tôi và bố đi tập thể dục.",
+      },
+    ],
+    tags: ["bài 3", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-03-03",
+    traditional: "上午",
+    pinyin: "shàngwǔ",
+    vietnamese: "Buổi sáng (khoảng 8h–11h)",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "明天上午我們去打網球。",
+        pinyin: "Míngtiān shàngwǔ wǒmen qù dǎ wǎngqiú.",
+        vietnamese: "Sáng mai chúng ta đi chơi tennis.",
+      },
+    ],
+    tags: ["bài 3", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-03-04",
+    traditional: "中午",
+    pinyin: "zhōngwǔ",
+    vietnamese: "Buổi trưa",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "今天中午你想喝茶還是咖啡？",
+        pinyin: "Jīntiān zhōngwǔ nǐ xiǎng hē chá háishì kāfēi?",
+        vietnamese: "Trưa nay bạn muốn uống trà hay cà phê?",
+      },
+    ],
+    tags: ["bài 3", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-03-05",
+    traditional: "晚上",
+    pinyin: "wǎnshang",
+    vietnamese: "Buổi tối",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "今天晚上我們去看電影，好不好？",
+        pinyin: "Jīntiān wǎnshang wǒmen qù kàn diànyǐng, hǎo bu hǎo?",
+        vietnamese: "Tối nay chúng ta đi xem phim, được không?",
+      },
+    ],
+    tags: ["bài 3", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-03-06",
+    traditional: "常常",
+    pinyin: "chángcháng",
+    vietnamese: "Thường, thường xuyên",
+    partOfSpeech: "adverb",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "早上我常常運動。",
+        pinyin: "Zǎoshang wǒ chángcháng yùndòng.",
+        vietnamese: "Buổi sáng tôi thường xuyên tập thể dục.",
+      },
+    ],
+    tags: ["bài 3", "slide", "phó từ"],
+  },
+  {
+    id: "dd1-slide-03-07",
+    traditional: "踢",
+    pinyin: "tī",
+    vietnamese: "Đá (bằng chân)",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "你喜歡踢足球嗎？",
+        pinyin: "Nǐ xǐhuan tī zúqiú ma?",
+        vietnamese: "Bạn thích đá bóng không?",
+      },
+    ],
+    tags: ["bài 3", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-03-08",
+    traditional: "難",
+    pinyin: "nán",
+    vietnamese: "Khó",
+    partOfSpeech: "adjective",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "我覺得中文很難。",
+        pinyin: "Wǒ juéde Zhōngwén hěn nán.",
+        vietnamese: "Tôi cảm thấy tiếng Trung rất khó.",
+      },
+    ],
+    tags: ["bài 3", "slide", "tính từ"],
+  },
+  {
+    id: "dd1-slide-03-09",
+    traditional: "什麼樣",
+    pinyin: "shénmeyàng",
+    vietnamese: "Như thế nào, kiểu gì",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "他是什麼樣的人？",
+        pinyin: "Tā shì shénmeyàng de rén?",
+        vietnamese: "Anh ấy là người như thế nào?",
+      },
+    ],
+    tags: ["bài 3", "slide", "đại từ"],
+  },
+  {
+    id: "dd1-slide-03-10",
+    traditional: "老公",
+    pinyin: "lǎogōng",
+    vietnamese: "Chồng",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "週末你老公常常看電影嗎？",
+        pinyin: "Zhōumò nǐ lǎogōng chángcháng kàn diànyǐng ma?",
+        vietnamese: "Cuối tuần chồng bạn có thường xem phim không?",
+      },
+    ],
+    tags: ["bài 3", "slide", "gia đình"],
+  },
+  {
+    id: "dd1-slide-03-11",
+    traditional: "電影院",
+    pinyin: "diànyǐngyuàn",
+    vietnamese: "Rạp chiếu phim",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "今天晚上你想去電影院看電影嗎？",
+        pinyin: "Jīntiān wǎnshang nǐ xiǎng qù diànyǐngyuàn kàn diànyǐng ma?",
+        vietnamese: "Tối nay bạn muốn đi rạp chiếu phim xem phim không?",
+      },
+    ],
+    tags: ["bài 3", "slide", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-03-12",
+    traditional: "妳",
+    pinyin: "nǐ",
+    vietnamese: "Bạn, chị, cô (dùng cho nữ)",
+    partOfSpeech: "pronoun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "妳喜歡看臺灣電影嗎？",
+        pinyin: "Nǐ xǐhuan kàn Táiwān diànyǐng ma?",
+        vietnamese: "Bạn (nữ) có thích xem phim Đài Loan không?",
+      },
+    ],
+    tags: ["bài 3", "slide", "đại từ"],
+  },
+  {
+    id: "dd1-slide-03-13",
+    traditional: "英文",
+    pinyin: "Yīngwén",
+    vietnamese: "Tiếng Anh",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "你喜歡學中文還是英文？",
+        pinyin: "Nǐ xǐhuan xué Zhōngwén háishì Yīngwén?",
+        vietnamese: "Bạn thích học tiếng Trung hay tiếng Anh?",
+      },
+    ],
+    tags: ["bài 3", "slide", "ngôn ngữ"],
+  },
+  {
+    id: "dd1-slide-03-14",
+    traditional: "學習",
+    pinyin: "xuéxí",
+    vietnamese: "Học, học tập",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "你喜歡學習什麼？",
+        pinyin: "Nǐ xǐhuan xuéxí shénme?",
+        vietnamese: "Bạn thích học tập cái gì?",
+      },
+    ],
+    tags: ["bài 3", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-03-15",
+    traditional: "做菜",
+    pinyin: "zuòcài",
+    vietnamese: "Nấu ăn, làm món ăn",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "我們一起做菜吧。",
+        pinyin: "Wǒmen yìqǐ zuòcài ba.",
+        vietnamese: "Chúng ta cùng nhau nấu ăn nhé.",
+      },
+    ],
+    tags: ["bài 3", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-03-16",
+    traditional: "午飯",
+    pinyin: "wǔfàn",
+    vietnamese: "Bữa trưa",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "我們一起吃午飯吧。",
+        pinyin: "Wǒmen yìqǐ chī wǔfàn ba.",
+        vietnamese: "Chúng ta cùng ăn bữa trưa nhé.",
+      },
+    ],
+    tags: ["bài 3", "slide", "ẩm thực"],
+  },
+  {
+    id: "dd1-slide-03-17",
+    traditional: "早飯",
+    pinyin: "zǎofàn",
+    vietnamese: "Bữa sáng",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l03",
+    examples: [
+      {
+        traditional: "早上我常在家吃早飯。",
+        pinyin: "Zǎoshang wǒ cháng zài jiā chī zǎofàn.",
+        vietnamese: "Buổi sáng tôi thường ăn sáng ở nhà.",
+      },
+    ],
+    tags: ["bài 3", "slide", "ẩm thực"],
   },
 ];

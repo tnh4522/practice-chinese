@@ -493,7 +493,7 @@ export function LessonExerciseWorksheet({
                     submitted
                       ? isOk
                         ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]/40"
-                        : "border-[var(--color-primary)] bg-[var(--color-primary-soft)]/40"
+                        : "border-[var(--color-seal)] bg-[var(--color-danger-soft)]/50"
                       : "border-[var(--color-border)] bg-[var(--color-card)]"
                   )}
                 >
@@ -529,7 +529,7 @@ export function LessonExerciseWorksheet({
                         (isOk ? (
                           <CheckCircle2 className="h-5 w-5 shrink-0 text-[var(--color-jade)]" aria-hidden="true" />
                         ) : (
-                          <XCircle className="h-5 w-5 shrink-0 text-[var(--color-primary)]" aria-hidden="true" />
+                          <XCircle className="h-5 w-5 shrink-0 text-[var(--color-seal)]" aria-hidden="true" />
                         ))}
                     </div>
                   </div>
@@ -537,7 +537,7 @@ export function LessonExerciseWorksheet({
                   {submitted && (
                     <div className="mt-2.5 border-t border-[var(--color-border)] pt-2 text-xs text-[var(--color-muted)]">
                       {missingTone && (
-                        <p className="mb-1 font-semibold text-[var(--color-primary)]">
+                        <p className="mb-1 font-semibold text-[var(--color-seal)]">
                           Chú ý: Bạn viết đúng chữ cái nhưng còn thiếu hoặc sai dấu thanh điệu!
                         </p>
                       )}

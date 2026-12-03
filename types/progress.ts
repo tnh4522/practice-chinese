@@ -1,5 +1,7 @@
 export type RecallRating = "again" | "known";
 
+export type SrsRating = "again" | "hard" | "good" | "easy";
+
 export type VocabularyStatus = "new" | "learning" | "known";
 
 export interface VocabularyProgress {
@@ -8,6 +10,8 @@ export interface VocabularyProgress {
   correctCount: number;
   incorrectCount: number;
   knownStreak: number;
+  bookmarked?: boolean;
+  mastered?: boolean;
   lastReviewedAt?: string;
   nextReviewAt?: string;
 }

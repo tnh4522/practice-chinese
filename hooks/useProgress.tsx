@@ -24,7 +24,10 @@ import {
 } from "@/features/storage/storage-service";
 import {
   applyRecallRating,
+  applySrsRating,
+  markVocabularyMastered,
   setManualVocabularyStatus,
+  toggleVocabularyBookmark,
 } from "@/features/learning/review-engine";
 import { recordQuizResult } from "@/features/learning/quiz-engine";
 import { recordExerciseResult } from "@/features/learning/exercise-engine";
@@ -42,6 +45,7 @@ import type {
   GameModeKey,
   HanziPathBackup,
   RecallRating,
+  SrsRating,
   StudySession,
   ThemeMode,
   UserProgress,
@@ -58,6 +62,9 @@ interface ProgressContextValue {
   storageAvailable: boolean;
   storageError: string | null;
   rateVocabulary: (vocabularyId: string, rating: RecallRating) => void;
+  rateVocabularySrs: (vocabularyId: string, rating: SrsRating) => void;
+  masterVocabulary: (vocabularyId: string) => void;
+  toggleBookmarkVocabulary: (vocabularyId: string) => void;
   setVocabularyStatus: (vocabularyId: string, status: VocabularyStatus) => void;
   recordStudySession: (
     params: Omit<StudySession, "id" | "date"> & { date?: string }
@@ -173,6 +180,78 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
           vocabularyId,
           rating,
           now
+        );
+        const next: UserProgress = {
+          ...prev,
+          vocabulary: {
+            ...prev.vocabulary,
+            [vocabularyId]: updatedVocab,
+          },
+          updatedAt: now.toISOString(),
+        };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
+
+  const rateVocabularySrs = useCallback(
+    (vocabularyId: string, rating: SrsRating) => {
+      setProgress((prev) => {
+        const now = new Date();
+        const updatedVocab = applySrsRating(
+          prev.vocabulary[vocabularyId],
+          vocabularyId,
+          rating,
+          now
+        );
+        const next: UserProgress = {
+          ...prev,
+          vocabulary: {
+            ...prev.vocabulary,
+            [vocabularyId]: updatedVocab,
+          },
+          updatedAt: now.toISOString(),
+        };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
+
+  const masterVocabulary = useCallback(
+    (vocabularyId: string) => {
+      setProgress((prev) => {
+        const now = new Date();
+        const updatedVocab = markVocabularyMastered(
+          prev.vocabulary[vocabularyId],
+          vocabularyId,
+          now
+        );
+        const next: UserProgress = {
+          ...prev,
+          vocabulary: {
+            ...prev.vocabulary,
+            [vocabularyId]: updatedVocab,
+          },
+          updatedAt: now.toISOString(),
+        };
+        persistProgress(next);
+        return next;
+      });
+    },
+    [persistProgress]
+  );
+
+  const toggleBookmarkVocabulary = useCallback(
+    (vocabularyId: string) => {
+      setProgress((prev) => {
+        const now = new Date();
+        const updatedVocab = toggleVocabularyBookmark(
+          prev.vocabulary[vocabularyId],
+          vocabularyId
         );
         const next: UserProgress = {
           ...prev,
@@ -372,6 +451,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       storageAvailable,
       storageError,
       rateVocabulary,
+      rateVocabularySrs,
+      masterVocabulary,
+      toggleBookmarkVocabulary,
       setVocabularyStatus,
       recordStudySession,
       completeQuiz,
@@ -390,6 +472,9 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
       storageAvailable,
       storageError,
       rateVocabulary,
+      rateVocabularySrs,
+      masterVocabulary,
+      toggleBookmarkVocabulary,
       setVocabularyStatus,
       recordStudySession,
       completeQuiz,

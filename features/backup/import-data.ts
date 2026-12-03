@@ -73,6 +73,8 @@ function mergeVocabEntry(
     correctCount: Math.max(a.correctCount, b.correctCount),
     incorrectCount: Math.max(a.incorrectCount, b.incorrectCount),
     knownStreak: Math.max(a.knownStreak ?? 0, b.knownStreak ?? 0),
+    bookmarked: Boolean(a.bookmarked || b.bookmarked) || undefined,
+    mastered: Boolean(a.mastered || b.mastered) || undefined,
     lastReviewedAt:
       (primary.lastReviewedAt ?? "") >= (secondary.lastReviewedAt ?? "")
         ? primary.lastReviewedAt

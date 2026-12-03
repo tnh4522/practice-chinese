@@ -20,14 +20,14 @@ export function useAudio() {
   }, []);
 
   const play = useCallback(
-    async (text: string, audioSrc?: string) => {
+    async (text: string, audioSrc?: string, rateOverride?: number) => {
       setIsPlaying(true);
       try {
         const result = await playPronunciation({
           text,
           audioSrc,
           mode: settings.preferredAudioMode,
-          rate: settings.speechRate,
+          rate: rateOverride ?? settings.speechRate,
           enabled: settings.audioEnabled,
         });
         setLastResult(result);

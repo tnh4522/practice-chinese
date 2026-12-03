@@ -2,7 +2,7 @@
 
 import React, { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, Clock, RotateCcw } from "lucide-react";
+import { CheckCircle2, Clock, Layers, ListChecks, RotateCcw } from "lucide-react";
 import { getVocabularyById } from "@/data";
 import { formatRelativeReviewTime } from "@/lib/date";
 import { useProgress } from "@/hooks/useProgress";
@@ -11,12 +11,14 @@ import { LoadingState } from "@/components/common/LoadingState";
 import { ProgressBar } from "@/components/common/ProgressBar";
 import { Flashcard } from "@/components/flashcards/Flashcard";
 import { FlashcardControls } from "@/components/flashcards/FlashcardControls";
+import { VocabularyReviewSession } from "@/components/review/VocabularyReviewSession";
 import type { RecallRating, VocabularyItem } from "@/types";
 
 export function ReviewQueue() {
   const { progress, settings, summary, now, isHydrated, rateVocabulary, recordStudySession } =
     useProgress();
 
+  const [reviewMode, setReviewMode] = useState<"mcq" | "flashcard">("mcq");
   const [queueIds, setQueueIds] = useState<string[] | null>(null);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [revealed, setRevealed] = useState(false);
@@ -125,7 +127,38 @@ export function ReviewQueue() {
         </div>
       </div>
 
-      {sessionDone ? (
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-card)] p-1">
+          <button
+            type="button"
+            onClick={() => setReviewMode("mcq")}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              reviewMode === "mcq"
+                ? "bg-[var(--color-primary)] text-white"
+                : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            }`}
+          >
+            <ListChecks className="h-4 w-4" aria-hidden="true" />
+            <span>Trắc nghiệm SRS</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setReviewMode("flashcard")}
+            className={`inline-flex min-h-[38px] items-center gap-2 rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              reviewMode === "flashcard"
+                ? "bg-[var(--color-primary)] text-white"
+                : "text-[var(--color-muted)] hover:text-[var(--color-ink)]"
+            }`}
+          >
+            <Layers className="h-4 w-4" aria-hidden="true" />
+            <span>Thẻ lật Flashcard</span>
+          </button>
+        </div>
+      </div>
+
+      {reviewMode === "mcq" ? (
+        <VocabularyReviewSession initialSource="due" />
+      ) : sessionDone ? (
         <div className="surface-elevated rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-jade-soft)] text-[var(--color-jade)]">
             <CheckCircle2 className="h-7 w-7" aria-hidden="true" />

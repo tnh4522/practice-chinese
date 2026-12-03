@@ -204,6 +204,8 @@ export const vocabularyProgressSchema = z.object({
   correctCount: z.number().int().nonnegative(),
   incorrectCount: z.number().int().nonnegative(),
   knownStreak: z.number().int().nonnegative().default(0),
+  bookmarked: z.boolean().optional(),
+  mastered: z.boolean().optional(),
   lastReviewedAt: z.string().optional(),
   nextReviewAt: z.string().optional(),
 });

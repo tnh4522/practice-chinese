@@ -17,6 +17,7 @@ import { BackupPanel } from "@/components/settings/BackupPanel";
 import { SettingsPanel } from "@/components/settings/SettingsPanel";
 import { QuizSession } from "@/components/practice/QuizSession";
 import { LessonExerciseWorksheet } from "@/components/exercises/LessonExerciseWorksheet";
+import { VocabularyReviewSession } from "@/components/review/VocabularyReviewSession";
 import { DEFAULT_USER_SETTINGS, createDefaultUserProgress } from "@/lib/constants";
 import { createBackupPayload, serializeBackup } from "@/features/backup/export-data";
 
@@ -289,5 +290,38 @@ describe("HanziPath UI Components", () => {
 
     expect(wenkaiRadio).toHaveAttribute("aria-checked", "true");
     expect(document.documentElement.dataset.zhFont).toBe("wenkai");
+  });
+
+  it("renders VocabularyReviewSession with MCQ options, 4-level SRS buttons, Thành thạo and Lưu", async () => {
+    window.localStorage.clear();
+
+    render(
+      <ProgressProvider>
+        <VocabularyReviewSession initialSource="new" />
+      </ProgressProvider>
+    );
+
+    expect(await screen.findByText(/Chọn đáp án đúng/i)).toBeInTheDocument();
+    expect(screen.getByText(/Đã ôn 0 lần/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /HỌC LẠI/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /KHÓ/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /TỐT/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /DỄ/i })).toBeInTheDocument();
+
+    const saveBtn = screen.getByRole("button", { name: /^Lưu$/i });
+    fireEvent.click(saveBtn);
+    expect(screen.getByRole("button", { name: /^Đã lưu$/i })).toBeInTheDocument();
+
+    const radioGroup = screen.getByRole("radiogroup", {
+      name: /Chọn nghĩa tiếng Việt đúng/i,
+    });
+    const firstOption = radioGroup.querySelectorAll("button")[0];
+    expect(firstOption).toBeTruthy();
+    fireEvent.click(firstOption);
+
+    // After answering, example sentence block appears and clicking TỐT advances to word 2
+    expect(screen.getByText(/Ví dụ ·/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /TỐT/i }));
+    expect(screen.getByText(/Từ 2 \/ 20/i)).toBeInTheDocument();
   });
 });

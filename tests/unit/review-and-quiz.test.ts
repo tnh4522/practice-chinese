@@ -3,10 +3,16 @@ import { ALL_GRAMMAR, ALL_QUIZZES, ALL_VOCABULARY } from "@/data";
 import { createDefaultUserProgress } from "@/lib/constants";
 import {
   applyRecallRating,
+  applySrsRating,
   filterGrammar,
   filterVocabulary,
+  formatSrsIntervalLabel,
+  generateVocabularyMcqOptions,
   getDueVocabularyIds,
   getNextReviewDate,
+  getSrsIntervalMinutes,
+  markVocabularyMastered,
+  toggleVocabularyBookmark,
 } from "@/features/learning/review-engine";
 import {
   calculateQuizScore,
@@ -125,5 +131,41 @@ describe("Review, Search, Quiz & Progress Engines", () => {
     expect(summary.totalStudySeconds).toBe(90);
     expect(summary.levelStats.A1.completedLessons).toBe(1);
     expect(summary.recommendedLesson.id).toBe("dd1-lesson-02");
+  });
+
+  it("supports 4-level SRS ratings, mastering, bookmarking, and MCQ distractor generation", () => {
+    const base = new Date("2026-11-26T08:00:00.000Z");
+
+    expect(formatSrsIntervalLabel(getSrsIntervalMinutes("again", 2))).toBe("10 phút");
+    expect(formatSrsIntervalLabel(getSrsIntervalMinutes("hard", 0))).toBe("12 giờ");
+    expect(formatSrsIntervalLabel(getSrsIntervalMinutes("good", 0))).toBe("1 ngày");
+    expect(formatSrsIntervalLabel(getSrsIntervalMinutes("easy", 0))).toBe("3 ngày");
+
+    const afterGood = applySrsRating(undefined, "dd1-01-01", "good", base);
+    expect(afterGood.status).toBe("known");
+    expect(afterGood.knownStreak).toBe(1);
+    expect(afterGood.correctCount).toBe(1);
+
+    const afterAgain = applySrsRating(afterGood, "dd1-01-01", "again", base);
+    expect(afterAgain.status).toBe("learning");
+    expect(afterAgain.knownStreak).toBe(0);
+    expect(afterAgain.incorrectCount).toBe(1);
+
+    const mastered = markVocabularyMastered(afterAgain, "dd1-01-01", base);
+    expect(mastered.status).toBe("known");
+    expect(mastered.mastered).toBe(true);
+    expect(mastered.knownStreak).toBeGreaterThanOrEqual(4);
+
+    const bookmarked = toggleVocabularyBookmark(mastered, "dd1-01-01");
+    expect(bookmarked.bookmarked).toBe(true);
+    const unbookmarked = toggleVocabularyBookmark(bookmarked, "dd1-01-01");
+    expect(unbookmarked.bookmarked).toBe(false);
+
+    const target = ALL_VOCABULARY[0];
+    const options = generateVocabularyMcqOptions(target, ALL_VOCABULARY, 4);
+    expect(options).toHaveLength(4);
+    expect(options.some((item) => item.id === target.id)).toBe(true);
+    const meanings = new Set(options.map((item) => item.vietnamese.trim().toLowerCase()));
+    expect(meanings.size).toBe(4);
   });
 });

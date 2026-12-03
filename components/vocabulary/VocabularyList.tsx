@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, Layers } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, BookOpen, Layers, Sparkles } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import { ALL_TOPICS, ALL_VOCABULARY } from "@/data";
 import { filterVocabulary } from "@/features/learning/review-engine";
@@ -180,14 +181,23 @@ function VocabularyListInner({
             })}
           </div>
 
-          <button
-            type="button"
-            onClick={handleViewAll}
-            className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 py-2 text-xs font-bold text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
-          >
-            <Layers className="h-4 w-4 text-[var(--color-primary)]" />
-            Xem tất cả ({ALL_VOCABULARY.length} từ)
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href="/vocabulary/review"
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl bg-[var(--color-primary)] px-4 py-2 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--color-primary-dark)]"
+            >
+              <Sparkles className="h-4 w-4" />
+              Học & Ôn tập SRS
+            </Link>
+            <button
+              type="button"
+              onClick={handleViewAll}
+              className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-4 py-2 text-xs font-bold text-[var(--color-ink)] transition hover:border-[var(--color-primary)] hover:text-[var(--color-primary)]"
+            >
+              <Layers className="h-4 w-4 text-[var(--color-primary)]" />
+              Xem tất cả ({ALL_VOCABULARY.length} từ)
+            </button>
+          </div>
         </div>
 
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -299,6 +309,18 @@ function VocabularyListInner({
             )}
           </div>
         </div>
+
+        <Link
+          href={
+            topicId !== "ALL"
+              ? `/vocabulary/review?topic=${encodeURIComponent(topicId)}`
+              : "/vocabulary/review"
+          }
+          className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl bg-[var(--color-primary)] px-3.5 py-1.5 text-xs font-bold text-white shadow-xs transition hover:bg-[var(--color-primary-dark)]"
+        >
+          <Sparkles className="h-3.5 w-3.5" />
+          <span>Ôn tập chủ đề này</span>
+        </Link>
       </div>
 
       <VocabularyFilters

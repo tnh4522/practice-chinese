@@ -568,7 +568,7 @@ export function VocabularyReviewSession({
           />
 
           {/* Main Centered Learning Card */}
-          <div className="surface-elevated rounded-3xl p-4 sm:p-6">
+          <div className="surface-elevated flex min-h-[380px] flex-col justify-between rounded-3xl p-5 sm:min-h-[430px] sm:p-7 lg:p-8">
             {/* Top Meta Row */}
             <div className="flex items-center justify-between gap-2">
               <button
@@ -608,7 +608,7 @@ export function VocabularyReviewSession({
             {/* Word & Pronunciation */}
             <div className="mt-2 text-center">
               <h2
-                className="hanzi text-4xl font-extrabold tracking-wide text-[var(--color-ink)] sm:text-5xl"
+                className="hanzi text-4xl font-extrabold tracking-wide text-[var(--color-ink)] sm:text-5xl lg:text-6xl"
                 lang="zh-Hant"
               >
                 {currentItem.traditional}
@@ -658,7 +658,7 @@ export function VocabularyReviewSession({
             <div
               role="radiogroup"
               aria-label="Chọn nghĩa tiếng Việt đúng"
-              className="mt-2.5 grid gap-2.5 sm:grid-cols-2"
+              className="mt-3 grid gap-3 sm:grid-cols-2"
             >
               {options.map((option, idx) => {
                 const isSelected = selectedOptionId === option.id;
@@ -674,7 +674,7 @@ export function VocabularyReviewSession({
                     disabled={hasAnswered}
                     onClick={() => handleSelectOption(option.id)}
                     className={cn(
-                      "flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all",
+                      "flex w-full items-center gap-3.5 rounded-2xl border px-4 py-3.5 text-left transition-all sm:py-4",
                       !hasAnswered &&
                         "border-[var(--color-border-strong)] bg-[var(--color-card)] hover:border-[var(--color-primary)] hover:bg-[var(--color-paper-alt)]",
                       showCorrectStyle &&

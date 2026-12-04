@@ -358,10 +358,10 @@ export function VocabularyReviewSession({
   return (
     <div
       className={cn(
-        "mx-auto",
+        "mx-auto w-full",
         hideSourceSelector
-          ? "max-w-3xl space-y-5"
-          : "grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start lg:gap-6"
+          ? "max-w-3xl space-y-4"
+          : "grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start lg:gap-6"
       )}
     >
       {!hideSourceSelector && (
@@ -558,7 +558,7 @@ export function VocabularyReviewSession({
           }
         />
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-3.5">
           <ProgressBar
             value={currentIndex + 1}
             max={deckItems.length}
@@ -568,7 +568,7 @@ export function VocabularyReviewSession({
           />
 
           {/* Main Centered Learning Card */}
-          <div className="surface-elevated rounded-3xl p-5 sm:p-8">
+          <div className="surface-elevated rounded-3xl p-4 sm:p-6">
             {/* Top Meta Row */}
             <div className="flex items-center justify-between gap-2">
               <button
@@ -606,7 +606,7 @@ export function VocabularyReviewSession({
             )}
 
             {/* Word & Pronunciation */}
-            <div className="mt-4 text-center">
+            <div className="mt-2 text-center">
               <h2
                 className="hanzi text-4xl font-extrabold tracking-wide text-[var(--color-ink)] sm:text-5xl"
                 lang="zh-Hant"
@@ -614,7 +614,7 @@ export function VocabularyReviewSession({
                 {currentItem.traditional}
               </h2>
 
-              <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5 text-sm text-[var(--color-muted)]">
+              <div className="mt-2 flex flex-wrap items-center justify-center gap-2.5 text-sm text-[var(--color-muted)]">
                 {showPinyin && (
                   <span className="font-mono text-base font-medium text-[var(--color-muted)]">
                     /{currentItem.pinyin}/
@@ -650,7 +650,7 @@ export function VocabularyReviewSession({
             </div>
 
             {/* Multiple-Choice Prompt */}
-            <p className="mt-6 text-center text-xs font-semibold text-[var(--color-muted)]">
+            <p className="mt-4 text-center text-xs font-semibold text-[var(--color-muted)]">
               Chọn đáp án đúng
             </p>
 
@@ -658,7 +658,7 @@ export function VocabularyReviewSession({
             <div
               role="radiogroup"
               aria-label="Chọn nghĩa tiếng Việt đúng"
-              className="mt-3 space-y-2.5"
+              className="mt-2.5 grid gap-2.5 sm:grid-cols-2"
             >
               {options.map((option, idx) => {
                 const isSelected = selectedOptionId === option.id;
@@ -764,7 +764,7 @@ export function VocabularyReviewSession({
                   type="button"
                   onClick={() => handleSrsRate(btn.rating)}
                   className={cn(
-                    "flex min-h-[64px] flex-col items-center justify-center rounded-2xl border px-3 py-2.5 text-center transition-all hover:-translate-y-0.5 active:translate-y-0",
+                    "flex min-h-[54px] flex-col items-center justify-center rounded-2xl border px-3 py-2 text-center transition-all hover:-translate-y-0.5 active:translate-y-0",
                     btn.containerClass
                   )}
                 >

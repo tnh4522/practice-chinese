@@ -356,11 +356,21 @@ export function VocabularyReviewSession({
   ).length;
 
   return (
-    <div className="mx-auto max-w-3xl space-y-5">
+    <div
+      className={cn(
+        "mx-auto",
+        hideSourceSelector
+          ? "max-w-3xl space-y-5"
+          : "grid max-w-6xl gap-5 lg:grid-cols-[minmax(0,1fr)_310px] lg:items-start lg:gap-6"
+      )}
+    >
       {!hideSourceSelector && (
-        <div className="surface-card flex flex-col gap-3 rounded-3xl p-4 sm:p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap gap-2">
+        <aside className="surface-card order-1 flex flex-col gap-4 rounded-3xl p-4 sm:p-5 lg:order-2 lg:sticky lg:top-6">
+          <div className="space-y-2">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+              Nguồn từ vựng
+            </p>
+            <div className="grid grid-cols-2 gap-2">
               {(
                 [
                   {
@@ -380,7 +390,7 @@ export function VocabularyReviewSession({
                   type="button"
                   onClick={() => handleSourceChange(tab.id)}
                   className={cn(
-                    "min-h-[38px] rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors",
+                    "min-h-[38px] rounded-xl px-3 py-1.5 text-center text-xs font-bold transition-colors",
                     source === tab.id
                       ? "bg-[var(--color-primary)] text-white shadow-xs"
                       : "border border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-muted)] hover:text-[var(--color-ink)]"
@@ -390,47 +400,11 @@ export function VocabularyReviewSession({
                 </button>
               ))}
             </div>
-
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => updateSettings({ showPinyin: !showPinyin })}
-                aria-pressed={showPinyin}
-                className={cn(
-                  "inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
-                  showPinyin
-                    ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)] text-[var(--color-jade)]"
-                    : "border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-muted)]"
-                )}
-              >
-                {showPinyin ? (
-                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>{showPinyin ? "Pinyin: Bật" : "Pinyin: Tắt"}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setAutoPlayAudio((prev) => !prev)}
-                aria-pressed={autoPlayAudio}
-                className={cn(
-                  "inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
-                  autoPlayAudio
-                    ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
-                    : "border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-muted)]"
-                )}
-              >
-                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Tự đọc</span>
-              </button>
-            </div>
           </div>
 
           {(source === "new" || source === "topic") && (
-            <div className="flex flex-wrap items-center gap-2 border-t border-[var(--color-border)] pt-3">
-              <div className="flex items-center gap-1.5">
+            <div className="space-y-2.5 border-t border-[var(--color-border)] pt-3">
+              <div className="flex flex-wrap items-center gap-1.5">
                 {(["ALL", "A1", "A2"] as const).map((lvl) => (
                   <button
                     key={lvl}
@@ -459,7 +433,7 @@ export function VocabularyReviewSession({
                     setSelectedTopicId(e.target.value);
                     resetDeckState(null);
                   }}
-                  className="min-h-[36px] flex-1 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)]"
+                  className="min-h-[38px] w-full rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-card)] px-3 py-1.5 text-xs font-semibold text-[var(--color-ink)]"
                 >
                   <option value="ALL">Tất cả chủ đề</option>
                   {ALL_TOPICS.filter(
@@ -473,9 +447,51 @@ export function VocabularyReviewSession({
               )}
             </div>
           )}
-        </div>
+
+          <div className="space-y-2 border-t border-[var(--color-border)] pt-3">
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
+              Tùy chọn hiển thị
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => updateSettings({ showPinyin: !showPinyin })}
+                aria-pressed={showPinyin}
+                className={cn(
+                  "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  showPinyin
+                    ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)] text-[var(--color-jade)]"
+                    : "border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-muted)]"
+                )}
+              >
+                {showPinyin ? (
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+                <span>{showPinyin ? "Pinyin: Bật" : "Pinyin: Tắt"}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setAutoPlayAudio((prev) => !prev)}
+                aria-pressed={autoPlayAudio}
+                className={cn(
+                  "inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
+                  autoPlayAudio
+                    ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]"
+                    : "border-[var(--color-border-strong)] bg-[var(--color-card)] text-[var(--color-muted)]"
+                )}
+              >
+                <Volume2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Tự đọc</span>
+              </button>
+            </div>
+          </div>
+        </aside>
       )}
 
+      <div className="order-2 min-w-0 space-y-5 lg:order-1">
       {sessionDone ? (
         <div className="surface-elevated rounded-3xl p-8 text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[var(--color-jade-soft)] text-[var(--color-jade)]">
@@ -797,6 +813,7 @@ export function VocabularyReviewSession({
           </div>
         </div>
       )}
+      </div>
     </div>
   );
 }

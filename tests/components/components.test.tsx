@@ -324,8 +324,9 @@ describe("HanziPath UI Components", () => {
     expect(firstOption).toBeTruthy();
     fireEvent.click(firstOption);
 
-    // After answering, example sentence block appears and clicking TỐT advances to word 2
-    expect(screen.getByText(/Ví dụ ·/i)).toBeInTheDocument();
+    // After answering, options lock, example block stays hidden, and clicking TỐT advances to word 2
+    expect(firstOption).toBeDisabled();
+    expect(screen.queryByText(/Ví dụ ·/i)).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /TỐT/i }));
     expect(screen.getByText(/Từ 2 \/ 20/i)).toBeInTheDocument();
   });

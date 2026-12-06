@@ -24,7 +24,6 @@ import { useAudio } from "@/hooks/useAudio";
 import { useProgress } from "@/hooks/useProgress";
 import { PART_OF_SPEECH_LABELS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
-import { AudioButton } from "@/components/audio/AudioButton";
 import { EmptyState } from "@/components/common/EmptyState";
 import { LoadingState } from "@/components/common/LoadingState";
 import { ProgressBar } from "@/components/common/ProgressBar";
@@ -718,39 +717,6 @@ export function VocabularyReviewSession({
                 );
               })}
             </div>
-
-            {/* Revealed Context After Answering */}
-            {selectedOptionId !== null && currentItem.examples[0] && (
-              <div className="mt-5 rounded-2xl border border-[var(--color-border)] bg-[var(--color-paper)] p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="space-y-1">
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--color-muted)]">
-                      Ví dụ · {PART_OF_SPEECH_LABELS[currentItem.partOfSpeech]}
-                    </div>
-                    <p
-                      className="hanzi text-base font-bold text-[var(--color-ink)]"
-                      lang="zh-Hant"
-                    >
-                      {currentItem.examples[0].traditional}
-                    </p>
-                    {showPinyin && (
-                      <p className="text-xs text-[var(--color-muted)]">
-                        {currentItem.examples[0].pinyin}
-                      </p>
-                    )}
-                    <p className="text-xs font-medium text-[var(--color-ink)]">
-                      {currentItem.examples[0].vietnamese}
-                    </p>
-                  </div>
-                  <AudioButton
-                    text={currentItem.examples[0].traditional}
-                    audioSrc={currentItem.examples[0].audioSrc}
-                    compact
-                    label="Nghe câu ví dụ"
-                  />
-                </div>
-              </div>
-            )}
           </div>
 
           {/* 4-Level SRS Rating Buttons */}

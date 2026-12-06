@@ -167,5 +167,19 @@ describe("Review, Search, Quiz & Progress Engines", () => {
     expect(options.some((item) => item.id === target.id)).toBe(true);
     const meanings = new Set(options.map((item) => item.vietnamese.trim().toLowerCase()));
     expect(meanings.size).toBe(4);
+
+    // Distractors should prioritize related words (same topic/tag/shared character) over unrelated ones
+    const baseball = ALL_VOCABULARY.find((item) => item.traditional === "棒球");
+    if (baseball) {
+      const baseballOptions = generateVocabularyMcqOptions(baseball, ALL_VOCABULARY, 4);
+      const relatedCount = baseballOptions.filter(
+        (opt) =>
+          opt.id !== baseball.id &&
+          (opt.topicId === baseball.topicId ||
+            opt.traditional.includes("球") ||
+            opt.partOfSpeech === baseball.partOfSpeech)
+      ).length;
+      expect(relatedCount).toBe(3);
+    }
   });
 });

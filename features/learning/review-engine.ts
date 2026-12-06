@@ -179,6 +179,64 @@ export function toggleVocabularyBookmark(
   };
 }
 
+function isLessonTag(tag: string): boolean {
+  return /^bài\s*\d+$/i.test(tag.trim());
+}
+
+function scoreDistractorSimilarity(
+  target: VocabularyItem,
+  candidate: VocabularyItem,
+  targetChars: Set<string>,
+  targetSemanticTags: Set<string>,
+  targetWordCount: number
+): number {
+  let score = 0;
+
+  // 1. Shared Hanzi character (e.g. 棒球 vs 籃球 / 網球 / 足球)
+  for (const ch of candidate.traditional) {
+    if (targetChars.has(ch)) {
+      score += 40;
+      break;
+    }
+  }
+
+  // 2. Shared semantic tag (excluding generic "bài N" tags)
+  for (const tag of candidate.tags) {
+    const norm = tag.trim().toLowerCase();
+    if (!isLessonTag(norm) && targetSemanticTags.has(norm)) {
+      score += 30;
+      break;
+    }
+  }
+
+  // 3. Same lesson/topic
+  if (candidate.topicId === target.topicId) {
+    score += 25;
+  }
+
+  // 4. Same part of speech
+  if (candidate.partOfSpeech === target.partOfSpeech) {
+    score += 18;
+  }
+
+  // 5. Same TOCFL level
+  if (candidate.level === target.level) {
+    score += 10;
+  }
+
+  // 6. Similar Vietnamese meaning length (prevents length-based guessing)
+  const candidateWordCount = candidate.vietnamese.trim().split(/\s+/).length;
+  const wordDiff = Math.abs(targetWordCount - candidateWordCount);
+  if (wordDiff <= 1) {
+    score += 8;
+  } else if (wordDiff === 2) {
+    score += 3;
+  }
+
+  // 7. Small random jitter so repeated reviews vary within top-ranked distractors
+  return score + Math.random() * 6;
+}
+
 export function generateVocabularyMcqOptions(
   target: VocabularyItem,
   pool: VocabularyItem[],
@@ -191,36 +249,32 @@ export function generateVocabularyMcqOptions(
       item.vietnamese.trim().toLowerCase() !== targetMeaning
   );
 
-  // Prefer distractors of the same level & part of speech, then same level, then any
-  const sameLevelPos = candidates.filter(
-    (item) =>
-      item.level === target.level && item.partOfSpeech === target.partOfSpeech
+  const targetChars = new Set(Array.from(target.traditional));
+  const targetSemanticTags = new Set(
+    target.tags
+      .map((t) => t.trim().toLowerCase())
+      .filter((t) => t.length > 0 && !isLessonTag(t))
   );
-  const sameLevel = candidates.filter(
-    (item) =>
-      item.level === target.level && item.partOfSpeech !== target.partOfSpeech
-  );
-  const others = candidates.filter((item) => item.level !== target.level);
+  const targetWordCount = target.vietnamese.trim().split(/\s+/).length;
 
-  const shuffle = <T,>(arr: T[]): T[] => {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  };
-
-  const orderedPool = [
-    ...shuffle(sameLevelPos),
-    ...shuffle(sameLevel),
-    ...shuffle(others),
-  ];
+  const scoredCandidates = candidates
+    .map((item) => ({
+      item,
+      score: scoreDistractorSimilarity(
+        target,
+        item,
+        targetChars,
+        targetSemanticTags,
+        targetWordCount
+      ),
+    }))
+    .sort((a, b) => b.score - a.score)
+    .map((entry) => entry.item);
 
   const seenMeanings = new Set<string>([targetMeaning]);
   const distractors: VocabularyItem[] = [];
 
-  for (const item of orderedPool) {
+  for (const item of scoredCandidates) {
     if (distractors.length >= count - 1) break;
     const meaning = item.vietnamese.trim().toLowerCase();
     if (!seenMeanings.has(meaning)) {
@@ -229,7 +283,12 @@ export function generateVocabularyMcqOptions(
     }
   }
 
-  return shuffle([target, ...distractors]);
+  const result = [target, ...distractors];
+  for (let i = result.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
 }
 
 export function getDueVocabularyIds(

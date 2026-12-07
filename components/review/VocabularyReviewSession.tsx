@@ -254,8 +254,11 @@ export function VocabularyReviewSession({
     (optionId: string) => {
       if (!currentItem || selectedOptionId !== null) return;
       setSelectedOptionId(optionId);
+      if (optionId === currentItem.id) {
+        void play(currentItem.traditional, currentItem.audioSrc);
+      }
     },
-    [currentItem, selectedOptionId]
+    [currentItem, selectedOptionId, play]
   );
 
   const handleSrsRate = useCallback(

@@ -14,6 +14,9 @@ import {
   getGrammarById,
   getVocabularyById,
 } from "@/data";
+import { A1_VOCABULARY } from "@/data/vocabulary/a1";
+import { A2_VOCABULARY } from "@/data/vocabulary/a2";
+import { SLIDE_SUPPLEMENT_VOCABULARY } from "@/data/vocabulary/slide-supplements";
 import {
   audioTrackContentSchema,
   grammarItemSchema,
@@ -250,5 +253,24 @@ describe("Static Giáo Trình Đương Đại 1 Curriculum Validation", () => {
       joined.includes(ch)
     );
     expect(foundSimplified).toEqual([]);
+  });
+
+  it("contains zero duplicate vocabulary entries across curated sources and ALL_VOCABULARY", () => {
+    const normVariant = (s: string) =>
+      s.trim().replace(/臺/g, "台").replace(/姊/g, "姐");
+
+    const curated = [...A1_VOCABULARY, ...A2_VOCABULARY, ...SLIDE_SUPPLEMENT_VOCABULARY];
+    const curatedTradKeys = curated.map((v) => normVariant(v.traditional));
+    expect(new Set(curatedTradKeys).size).toBe(curated.length);
+
+    const allIds = ALL_VOCABULARY.map((v) => v.id);
+    expect(new Set(allIds).size).toBe(ALL_VOCABULARY.length);
+
+    const allTradKeys = ALL_VOCABULARY.map((v) => normVariant(v.traditional));
+    expect(new Set(allTradKeys).size).toBe(ALL_VOCABULARY.length);
+
+    for (const lesson of ALL_LESSONS) {
+      expect(new Set(lesson.vocabularyIds).size).toBe(lesson.vocabularyIds.length);
+    }
   });
 });

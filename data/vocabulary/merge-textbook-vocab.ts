@@ -6,6 +6,10 @@ import type {
   VocabularyItem,
 } from "@/types";
 
+function normalizeTraditionalKey(raw: string): string {
+  return raw.trim().replace(/臺/g, "台").replace(/姊/g, "姐");
+}
+
 function mapVietnamesePartOfSpeech(raw?: string): PartOfSpeech {
   const normalized = (raw ?? "").toLowerCase();
   if (normalized.includes("lượng từ")) return "measure_word";
@@ -84,7 +88,7 @@ export function buildCompleteTextbookVocabulary(
   const seenTraditional = new Set<string>();
   const dedupedCurated: VocabularyItem[] = [];
   for (const item of curatedVocabulary) {
-    const key = item.traditional.trim();
+    const key = normalizeTraditionalKey(item.traditional);
     if (seenTraditional.has(key)) continue;
     seenTraditional.add(key);
     dedupedCurated.push(item);
@@ -101,8 +105,9 @@ export function buildCompleteTextbookVocabulary(
 
     for (const entry of content.vocabulary) {
       const traditional = entry.traditional.trim();
-      if (seenTraditional.has(traditional)) continue;
-      seenTraditional.add(traditional);
+      const traditionalKey = normalizeTraditionalKey(traditional);
+      if (seenTraditional.has(traditionalKey)) continue;
+      seenTraditional.add(traditionalKey);
 
       const example = findExampleForWord(
         traditional,

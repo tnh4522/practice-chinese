@@ -315,23 +315,6 @@ export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
 
   // Bài 2 (dd1-l02) — Gia đình & từ mở rộng
   {
-    id: "dd1-slide-02-01",
-    traditional: "家人",
-    pinyin: "jiārén",
-    vietnamese: "Người nhà, gia đình",
-    partOfSpeech: "noun",
-    level: "A1",
-    topicId: "dd1-l02",
-    examples: [
-      {
-        traditional: "他們是我的家人。",
-        pinyin: "Tāmen shì wǒ de jiārén.",
-        vietnamese: "Họ là người nhà của tôi.",
-      },
-    ],
-    tags: ["bài 2", "slide", "gia đình"],
-  },
-  {
     id: "dd1-slide-02-02",
     traditional: "沒有",
     pinyin: "méiyǒu",

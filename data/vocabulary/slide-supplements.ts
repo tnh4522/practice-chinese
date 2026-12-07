@@ -504,23 +504,6 @@ export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
     tags: ["bài 3", "slide", "thời gian"],
   },
   {
-    id: "dd1-slide-03-06",
-    traditional: "常常",
-    pinyin: "chángcháng",
-    vietnamese: "Thường, thường xuyên",
-    partOfSpeech: "adverb",
-    level: "A1",
-    topicId: "dd1-l03",
-    examples: [
-      {
-        traditional: "早上我常常運動。",
-        pinyin: "Zǎoshang wǒ chángcháng yùndòng.",
-        vietnamese: "Buổi sáng tôi thường xuyên tập thể dục.",
-      },
-    ],
-    tags: ["bài 3", "slide", "phó từ"],
-  },
-  {
     id: "dd1-slide-03-07",
     traditional: "踢",
     pinyin: "tī",

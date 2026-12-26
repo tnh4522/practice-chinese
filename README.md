@@ -1,149 +1,155 @@
 # HanziPath
 
-Ứng dụng web tự học **tiếng Trung Phồn thể (正體中文)** định hướng ngữ cảnh Đài Loan theo trọn bộ **Giáo trình Đương Đại 1 (當代中文課程第一冊)** ở trình độ **TOCFL Band A (A1–A2)** dành cho người học Việt Nam.
+[![Next.js](https://img.shields.io/badge/Next.js-16.4-000000?logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.3-149ECA?logo=react&logoColor=white)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vitest](https://img.shields.io/badge/Vitest-5-6E9F18?logo=vitest&logoColor=white)](https://vitest.dev/)
 
-> **Kiến trúc Local-first hoàn toàn:** Không backend · Không cơ sở dữ liệu từ xa · Không cần đăng nhập · Không phụ thuộc AI · **100% chữ Hán Phồn thể**. Toàn bộ tiến độ học tập, cài đặt cá nhân và lịch sử ôn tập được lưu trực tiếp trên trình duyệt qua `LocalStorage` và có thể sao lưu/khôi phục bằng tệp `.json` bất cứ lúc nào.
+A local-first **Traditional Chinese (正體中文)** self-study studio designed for Vietnamese learners preparing for **TOCFL Band A (A1–A2)** in a Taiwanese Mandarin context, built around the complete 15-lesson ***A Course in Contemporary Chinese 1* (當代中文課程第一冊 / Giáo trình Đương Đại 1)** curriculum.
 
----
-
-## Mục lục
-
-- [Tổng quan nội dung giáo trình](#tổng-quan-nội-dung-giáo-trình)
-- [Tính năng chính](#tính-năng-chính)
-- [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Bản đồ tuyến trang (Routes)](#bản-đồ-tuyến-trang-routes)
-- [Cấu trúc thư mục](#cấu-trúc-thư-mục)
-- [Cài đặt & Chạy cục bộ](#cài-đặt--chạy-cục-bộ)
-- [Lệnh phát triển & Kiểm thử](#lệnh-phát-triển--kiểm-thử)
-- [Lưu ý về Âm thanh, Giọng nói & LocalStorage](#lưu-ý-về-âm-thanh-giọng-nói--localstorage)
-- [Triển khai (Deployment)](#triển-khai-deployment)
-- [Tài liệu tham khảo trong kho mã](#tài-liệu-tham-khảo-trong-kho-mã)
+> **Architecture at a Glance:** Zero backend · Zero remote database · Zero authentication · Zero AI dependencies · **100% Traditional Chinese**. All curriculum content is statically bundled and schema-validated, while learner progress, preferences, drafts, and review schedules live in browser `LocalStorage` with Zod-validated JSON export and import.
 
 ---
 
-## Tổng quan nội dung giáo trình
+## Table of Contents
 
-Toàn bộ dữ liệu học tập được lưu tĩnh trong thư mục `data/` và kiểm định tự động bằng **Zod** cùng bộ kiểm thử đảm bảo **0 ký tự Giản thể thuần túy**, **0 mục từ vựng trùng lặp** và **0 liên kết audio/bài học gãy**:
+- [Curriculum Coverage](#curriculum-coverage)
+- [Key Features](#key-features)
+- [Tech Stack](#tech-stack)
+- [Application Routes](#application-routes)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Scripts & Automated Testing](#scripts--automated-testing)
+- [Audio, Speech & LocalStorage Notes](#audio-speech--localstorage-notes)
+- [Deployment](#deployment)
+- [Related Documentation](#related-documentation)
 
-| Hạng mục | Quy mô hiện có | Chi tiết |
+---
+
+## Curriculum Coverage
+
+All static learning data under `data/` is validated by **Zod** and verified in CI/unit tests to guarantee **zero Simplified-only characters**, **zero duplicate vocabulary entries**, and **zero broken lesson or MP3 references**:
+
+| Content Area | Volume | Details |
 | :--- | :--- | :--- |
-| **Bài học & Chủ đề** | **15 bài** | TOCFL A1: Bài 1–7 · TOCFL A2: Bài 8–15 (*Giáo trình Đương Đại 1*) |
-| **Từ vựng Phồn thể** | **612 từ** | **348 từ A1** và **264 từ A2** (tổng hợp chuẩn hóa từ kho cốt lõi, 140 track SGK và slide bài giảng) |
-| **Hội thoại mẫu SGK** | **30 bài hội thoại** | Kèm tên nhân vật, chữ Phồn thể, Pinyin, nghĩa tiếng Việt và audio |
-| **Ngữ pháp trọng tâm** | **30 chủ điểm** | **14 chủ điểm A1** và **16 chủ điểm A2** kèm công thức, ví dụ phát âm và lỗi thường gặp |
-| **Audio luyện nghe SGK** | **140 tệp MP3** | Gồm `01-01.mp3` → `15-11.mp3`, liên kết đồng bộ với **110 nội dung học tập** (transcript, từ vựng, mẫu câu) |
-| **Bài tập tự chấm 5 dạng** | **15 bộ · 495 câu** | 33 câu/bài trải đều 5 dạng chuẩn, tự động lưu nháp & xem lại bài đã nộp |
-| **Quiz tổng hợp theo bài** | **15 bộ · 90 câu** | Trắc nghiệm, dịch nghĩa, điền từ, nghe hiểu (mốc đạt chuẩn ≥ 70%) |
+| **Lessons & Topics** | **15 lessons** | TOCFL A1: Lessons 1–7 · TOCFL A2: Lessons 8–15 (*Contemporary Chinese 1*) |
+| **Traditional Vocabulary** | **612 entries** | **348 A1** + **264 A2**, deduplicated and variant-normalized from core lists, textbook audio tracks, and slide supplements |
+| **Textbook Dialogues** | **30 dialogues** | Speaker-labeled Traditional Chinese lines with Pinyin, Vietnamese translations, and synced audio |
+| **Core Grammar Points** | **30 patterns** | **14 A1** + **16 A2** with structural formulas, Vietnamese explanations, playable examples, and common-mistake callouts |
+| **Textbook Listening Audio** | **140 MP3 tracks** | `01-01.mp3` through `15-11.mp3`, paired with **110 structured track content payloads** (transcripts, vocabulary, and drills) |
+| **5-Part Exercise Worksheets** | **15 sets · 495 questions** | 33 self-graded questions per lesson with automatic draft saving and post-submission review |
+| **Lesson Quizzes** | **15 quizzes · 90 questions** | Multiple-choice, translation, fill-in-the-blank, and listening comprehension (≥ 70% pass threshold) |
 
 ---
 
-## Tính năng chính
+## Key Features
 
-### 1. Tổng quan học tập (`/`)
-- Theo dõi mục tiêu học hằng ngày, thống kê tổng quan cấp độ TOCFL A1/A2, số từ đến hạn ôn tập và gợi ý bài học tiếp theo.
-- Kệ sách tương tác cho 15 bài *Giáo trình Đương Đại 1* kèm lọc theo cấp độ và lịch sử hoạt động học tập gần đây.
+### 1. Study Dashboard (`/`)
+- Daily study-goal tracker, real-time TOCFL A1/A2 mastery breakdown, due-review counter, and next-lesson recommendation computed strictly from persisted local state.
+- Interactive 15-lesson textbook shelf with level filtering and recent study session history.
 
-### 2. Kho từ vựng Phồn thể (`/vocabulary`, `/vocabulary/[id]`)
-- Tra cứu nhanh **612 từ vựng** theo chữ Phồn thể, Pinyin (hỗ trợ tìm có dấu hoặc không dấu thanh), nghĩa tiếng Việt hoặc thẻ chủ đề.
-- Lọc kết hợp theo cấp độ (`A1`/`A2`), chủ đề/bài học và trạng thái học (`Chưa học`, `Đang học`, `Đã nhớ`).
-- Trang chi tiết hiển thị từ loại, phát âm mẫu, câu ví dụ kèm Pinyin/nghĩa Việt và ghi chú cách dùng thực tế tại Đài Loan.
+### 2. Traditional Chinese Vocabulary Bank (`/vocabulary`, `/vocabulary/[id]`)
+- Instant search across **612 vocabulary entries** by Traditional Chinese characters, tone-marked or tone-less Pinyin, Vietnamese meaning, and topic tags.
+- Multi-facet filtering by TOCFL level (`A1` / `A2`), lesson/topic, and learning status (`New`, `Learning`, `Known`).
+- Dedicated detail pages featuring part-of-speech labels, audio playback, example sentences, and Taiwan-specific usage notes.
 
-### 3. Học & Ôn tập từ vựng SRS (`/vocabulary/review`, `/review`)
-- **Trắc nghiệm phản xạ SRS 4 mức:** Đánh giá theo 4 cấp độ (**Học lại** 10 phút · **Khó** · **Tốt** · **Dễ** giãn cách tối đa 14 ngày), hỗ trợ đánh dấu **Thành thạo** và **Lưu (Bookmark)** từ cần chú ý.
-- **Tạo đáp án nhiễu thông minh:** Thuật toán xếp hạng đáp án nhiễu theo chữ Hán chung, thẻ ngữ nghĩa, cùng chủ đề/từ loại/cấp độ và tương đồng độ dài nghĩa tiếng Việt; tự động phát âm từ khi chọn đúng.
-- **Hàng đợi ôn tập linh hoạt (`/review`):** Chuyển đổi giữa **Trắc nghiệm SRS** và **Thẻ lật Flashcard** (2 mức: *Chưa nhớ* sau 10 phút; *Đã nhớ* giãn cách 1 → 3 → 7 ngày), kèm danh sách lịch ôn sắp tới.
+### 3. 4-Level SRS Review & Due Queue (`/vocabulary/review`, `/review`)
+- **4-Level Spaced Repetition (SRS):** Interactive 4-option multiple-choice review with adaptive scheduling (**Again** 10m · **Hard** · **Good** · **Easy** up to 14 days), plus one-click **Mastered** and **Bookmark** toggles.
+- **Similarity-Ranked Distractors:** MCQ options are scored and selected by shared Hanzi characters, semantic tags, topic, part of speech, TOCFL level, and meaning length to avoid trivial guesses; selecting the right answer automatically pronounces the target word.
+- **Flexible Due Queue (`/review`):** Switch seamlessly between **SRS Multiple-Choice** and **2-Sided Flashcard** review (*Again* → 10 minutes; *Known* → 1 → 3 → 7 days), accompanied by an upcoming review schedule.
 
-### 4. Thẻ ghi nhớ Flashcards (`/flashcards`)
-- Học theo từng bài học hoặc toàn bộ kho từ, hỗ trợ lọc riêng các thẻ chưa thuộc.
-- Lật thẻ 2 mặt, xáo trộn thứ tự và hỗ trợ đầy đủ phím tắt bàn phím (`Space` lật thẻ, `1`/`2` đánh giá, `←`/`→` chuyển thẻ).
+### 4. Interactive Flashcards (`/flashcards`)
+- Study by individual lesson/topic or the full deck, with an optional filter for unmastered cards only.
+- 2-sided flip cards with shuffle and full keyboard navigation (`Space` to flip, `1`/`2` to rate, `←`/`→` to step through cards).
 
-### 5. Ngữ pháp sơ cấp (`/grammar`, `/grammar/[id]`)
-- **30 chủ điểm ngữ pháp** A1–A2 có công thức cấu trúc nổi bật, giải thích rõ ràng bằng tiếng Việt, câu ví dụ hỗ trợ phát âm và mục lưu ý tránh nhầm lẫn.
+### 5. Elementary Grammar Reference (`/grammar`, `/grammar/[id]`)
+- **30 essential A1–A2 grammar patterns** with highlighted syntax templates, clear Vietnamese explanations, playable Traditional Chinese example sentences, and common-error notes.
 
-### 6. Luyện nghe, Hội thoại & Quiz (`/practice`, `/practice/[lessonId]`)
-- Trình phát **140 tệp audio MP3 SGK** cục bộ với tùy chọn tốc độ phát (`0.8×`, `1.0×`, `1.2×`), tự động đồng bộ nội dung hội thoại, từ vựng hoặc mẫu câu ngay bên dưới track đang nghe.
-- Tích hợp **15 bài kiểm tra Quiz (90 câu hỏi)** để kiểm tra độ hiểu bài sau khi nghe.
+### 6. Listening Studio, Dialogues & Quizzes (`/practice`, `/practice/[lessonId]`)
+- Local HTML5 MP3 player for all **140 textbook tracks** with playback speed controls (`0.8×`, `1.0×`, `1.2×`), dynamically syncing each track with its dialogue transcript, vocabulary list, or grammar drill below the player.
+- Integrated per-lesson **Quizzes** (90 questions total) that persist completion status and best scores.
 
-### 7. Luyện đọc & Đánh giá phát âm (`/speaking`)
-- Nhận diện giọng nói tiếng Trung Đài Loan (`zh-TW`) qua **Web Speech API (`SpeechRecognition`)**.
-- Chấm điểm độ chính xác theo từng ký tự bằng thuật toán **LCS (Longest Common Subsequence)**, tự động chuẩn hóa Giản thể → Phồn thể và chấp nhận biến thể tương đương (`台/臺`, `裡/里`, `麵/面`, ...).
-- Gồm **4 chế độ luyện tập**: *Từ vựng*, *Hội thoại*, *Câu ví dụ* và *Đọc tự do*, kèm ô nhập liệu/micro bàn phím dự phòng cho trình duyệt chưa hỗ trợ `SpeechRecognition`.
+### 7. Speaking Studio & Pronunciation Grading (`/speaking`)
+- Taiwanese Mandarin (`zh-TW`) speech recognition powered by the browser **Web Speech API (`SpeechRecognition`)**.
+- Character-by-character grading using **LCS (Longest Common Subsequence)** alignment with automatic Simplified-to-Traditional normalization and Taiwan variant equivalence (`台/臺`, `裡/里`, `麵/面`, etc.).
+- **4 practice modes:** *Vocabulary*, *Dialogue*, *Example Sentences*, and *Free Reading*, with a keyboard-dictation / manual input fallback on browsers without native `SpeechRecognition` support.
 
-### 8. Bài tập tổng hợp 5 dạng (`/exercises`, `/exercises/[lessonId]`)
-Mỗi bài gồm **33 câu hỏi** chia thành 5 phần chuẩn hóa:
-1. **Từ vựng & Pinyin (10 câu):** Viết Pinyin (hỗ trợ nhập số thanh điệu như `ni3 hao3` tự quy đổi thành dấu chuẩn) và chọn chữ Hán Phồn thể đúng.
-2. **Điền từ vào chỗ trống (5 câu):** Luyện ngữ cảnh câu kèm chú âm Ruby.
-3. **Sắp xếp câu (5 câu):** Ghép các mảnh từ thành câu hoàn chỉnh (chấp nhận nhiều trật tự từ hợp lệ).
-4. **Dịch thuật hai chiều (10 câu):** Dịch Việt → Trung (5 câu) và Trung → Việt (5 câu).
-5. **Đọc hiểu đoạn văn (3 câu):** Đọc đoạn văn ngắn Phồn thể và trả lời câu hỏi.
+### 8. 5-Part Self-Graded Exercise Worksheets (`/exercises`, `/exercises/[lessonId]`)
+Each of the 15 worksheets contains **33 standardized questions** across five sections:
+1. **Vocabulary & Pinyin (10):** Type Pinyin (numeric tones such as `ni3 hao3` automatically normalize to standard tone marks) and choose the matching Traditional characters.
+2. **Fill in the Blank (5):** Context-based completion with Ruby Pinyin annotations.
+3. **Sentence Ordering (5):** Reorder word tokens into grammatical sentences (supports multiple valid word orders).
+4. **Bidirectional Translation (10):** Vietnamese → Chinese (5) and Chinese → Vietnamese (5).
+5. **Reading Comprehension (3):** Short Traditional Chinese passages with comprehension questions.
 
-Bài làm được **tự động lưu nháp** vào trình duyệt, chấm điểm tự động kèm giải thích đáp án và cho phép mở xem lại bài đã nộp bất cứ lúc nào.
+Work-in-progress answers are **auto-saved as drafts** in `LocalStorage`, graded with detailed explanations, and remain accessible for post-submission review.
 
-### 9. Quiz Game luyện phản xạ (`/game`)
-Trò chơi ôn từ vựng theo phạm vi *Tất cả*, *TOCFL A1*, *TOCFL A2* hoặc *từng bài học*, tích hợp **hệ thống Combo (×1 → ×2 → ×3)**, hiệu ứng âm thanh **Web Audio API** và bảng lưu **kỷ lục cá nhân**:
-- **Phản xạ nhanh (`speed_sprint`):** 60 giây · 3 tim · xen kẽ Phồn thể ↔ Nghĩa Việt & Pinyin.
-- **Nghe & Bắt chữ (`audio_dash`):** 10 câu tự động phát âm và chọn mặt chữ Phồn thể đúng.
-- **Ghép cặp thẻ bài (`pair_match`):** Bảng 6 hoặc 8 cặp chữ Phồn thể – nghĩa Việt / Pinyin tính giờ.
-- **Nhìn chữ chọn nghĩa (`hanzi_meaning`):** 60 giây · ẩn hoàn toàn Pinyin · luyện đọc thuần Hán tự.
+### 9. Vocabulary Quiz Games (`/game`)
+Four reflex-training mini-games configurable by scope (*All*, *TOCFL A1*, *TOCFL A2*, or any single lesson), backed by a **×1 → ×2 → ×3 combo multiplier**, synthesized **Web Audio API** feedback sounds, and persisted personal records:
+- **Speed Sprint (`speed_sprint`):** 60s · 3 lives · mixed Hanzi ↔ Vietnamese & Pinyin prompts.
+- **Audio Dash (`audio_dash`):** 10 rounds · listen to spoken prompts and identify the matching Traditional Chinese characters.
+- **Pair Match (`pair_match`):** Timed 6-pair or 8-pair matching board (Hanzi–Vietnamese or Hanzi–Pinyin).
+- **Hanzi Meaning (`hanzi_meaning`):** 60s · Pinyin hidden · pure character recognition.
 
-### 10. Tiến độ, Cài đặt & Sao lưu (`/progress`, `/settings`)
-- **Tiến độ (`/progress`):** Thống kê hoàn toàn trung thực từ dữ liệu cục bộ (số từ đã nhớ/đang học, tiến độ A1–A2, bài học & bài tập đạt chuẩn, tổng thời gian học và lịch sử 100 phiên học gần nhất).
-- **5 phông chữ Phồn thể (`data-zh-font`):** `Noto Sans TC`, `Noto Serif TC`, `LXGW WenKai TC`, `Cactus Classical Serif` và `Chocolate Classical Sans` áp dụng tức thì toàn ứng dụng.
-- **Hiển thị & Âm thanh:** Chế độ sáng (*Giấy ấm*), tối (*Mực đá*) hoặc theo hệ thống; bật/tắt Pinyin toàn cục; chọn mục tiêu 5–60 phút/ngày; chọn nguồn phát âm (`Tự động MP3 → TTS`, `Chỉ MP3`, `Web Speech API`), chỉnh tốc độ đọc `0.6×–1.4×` và nút bật/tắt **nhạc nền không lời thư giãn** trên thanh điều hướng (tự động tạm dừng khi vào Luyện nghe, Luyện đọc hoặc Game).
-- **Sao lưu & Khôi phục JSON:** Xuất tệp `.json` và nhập lại (tối đa 2 MB) có kiểm định cấu trúc & phiên bản bằng **Zod**, hỗ trợ xem trước thống kê và 2 chế độ **Thay thế toàn bộ (Replace)** hoặc **Hợp nhất thông minh (Merge)**.
+### 10. Progress Analytics, Personalization & JSON Backup (`/progress`, `/settings`)
+- **Honest Local Analytics (`/progress`):** Vocabulary mastery by level, completed lessons and worksheets, total study time, and the latest 100 study sessions.
+- **5 Selectable Traditional Chinese Typefaces (`data-zh-font`):** `Noto Sans TC`, `Noto Serif TC`, `LXGW WenKai TC`, `Cactus Classical Serif`, and `Chocolate Classical Sans`, applied globally in real time.
+- **Display & Audio Controls:** Light (*Warm Paper*), Dark (*Night Jade*), and System themes; global Pinyin toggle; configurable daily goals (5–60 min); audio mode selection (*Auto MP3 → TTS*, *Local MP3 only*, *Web Speech API*), speech rate (`0.6×–1.4×`), live `zh-TW` voice detection, and an optional **relaxing instrumental BGM toggle** in navigation (automatically suppressed during Listening, Speaking, and Game sessions).
+- **Portable JSON Backup:** Export and import `.json` backups (up to 2 MB) validated against versioned **Zod** schemas, featuring a pre-import summary preview and both **Replace** and **Smart Merge** (retaining stronger word mastery and highest scores) modes.
 
 ---
 
-## Công nghệ sử dụng
+## Tech Stack
 
-| Lớp | Công nghệ |
+| Layer | Technologies |
 | :--- | :--- |
 | **Framework** | [Next.js 16.4](https://nextjs.org/) (App Router, `cacheComponents`, `partialPrefetching`, Turbopack) |
-| **UI & Ngôn ngữ** | [React 19.3](https://react.dev/) (kèm `ViewTransition`), [TypeScript 5](https://www.typescriptlang.org/) |
+| **UI & Language** | [React 19.3](https://react.dev/) (with `ViewTransition`), [TypeScript 5](https://www.typescriptlang.org/) |
 | **Styling & Icons** | [Tailwind CSS 4](https://tailwindcss.com/) (`@tailwindcss/turbopack`), CSS Design Tokens, [Lucide React](https://lucide.dev/) |
-| **Kiểu chữ** | `Baloo 2`, `Be Vietnam Pro` + 5 phông chữ Phồn thể (`Noto Sans TC`, `Noto Serif TC`, `LXGW WenKai TC`, `Cactus Classical Serif`, `Chocolate Classical Sans`) |
-| **Validation & Lưu trữ** | [Zod 4](https://zod.dev/), `LocalStorage` cục bộ + JSON Export/Import |
-| **Âm thanh & Giọng nói** | HTML5 Audio (MP3 cục bộ), Web Speech API (`speechSynthesis` & `SpeechRecognition` ưu tiên `zh-TW`), Web Audio API |
-| **Kiểm thử & Lint** | [Vitest 5](https://vitest.dev/), React Testing Library, jsdom, ESLint 10 (`eslint-config-next`) |
+| **Typography** | `Baloo 2`, `Be Vietnam Pro`, and 5 Traditional CJK fonts (`Noto Sans TC`, `Noto Serif TC`, `LXGW WenKai TC`, `Cactus Classical Serif`, `Chocolate Classical Sans`) |
+| **Validation & State** | [Zod 4](https://zod.dev/), React Context (`useProgress`), browser `LocalStorage` |
+| **Audio & Speech** | HTML5 Audio (local MP3s), Web Speech API (`speechSynthesis` & `SpeechRecognition`, `zh-TW`-first), Web Audio API |
+| **Testing & Linting** | [Vitest 5](https://vitest.dev/), React Testing Library, jsdom, ESLint 10 (`eslint-config-next`) |
 
 ---
 
-## Bản đồ tuyến trang (Routes)
+## Application Routes
 
-| Đường dẫn | Chức năng |
+| Route | Purpose |
 | :--- | :--- |
-| `/` | Trang tổng quan học tập, tiến độ A1–A2 và kệ 15 bài học |
-| `/vocabulary` | Kho tra cứu 612 từ vựng Phồn thể kèm bộ lọc nâng cao |
-| `/vocabulary/[id]` | Chi tiết từ vựng, ví dụ, phát âm và ghi chú ngữ cảnh Đài Loan |
-| `/vocabulary/review` | Phiên học & ôn tập từ vựng theo trắc nghiệm SRS 4 mức |
-| `/flashcards` | Bộ thẻ ghi nhớ 2 mặt theo bài/chủ đề kèm phím tắt bàn phím |
-| `/grammar` | Danh sách 30 chủ điểm ngữ pháp sơ cấp TOCFL A1–A2 |
-| `/grammar/[id]` | Chi tiết cấu trúc ngữ pháp, câu ví dụ phát âm và lỗi thường gặp |
-| `/practice` | Danh sách 15 bài luyện nghe MP3, hội thoại và kiểm tra Quiz |
-| `/practice/[lessonId]` | Không gian học chi tiết từng bài: trình phát MP3 SGK, hội thoại và Quiz |
-| `/speaking` | Phòng luyện đọc & chấm điểm phát âm bằng nhận diện giọng nói `zh-TW` |
-| `/exercises` | Tổng hợp 15 bộ bài tập tự chấm 5 dạng (495 câu) |
-| `/exercises/[lessonId]` | Phiếu làm bài tập 33 câu/bài, lưu nháp tự động và xem lại đáp án |
-| `/game` | Trung tâm Quiz Game 4 chế độ luyện phản xạ từ vựng |
-| `/review` | Hàng đợi ôn tập đến hạn (chuyển đổi giữa Trắc nghiệm SRS & Flashcard) |
-| `/progress` | Bảng thống kê tiến độ và lịch sử phiên học cục bộ |
-| `/settings` | Cài đặt hiển thị, 5 phông Phồn thể, phát âm và Sao lưu/Khôi phục JSON |
-| `/backup` | Tự động điều hướng về `/settings` |
-| `/about` | Giới thiệu về HanziPath và cấu trúc giáo trình |
+| `/` | Study dashboard, daily goal progress, A1–A2 overview, and 15-lesson shelf |
+| `/vocabulary` | Searchable, filterable 612-word Traditional Chinese vocabulary bank |
+| `/vocabulary/[id]` | Detailed vocabulary entry with audio, examples, and Taiwan usage notes |
+| `/vocabulary/review` | 4-level SRS multiple-choice study and review session |
+| `/flashcards` | 2-sided flashcard studio by lesson/topic with keyboard shortcuts |
+| `/grammar` | Browsable list of 30 TOCFL A1–A2 grammar points |
+| `/grammar/[id]` | Grammar pattern breakdown, playable examples, and common-mistake notes |
+| `/practice` | Hub for all 15 listening lessons, dialogues, and quizzes |
+| `/practice/[lessonId]` | Per-lesson workspace with synced SGK MP3 player, dialogues, and quiz |
+| `/speaking` | Speaking studio with `zh-TW` speech recognition and LCS pronunciation grading |
+| `/exercises` | Hub for all 15 five-part self-graded exercise worksheets (495 questions) |
+| `/exercises/[lessonId]` | 33-question interactive worksheet with auto-saved drafts and answer review |
+| `/game` | 4-mode vocabulary quiz game arcade with combo scoring and high scores |
+| `/review` | Due-review queue supporting both SRS multiple-choice and flashcard modes |
+| `/progress` | Local progress analytics and recent study activity log |
+| `/settings` | Display, 5 CJK font options, audio preferences, and JSON backup/restore |
+| `/backup` | Redirects to `/settings` |
+| `/about` | Project overview and curriculum philosophy |
 
 ---
 
-## Cấu trúc thư mục
+## Project Structure
 
 ```text
-├── app/                         # Next.js App Router (pages, layouts, error/loading, metadata icons)
+├── app/                         # Next.js App Router pages, layouts, metadata & states
 │   ├── (learning)/              # vocabulary, flashcards, grammar, practice, speaking,
 │   │                            # exercises, game, review, progress, settings, backup
-│   └── about/                   # Trang giới thiệu
-├── components/                  # UI components chia theo domain
+│   └── about/                   # About page
+├── components/                  # Domain-organized UI components
 │   ├── audio/                   # AudioButton, AudioSettings
 │   ├── common/                  # ConfirmDialog, CustomSelect, Pagination, ProgressBar, states
-│   ├── dashboard/               # DashboardView (tổng quan & kệ sách 15 bài)
+│   ├── dashboard/               # DashboardView (overview & 15-lesson shelf)
 │   ├── exercises/               # ExerciseHub, LessonExerciseWorksheet, RubyText
 │   ├── flashcards/              # Flashcard, FlashcardControls, FlashcardSession
 │   ├── game/                    # QuizGameHub, SpeedSprintGame, AudioDashGame, PairMatchGame
@@ -155,113 +161,114 @@ Trò chơi ôn từ vựng theo phạm vi *Tất cả*, *TOCFL A1*, *TOCFL A2* h
 │   ├── settings/                # SettingsPanel, BackupPanel
 │   ├── speaking/                # SpeakingStudio
 │   └── vocabulary/              # VocabularyList, VocabularyFilters, VocabularyCard, VocabularyDetail
-├── data/                        # Dữ liệu tĩnh Giáo trình Đương Đại 1 (TOCFL A1–A2)
-│   ├── audio-contents/          # 110 nội dung chi tiết gắn với các track MP3 SGK
-│   ├── exercises/               # 15 bộ bài tập 5 dạng (495 câu hỏi)
-│   ├── grammar/                 # 30 chủ điểm ngữ pháp (a1.ts, a2.ts)
-│   ├── lessons/                 # 15 bài học, 30 hội thoại và danh sách 140 track audio
-│   ├── quizzes/                 # 15 bộ quiz (90 câu hỏi)
-│   ├── vocabulary/              # Từ vựng A1/A2, bổ sung slide & bộ hợp nhất chuẩn hóa
-│   ├── topics.ts                # 15 chủ đề tương ứng 15 bài
-│   └── index.ts                 # Bộ truy xuất dữ liệu hợp nhất
-├── features/                    # Nghiệp vụ thuần (không phụ thuộc UI)
-│   ├── audio/                   # Điều phối MP3 cục bộ & Web Speech zh-TW
-│   ├── backup/                  # Xuất / nhập, kiểm định và hợp nhất dữ liệu JSON
-│   ├── learning/                # Review/SRS, Quiz, Exercise và Game engines
-│   ├── progress/                # Tổng hợp tiến độ học tập
-│   ├── speaking/                # Thuật toán chấm phát âm LCS & Web Speech client
-│   └── storage/                 # Quản lý LocalStorage và schema migrations
+├── data/                        # Static Contemporary Chinese 1 dataset (TOCFL A1–A2)
+│   ├── audio-contents/          # 110 structured content payloads mapped to SGK MP3 tracks
+│   ├── exercises/               # 15 five-part lesson exercise sets (495 questions)
+│   ├── grammar/                 # 30 grammar items (a1.ts, a2.ts)
+│   ├── lessons/                 # 15 lessons, 30 dialogues, and 140 SGK audio track entries
+│   ├── quizzes/                 # 15 lesson quizzes (90 questions)
+│   ├── vocabulary/              # Core A1/A2 lists, slide supplements & deduplicating merger
+│   ├── topics.ts                # 15 curriculum topics
+│   └── index.ts                 # Unified data accessors
+├── features/                    # Pure domain logic decoupled from UI
+│   ├── audio/                   # Local MP3 & zh-TW Web Speech orchestration
+│   ├── backup/                  # JSON export, Zod validation, and Replace/Merge import
+│   ├── learning/                # Review/SRS, Quiz, Exercise, and Game engines
+│   ├── progress/                # Progress aggregation service
+│   ├── speaking/                # LCS pronunciation evaluator & Web Speech client
+│   └── storage/                 # LocalStorage wrapper, keys, and schema migrations
 ├── hooks/                       # React hooks (useProgress, useAudio, useLocalStorage)
-├── lib/                         # Constants, validators (Zod), date/utils, audio & draft storage
-├── public/                      # 140 MP3 SGK, tài nguyên SBT và nhạc nền không lời
-├── styles/                      # Design tokens CSS (Jade & Parchment + Dark Mode)
-├── tests/                       # 11 bộ kiểm thử (54 unit & component tests)
+├── lib/                         # Constants, Zod schemas, date/text utils, audio & draft helpers
+├── public/                      # 140 SGK MP3 tracks, workbook audio assets, and ambient BGM
+├── styles/                      # CSS design tokens (Jade & Parchment + Dark Mode)
+├── tests/                       # 11 test suites (54 unit & component tests)
 ├── types/                       # TypeScript domain interfaces
-├── DESIGN.md                    # Đặc tả hệ thống thiết kế giao diện
-└── PRODUCT.md                   # Đặc tả sản phẩm & nguyên tắc trải nghiệm
+├── DESIGN.md                    # UI design system specification
+└── PRODUCT.md                   # Product scope, principles, and constraints
 ```
 
 ---
 
-## Cài đặt & Chạy cục bộ
+## Getting Started
 
-### Yêu cầu môi trường
-- **Node.js** bản LTS hoặc mới hơn (dự án được kiểm thử với **Node.js v26** và **npm 11**).
+### Prerequisites
 
-### Các bước cài đặt
+- **Node.js** LTS or newer (verified with **Node.js v26** and **npm 11**).
+
+### Local Setup
 
 ```bash
-# 1. Clone dự án
+# 1. Clone the repository
 git clone https://github.com/tnh4522/practice-chinese.git
 cd practice-chinese
 
-# 2. Cài đặt dependencies
+# 2. Install dependencies
 npm install
 
-# 3. Khởi chạy máy chủ phát triển
+# 3. Start the development server
 npm run dev
 ```
 
-Mở trình duyệt tại `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Biến môi trường tùy chọn
+### Optional Environment Variables
 
-Ứng dụng chạy hoàn toàn không cần biến môi trường để hoạt động cục bộ. Khi triển khai lên môi trường production, có thể cấu hình thêm:
+No environment variables are required to run locally. For production deployments, you may optionally configure:
 
-| Biến | Mục đích |
+| Variable | Description |
 | :--- | :--- |
-| `NEXT_PUBLIC_SITE_URL` | URL gốc dùng cho `metadataBase` (SEO / OpenGraph). Nếu bỏ trống, ứng dụng tự dùng `VERCEL_URL` (trên Vercel) hoặc `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical base URL used for Next.js `metadataBase` (OpenGraph/SEO). Falls back to `VERCEL_URL` on Vercel, or `http://localhost:3000` locally. |
 
 ---
 
-## Lệnh phát triển & Kiểm thử
+## Scripts & Automated Testing
 
 ```bash
-# Chạy môi trường phát triển (Next.js dev server)
+# Start Next.js development server
 npm run dev
 
-# Kiểm tra kiểu tĩnh TypeScript
+# Run static TypeScript type checking
 npm run typecheck
 
-# Kiểm tra chất lượng mã nguồn với ESLint
+# Run ESLint across the repository
 npm run lint
 
-# Chạy toàn bộ bộ kiểm thử một lần (Vitest + React Testing Library)
+# Run the full test suite once (Vitest + Testing Library)
 npm run test
 
-# Chạy kiểm thử ở chế độ theo dõi thay đổi (watch mode)
+# Run tests in interactive watch mode
 npm run test:watch
 
-# Build phiên bản production
+# Build for production
 npm run build
 
-# Khởi chạy bản production sau khi build
+# Serve the production build
 npm run start
 ```
 
-### Phạm vi kiểm thử tự động
+### Test Suite Coverage
 
-Bộ kiểm thử gồm **11 tệp test (54 test cases)** bao phủ các mảng trọng yếu:
-- **Kiểm định dữ liệu giáo trình (`data-validation.test.ts`):** Xác thực toàn bộ chủ đề, từ vựng, ngữ pháp, bài học, quiz, bài tập và nội dung audio bằng Zod; kiểm tra không tồn tại ký tự Giản thể thuần túy, không trùng lặp từ vựng và 100% đường dẫn tệp MP3 SGK đều tồn tại trên đĩa.
-- **Động cơ học tập (`review-and-quiz.test.ts`, `exercise-engine.test.ts`, `game-engine.test.ts`, `pronunciation-engine.test.ts`):** Kiểm tra lịch giãn cách SRS 2 mức & 4 mức, chọn đáp án nhiễu MCQ, quy đổi thanh điệu Pinyin, chấm bài tập 5 dạng, tính combo game và thuật toán đối chiếu phát âm LCS.
-- **Lưu trữ, Âm thanh & Sao lưu (`storage-service.test.ts`, `audio-service.test.ts`, `backup.test.ts`):** Xử lý lỗi JSON/hết dung lượng `LocalStorage`, ưu tiên giọng `zh-TW`, xuất/nhập và hợp nhất sao lưu JSON.
-- **Giao diện tương tác (`components.test.tsx`, `quiz-game.test.tsx`, `speaking-studio.test.tsx`):** Kiểm tra Flashcard, VocabularyReviewSession, ListeningTrackPlayer, LessonExerciseWorksheet, chọn phông chữ toàn cục, Quiz Game, Speaking Studio và hộp thoại xác nhận nhập sao lưu.
-
----
-
-## Lưu ý về Âm thanh, Giọng nói & LocalStorage
-
-- **Web Speech API (`zh-TW`):** Chất lượng phát âm TTS và khả năng có sẵn giọng tiếng Trung Đài Loan phụ thuộc vào trình duyệt và hệ điều hành. Bạn có thể kiểm tra trực tiếp giọng đọc đang được nhận diện tại trang **Cài đặt (`/settings`)**; ở chế độ *Tự động*, ứng dụng ưu tiên phát tệp MP3 cục bộ trước khi chuyển sang TTS.
-- **Luyện đọc (`/speaking`):** Tính năng nhận diện giọng nói sử dụng `SpeechRecognition` (`zh-TW`), hoạt động ổn định nhất trên **Google Chrome**, **Microsoft Edge** và **Safari** (một số trình duyệt di động có thể hạn chế kết nối nhận diện). Khi không khả dụng, ứng dụng tự mở chế độ nhập liệu bằng micro bàn phím để vẫn chấm điểm chính xác.
-- **Lưu trữ `LocalStorage`:** Tiến độ học (`hanzipath:progress`), cài đặt (`hanzipath:settings`), phiên bản lược đồ (`hanzipath:schema-version`), tùy chọn nhạc nền (`hanzipath.ambient_bgm`) và nháp bài tập chỉ lưu trên trình duyệt hiện tại. Nên dùng tính năng **Xuất sao lưu JSON** định kỳ trong mục **Cài đặt** để bảo toàn dữ liệu khi đổi thiết bị hoặc dọn bộ nhớ trình duyệt.
+The repository includes **11 test files (54 test cases)** covering:
+- **Static Curriculum Integrity (`data-validation.test.ts`):** Validates every topic, vocabulary item, grammar point, lesson, quiz, exercise set, and audio content record with Zod; enforces zero Simplified-only characters, zero duplicate vocabulary entries, and verifies every referenced SGK MP3 file exists on disk.
+- **Learning Engines (`review-and-quiz.test.ts`, `exercise-engine.test.ts`, `game-engine.test.ts`, `pronunciation-engine.test.ts`):** Covers 2-level & 4-level SRS intervals, MCQ distractor generation, numeric Pinyin tone conversion, 5-part worksheet grading, combo multipliers, and LCS spoken-reading alignment.
+- **Persistence, Audio & Backups (`storage-service.test.ts`, `audio-service.test.ts`, `backup.test.ts`):** Verifies graceful handling of corrupted JSON or quota errors in `LocalStorage`, `zh-TW` voice prioritization, and Replace/Merge JSON backup restoration.
+- **Interactive UI Components (`components.test.tsx`, `quiz-game.test.tsx`, `speaking-studio.test.tsx`):** Tests flashcards, SRS review sessions, track-synced audio playback, worksheet grading and answer keys, global CJK font switching, all four quiz game modes, speaking studio fallbacks, and backup import confirmation dialogs.
 
 ---
 
-## Triển khai (Deployment)
+## Audio, Speech & LocalStorage Notes
 
-Ứng dụng sử dụng **Next.js App Router** và có thể triển khai trực tiếp lên **Vercel** hoặc bất kỳ máy chủ Node.js nào hỗ trợ `next build` và `next start`.
+- **Web Speech TTS (`zh-TW`):** Text-to-speech voice availability and quality depend on the browser and operating system. Live `zh-TW` voice detection is shown in **Settings (`/settings`)**, and *Auto* mode prioritizes local MP3 files whenever available.
+- **Speaking Studio (`/speaking`):** Browser `SpeechRecognition` (`zh-TW`) works best on **Google Chrome**, **Microsoft Edge**, and **Safari**. On unsupported browsers or restricted mobile WebKit environments, the studio automatically surfaces a keyboard-dictation input fallback so pronunciation grading remains usable.
+- **Browser-Local Storage (`LocalStorage`):** Progress (`hanzipath:progress`), settings (`hanzipath:settings`), schema version (`hanzipath:schema-version`), ambient music preference (`hanzipath.ambient_bgm`), and exercise drafts are stored solely on the current browser. Export a `.json` backup periodically from `/settings` before clearing site data or switching devices.
 
-Kiểm tra đầy đủ trước khi phát hành:
+---
+
+## Deployment
+
+HanziPath is built on the Next.js App Router and can be deployed directly to **Vercel** or any Node.js host supporting `next build` and `next start`.
+
+Recommended pre-deployment verification:
 
 ```bash
 npm run typecheck
@@ -273,7 +280,7 @@ npm run start
 
 ---
 
-## Tài liệu tham khảo trong kho mã
+## Related Documentation
 
-- [DESIGN.md](./DESIGN.md) — Hệ thống thiết kế *Jade & Parchment* (bảng màu, typography, bố cục, chuẩn tương phản và thành phần UI).
-- [PRODUCT.md](./PRODUCT.md) — Tầm nhìn sản phẩm, đối tượng người học và các ràng buộc kiến trúc của HanziPath.
+- [DESIGN.md](./DESIGN.md) — *Jade & Parchment* design system specification (palette, typography, layout, elevation, and component guidelines).
+- [PRODUCT.md](./PRODUCT.md) — Product positioning, learner profile, operating constraints, and UX principles.

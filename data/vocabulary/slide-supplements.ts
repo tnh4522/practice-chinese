@@ -1,7 +1,7 @@
 import type { VocabularyItem } from "@/types";
 
 /**
- * Từ vựng bổ sung từ slide bài giảng (Bài 1-1 đến Bài 6-1)
+ * Từ vựng bổ sung từ slide bài giảng (Bài 1-1 đến Bài 7-2)
  * chưa có trong danh sách từ vựng gốc của từng bài.
  */
 export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
@@ -1563,5 +1563,399 @@ export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
       },
     ],
     tags: ["bài 6", "slide", "ẩm thực"],
+  },
+  {
+    id: "dd1-slide-06-11",
+    traditional: "交通",
+    pinyin: "jiāotōng",
+    vietnamese: "Giao thông",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "臺灣的交通很方便。",
+        pinyin: "Táiwān de jiāotōng hěn fāngbiàn.",
+        vietnamese: "Giao thông ở Đài Loan rất thuận tiện.",
+      },
+    ],
+    tags: ["bài 6", "slide", "giao thông"],
+  },
+  {
+    id: "dd1-slide-06-12",
+    traditional: "英國",
+    pinyin: "Yīngguó",
+    vietnamese: "Nước Anh",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "我們學校有很多英國學生。",
+        pinyin: "Wǒmen xuéxiào yǒu hěn duō Yīngguó xuéshēng.",
+        vietnamese: "Trường chúng tôi có rất nhiều học sinh Anh.",
+      },
+    ],
+    tags: ["bài 6", "slide", "quốc gia"],
+  },
+  {
+    id: "dd1-slide-06-13",
+    traditional: "樹",
+    pinyin: "shù",
+    vietnamese: "Cây, cây cối",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "他們學校裡面有很多樹。",
+        pinyin: "Tāmen xuéxiào lǐmiàn yǒu hěn duō shù.",
+        vietnamese: "Bên trong trường họ có rất nhiều cây.",
+      },
+    ],
+    tags: ["bài 6", "slide", "thiên nhiên"],
+  },
+  {
+    id: "dd1-slide-06-14",
+    traditional: "操場",
+    pinyin: "cāochǎng",
+    vietnamese: "Sân vận động, sân tập",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "學生在操場踢足球。",
+        pinyin: "Xuéshēng zài cāochǎng tī zúqiú.",
+        vietnamese: "Học sinh đá bóng ở sân vận động.",
+      },
+    ],
+    tags: ["bài 6", "slide", "trường học"],
+  },
+  {
+    id: "dd1-slide-06-15",
+    traditional: "大門",
+    pinyin: "dàmén",
+    vietnamese: "Cổng chính, cửa chính",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "我們在學校大門見面。",
+        pinyin: "Wǒmen zài xuéxiào dàmén jiànmiàn.",
+        vietnamese: "Chúng ta gặp nhau ở cổng chính trường học.",
+      },
+    ],
+    tags: ["bài 6", "slide", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-06-16",
+    traditional: "花園",
+    pinyin: "huāyuán",
+    vietnamese: "Vườn hoa",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "圖書館前面有一個花園。",
+        pinyin: "Túshūguǎn qiánmiàn yǒu yí gè huāyuán.",
+        vietnamese: "Phía trước thư viện có một vườn hoa.",
+      },
+    ],
+    tags: ["bài 6", "slide", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-06-17",
+    traditional: "湖",
+    pinyin: "hú",
+    vietnamese: "Hồ nước",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "學校裡面的湖很漂亮。",
+        pinyin: "Xuéxiào lǐmiàn de hú hěn piàoliang.",
+        vietnamese: "Hồ nước trong trường rất đẹp.",
+      },
+    ],
+    tags: ["bài 6", "slide", "thiên nhiên"],
+  },
+  {
+    id: "dd1-slide-06-18",
+    traditional: "校園",
+    pinyin: "xiàoyuán",
+    vietnamese: "Khuôn viên trường học",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "他們的校園很大也很美。",
+        pinyin: "Tāmen de xiàoyuán hěn dà yě hěn měi.",
+        vietnamese: "Khuôn viên trường của họ rất rộng và đẹp.",
+      },
+    ],
+    tags: ["bài 6", "slide", "trường học"],
+  },
+  {
+    id: "dd1-slide-06-19",
+    traditional: "服務生",
+    pinyin: "fúwùshēng",
+    vietnamese: "Nhân viên phục vụ",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l06",
+    examples: [
+      {
+        traditional: "他們餐廳要找服務生。",
+        pinyin: "Tāmen cāntīng yào zhǎo fúwùshēng.",
+        vietnamese: "Nhà hàng của họ đang tìm nhân viên phục vụ.",
+      },
+    ],
+    tags: ["bài 6", "slide", "nghề nghiệp"],
+  },
+
+  // Bài 7 (dd1-l07) — Thời gian biểu, sinh hoạt hằng ngày & cuộc hẹn
+  {
+    id: "dd1-slide-07-01",
+    traditional: "起床",
+    pinyin: "qǐchuáng",
+    vietnamese: "Thức dậy, ngủ dậy",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "你早上幾點起床？",
+        pinyin: "Nǐ zǎoshang jǐ diǎn qǐchuáng?",
+        vietnamese: "Buổi sáng bạn mấy giờ thức dậy?",
+      },
+    ],
+    tags: ["bài 7", "slide", "sinh hoạt"],
+  },
+  {
+    id: "dd1-slide-07-02",
+    traditional: "刻",
+    pinyin: "kè",
+    vietnamese: "Khắc (15 phút)",
+    partOfSpeech: "measure_word",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "現在差一刻八點。",
+        pinyin: "Xiànzài chà yí kè bā diǎn.",
+        vietnamese: "Bây giờ là 8 giờ kém 15 phút.",
+      },
+    ],
+    tags: ["bài 7", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-07-03",
+    traditional: "郵局",
+    pinyin: "yóujú",
+    vietnamese: "Bưu điện",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我現在得去郵局。",
+        pinyin: "Wǒ xiànzài děi qù yóujú.",
+        vietnamese: "Bây giờ tôi phải đi bưu điện.",
+      },
+    ],
+    tags: ["bài 7", "slide", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-07-04",
+    traditional: "心情",
+    pinyin: "xīnqíng",
+    vietnamese: "Tâm trạng",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我心情不好的時候喜歡聽音樂。",
+        pinyin: "Wǒ xīnqíng bù hǎo de shíhòu xǐhuan tīng yīnyuè.",
+        vietnamese: "Lúc tâm trạng không tốt tôi thích nghe nhạc.",
+      },
+    ],
+    tags: ["bài 7", "slide", "cảm xúc"],
+  },
+  {
+    id: "dd1-slide-07-05",
+    traditional: "聊天",
+    pinyin: "liáotiān",
+    vietnamese: "Trò chuyện, tán gẫu",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我常跟朋友在咖啡店聊天。",
+        pinyin: "Wǒ cháng gēn péngyou zài kāfēidiàn liáotiān.",
+        vietnamese: "Tôi thường trò chuyện với bạn bè ở quán cà phê.",
+      },
+    ],
+    tags: ["bài 7", "slide", "giao tiếp"],
+  },
+  {
+    id: "dd1-slide-07-06",
+    traditional: "第一次",
+    pinyin: "dì-yī cì",
+    vietnamese: "Lần đầu tiên",
+    partOfSpeech: "other",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "這是我第一次來臺灣。",
+        pinyin: "Zhè shì wǒ dì-yī cì lái Táiwān.",
+        vietnamese: "Đây là lần đầu tiên tôi đến Đài Loan.",
+      },
+    ],
+    tags: ["bài 7", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-07-07",
+    traditional: "沒空",
+    pinyin: "méi kòng",
+    vietnamese: "Không rảnh, bận việc",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我這個週末沒空。",
+        pinyin: "Wǒ zhège zhōumò méi kòng.",
+        vietnamese: "Cuối tuần này tôi không rảnh.",
+      },
+    ],
+    tags: ["bài 7", "slide", "thời gian"],
+  },
+  {
+    id: "dd1-slide-07-08",
+    traditional: "早餐",
+    pinyin: "zǎocān",
+    vietnamese: "Bữa ăn sáng",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "早上七點我吃早餐。",
+        pinyin: "Zǎoshang qī diǎn wǒ chī zǎocān.",
+        vietnamese: "7 giờ sáng tôi ăn bữa sáng.",
+      },
+    ],
+    taiwanNote: "Ở Đài Loan dùng phổ biến hơn 早飯 (zǎofàn).",
+    tags: ["bài 7", "slide", "ẩm thực"],
+  },
+  {
+    id: "dd1-slide-07-09",
+    traditional: "晚餐",
+    pinyin: "wǎncān",
+    vietnamese: "Bữa ăn tối",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我們晚上六點半吃晚餐。",
+        pinyin: "Wǒmen wǎnshang liù diǎn bàn chī wǎncān.",
+        vietnamese: "Chúng tôi ăn tối lúc 6 giờ rưỡi.",
+      },
+    ],
+    tags: ["bài 7", "slide", "ẩm thực"],
+  },
+  {
+    id: "dd1-slide-07-10",
+    traditional: "看電視",
+    pinyin: "kàn diànshì",
+    vietnamese: "Xem ti vi",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "吃晚飯以後，我喜歡看電視。",
+        pinyin: "Chī wǎnfàn yǐhòu, wǒ xǐhuan kàn diànshì.",
+        vietnamese: "Sau khi ăn tối, tôi thích xem ti vi.",
+      },
+    ],
+    tags: ["bài 7", "slide", "sinh hoạt"],
+  },
+  {
+    id: "dd1-slide-07-11",
+    traditional: "沒事",
+    pinyin: "méi shì",
+    vietnamese: "Không có việc gì, không sao",
+    partOfSpeech: "other",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我今天沒事，可以跟你去吃飯。",
+        pinyin: "Wǒ jīntiān méi shì, kěyǐ gēn nǐ qù chīfàn.",
+        vietnamese: "Hôm nay tôi không có việc gì, có thể đi ăn với bạn.",
+      },
+    ],
+    tags: ["bài 7", "slide", "giao tiếp"],
+  },
+  {
+    id: "dd1-slide-07-12",
+    traditional: "參加",
+    pinyin: "cānjiā",
+    vietnamese: "Tham gia",
+    partOfSpeech: "verb",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "我明天參加中文比賽。",
+        pinyin: "Wǒ míngtiān cānjiā Zhōngwén bǐsài.",
+        vietnamese: "Ngày mai tôi tham gia cuộc thi tiếng Trung.",
+      },
+    ],
+    tags: ["bài 7", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-07-13",
+    traditional: "事",
+    pinyin: "shì",
+    vietnamese: "Việc, sự việc",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "他父母最近忙什麼事？",
+        pinyin: "Tā fùmǔ zuìjìn máng shénme shì?",
+        vietnamese: "Bố mẹ anh ấy dạo gần đây bận việc gì thế?",
+      },
+    ],
+    tags: ["bài 7", "slide", "danh từ"],
+  },
+  {
+    id: "dd1-slide-07-14",
+    traditional: "身體",
+    pinyin: "shēntǐ",
+    vietnamese: "Sức khỏe, cơ thể",
+    partOfSpeech: "noun",
+    level: "A1",
+    topicId: "dd1-l07",
+    examples: [
+      {
+        traditional: "你父母最近身體好不好？",
+        pinyin: "Nǐ fùmǔ zuìjìn shēntǐ hǎo bu hǎo?",
+        vietnamese: "Dạo này sức khỏe bố mẹ bạn có tốt không?",
+      },
+    ],
+    tags: ["bài 7", "slide", "sức khỏe"],
   },
 ];

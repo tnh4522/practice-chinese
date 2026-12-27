@@ -20,6 +20,7 @@ import {
   generateVocabularyMcqOptions,
   getSrsIntervalMinutes,
 } from "@/features/learning/review-engine";
+import { prefetchPronunciation } from "@/features/audio/audio-service";
 import { useAudio } from "@/hooks/useAudio";
 import { useProgress } from "@/hooks/useProgress";
 import { PART_OF_SPEECH_LABELS } from "@/lib/constants";
@@ -189,6 +190,15 @@ export function VocabularyReviewSession({
   useEffect(() => {
     sessionStartRef.current = Date.now();
   }, []);
+
+  useEffect(() => {
+    if (!currentItem || sessionDone) return;
+    void prefetchPronunciation(currentItem.traditional, currentItem.audioSrc);
+    const nextItem = deckItems[currentIndex + 1];
+    if (nextItem) {
+      void prefetchPronunciation(nextItem.traditional, nextItem.audioSrc);
+    }
+  }, [currentItem, currentIndex, deckItems, sessionDone]);
 
   useEffect(() => {
     if (autoPlayAudio && currentItem && !sessionDone) {

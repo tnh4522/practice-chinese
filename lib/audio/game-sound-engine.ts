@@ -1,7 +1,5 @@
 "use client";
 
-import { suppressAmbientForGame } from "./ambient-music";
-
 export type GameSfxType = "select" | "correct" | "wrong" | "victory";
 
 let sharedCtx: AudioContext | null = null;
@@ -122,14 +120,10 @@ export interface BgmController {
 }
 
 export function startGameBgm(): BgmController {
-  suppressAmbientForGame(true);
-
   const ctx = getAudioContext();
   if (!ctx) {
     return {
-      stop: () => {
-        suppressAmbientForGame(false);
-      },
+      stop: () => {},
     };
   }
 
@@ -156,7 +150,6 @@ export function startGameBgm(): BgmController {
     stop: () => {
       stopped = true;
       window.clearInterval(interval);
-      suppressAmbientForGame(false);
     },
   };
 }

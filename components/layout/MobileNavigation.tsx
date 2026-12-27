@@ -15,17 +15,10 @@ import {
   Layers,
   LayoutGrid,
   Mic,
-  Music,
   RotateCcw,
   Settings,
-  VolumeX,
   X,
 } from "lucide-react";
-import {
-  isAmbientBgmEnabled,
-  setAmbientBgmEnabled,
-  subscribeAmbientBgm,
-} from "@/lib/audio/ambient-music";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 
@@ -51,13 +44,6 @@ export function MobileNavigation() {
   const pathname = usePathname();
   const { summary, isHydrated } = useProgress();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [ambientOn, setAmbientOn] = useState(() => isAmbientBgmEnabled());
-
-  useEffect(() => {
-    return subscribeAmbientBgm(() => {
-      setAmbientOn(isAmbientBgmEnabled());
-    });
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -119,25 +105,6 @@ export function MobileNavigation() {
                   </div>
                 </div>
               </div>
-
-              <button
-                type="button"
-                onClick={() => setAmbientBgmEnabled(!isAmbientBgmEnabled())}
-                aria-pressed={ambientOn}
-                className={cn(
-                  "inline-flex min-h-[36px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold transition-colors",
-                  ambientOn
-                    ? "border-[#e2cf9f]/40 bg-white/15 text-[#f3dda8]"
-                    : "border-white/10 bg-white/5 text-[#cbe0d7]/80"
-                )}
-              >
-                {ambientOn ? (
-                  <Music className="h-3.5 w-3.5" aria-hidden="true" />
-                ) : (
-                  <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />
-                )}
-                <span>{ambientOn ? "Nhạc: Bật" : "Nhạc: Tắt"}</span>
-              </button>
             </div>
 
             <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4">

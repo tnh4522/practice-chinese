@@ -15,7 +15,6 @@ import {
   Square,
 } from "lucide-react";
 import { ALL_LESSONS } from "@/data";
-import { suppressAmbientForGame } from "@/lib/audio/ambient-music";
 import { cn } from "@/lib/utils";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "@/components/audio/AudioButton";
@@ -135,7 +134,6 @@ export function SpeakingStudio() {
   useEffect(() => {
     return () => {
       clearTimer();
-      suppressAmbientForGame(false);
       recognitionRef.current?.abort();
       recognitionRef.current = null;
     };
@@ -194,8 +192,6 @@ export function SpeakingStudio() {
       // Ignore cleanup error
     }
 
-    suppressAmbientForGame(true);
-
     const recognition = new RecognitionCtor();
     recognition.lang = DEFAULT_SPEECH_LANG;
     // iOS Safari & mobile WebKit fail with "network" when continuous = true
@@ -234,7 +230,6 @@ export function SpeakingStudio() {
     recognition.onerror = (event) => {
       clearTimer();
       setIsListening(false);
-      suppressAmbientForGame(false);
       // If user clicked stop or got partial text before no-speech, still evaluate if text exists
       const combined = `${finalTranscriptRef.current}${interimTranscriptRef.current}`.trim();
       if (combined.length > 0 && event.error === "aborted") {
@@ -254,7 +249,6 @@ export function SpeakingStudio() {
     recognition.onend = () => {
       clearTimer();
       setIsListening(false);
-      suppressAmbientForGame(false);
       recognitionRef.current = null;
       const elapsed = Math.max(
         1,
@@ -280,7 +274,6 @@ export function SpeakingStudio() {
     } catch {
       clearTimer();
       setIsListening(false);
-      suppressAmbientForGame(false);
       recognitionRef.current = null;
       setShowManualFallback(true);
       setSpeechError("Không thể khởi động micro. Hãy thử lại hoặc dùng micro bàn phím bên dưới.");

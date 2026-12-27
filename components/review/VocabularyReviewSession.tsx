@@ -193,12 +193,20 @@ export function VocabularyReviewSession({
 
   useEffect(() => {
     if (!currentItem || sessionDone) return;
-    void prefetchPronunciation(currentItem.traditional, currentItem.audioSrc);
+    void prefetchPronunciation(
+      currentItem.traditional,
+      currentItem.audioSrc,
+      settings.neuralVoice
+    );
     const nextItem = deckItems[currentIndex + 1];
     if (nextItem) {
-      void prefetchPronunciation(nextItem.traditional, nextItem.audioSrc);
+      void prefetchPronunciation(
+        nextItem.traditional,
+        nextItem.audioSrc,
+        settings.neuralVoice
+      );
     }
-  }, [currentItem, currentIndex, deckItems, sessionDone]);
+  }, [currentItem, currentIndex, deckItems, sessionDone, settings.neuralVoice]);
 
   useEffect(() => {
     if (autoPlayAudio && currentItem && !sessionDone) {

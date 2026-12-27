@@ -27,6 +27,7 @@ export function useAudio() {
           text,
           audioSrc,
           mode: settings.preferredAudioMode,
+          voice: settings.neuralVoice,
           rate: rateOverride ?? settings.speechRate,
           enabled: settings.audioEnabled,
         });
@@ -36,7 +37,12 @@ export function useAudio() {
         setTimeout(() => setIsPlaying(false), 350);
       }
     },
-    [settings.audioEnabled, settings.preferredAudioMode, settings.speechRate]
+    [
+      settings.audioEnabled,
+      settings.neuralVoice,
+      settings.preferredAudioMode,
+      settings.speechRate,
+    ]
   );
 
   const stop = useCallback(() => {

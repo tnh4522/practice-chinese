@@ -9,7 +9,7 @@ import {
 } from "@/features/audio/audio-service";
 import { useProgress } from "@/hooks/useProgress";
 import { AudioButton } from "./AudioButton";
-import type { AudioMode } from "@/types";
+import type { AudioMode, TaiwanNeuralVoiceId } from "@/types";
 
 function subscribeVoices(callback: () => void): () => void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -81,20 +81,45 @@ export function AudioSettings() {
   const modeOptions: Array<{ value: AudioMode; label: string; desc: string }> = [
     {
       value: "auto",
-      label: "Tự động (MP3 → TTS)",
-      desc: "Ưu tiên MP3 cục bộ nếu có, tự động chuyển sang giọng đọc zh-TW của trình duyệt.",
+      label: "Tự động (MP3 → AI Neural)",
+      desc: "Ưu tiên MP3 giáo trình nếu có, tự động đọc bằng giọng AI Neural Đài Loan (zh-TW) trên cả điện thoại và máy tính.",
     },
     {
       value: "mp3",
       label: "Chỉ MP3 cục bộ",
-      desc: "Chỉ phát tệp MP3 thu âm sẵn (phù hợp khi thiết bị không có giọng TTS).",
+      desc: "Chỉ phát tệp MP3 thu âm sẵn (phù hợp khi thiết bị ngoại tuyến hoàn toàn).",
     },
     {
       value: "tts",
       label: "Web Speech API",
-      desc: "Dùng trình đọc giọng nói của trình duyệt cho mọi từ vựng và ví dụ.",
+      desc: "Dùng trình đọc giọng nói của trình duyệt (chuyển sang AI Neural nếu máy không hỗ trợ).",
     },
   ];
+
+  const neuralVoiceOptions: Array<{
+    value: TaiwanNeuralVoiceId;
+    label: string;
+    desc: string;
+  }> = [
+    {
+      value: "zh-TW-HsiaoChenNeural",
+      label: "HsiaoChen (Nữ · Chuẩn)",
+      desc: "Giọng nữ Đài Loan tự nhiên, phát âm rõ ràng (Mặc định).",
+    },
+    {
+      value: "zh-TW-HsiaoYuNeural",
+      label: "HsiaoYu (Nữ · Êm dịu)",
+      desc: "Giọng nữ nhẹ nhàng, dễ nghe cho người mới bắt đầu.",
+    },
+    {
+      value: "zh-TW-YunJheNeural",
+      label: "YunJhe (Nam · Trầm ấm)",
+      desc: "Giọng nam chuẩn phổ thông Đài Loan, rõ thanh điệu.",
+    },
+  ];
+
+  const activeNeuralVoice: TaiwanNeuralVoiceId =
+    settings.neuralVoice ?? "zh-TW-HsiaoChenNeural";
 
   return (
     <div className="space-y-5">
@@ -147,6 +172,36 @@ export function AudioSettings() {
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
                   {option.desc}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div>
+        <p className="mb-2 text-sm font-medium text-[var(--color-ink)]">
+          Giọng đọc AI Neural Đài Loan (zh-TW)
+        </p>
+        <div className="grid gap-2.5 sm:grid-cols-3">
+          {neuralVoiceOptions.map((voice) => {
+            const active = activeNeuralVoice === voice.value;
+            return (
+              <button
+                key={voice.value}
+                type="button"
+                onClick={() => updateSettings({ neuralVoice: voice.value })}
+                className={`rounded-xl border p-3.5 text-left transition-colors ${
+                  active
+                    ? "border-[var(--color-jade)] bg-[var(--color-jade-soft)]"
+                    : "border-[var(--color-border)] bg-[var(--color-card)] hover:bg-[var(--color-paper-alt)]"
+                }`}
+              >
+                <div className="text-sm font-semibold text-[var(--color-ink)]">
+                  {voice.label}
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[var(--color-muted)]">
+                  {voice.desc}
                 </p>
               </button>
             );

@@ -1,5 +1,8 @@
 import { encodeAssetPath } from "@/lib/utils";
-import type { AudioMode } from "@/types";
+import type { AudioMode, TaiwanNeuralVoiceId } from "@/types";
+
+export const DEFAULT_TAIWAN_NEURAL_VOICE: TaiwanNeuralVoiceId =
+  "zh-TW-HsiaoChenNeural";
 
 export interface SpeakOptions {
   text: string;
@@ -11,6 +14,7 @@ export interface PlayPronunciationOptions {
   text: string;
   audioSrc?: string;
   mode?: AudioMode;
+  voice?: TaiwanNeuralVoiceId;
   rate?: number;
   enabled?: boolean;
 }
@@ -40,8 +44,11 @@ function getSharedAudioElement(): HTMLAudioElement | null {
   return sharedAudioElement;
 }
 
-function buildTtsUrl(text: string): string {
-  return `/api/tts?text=${encodeURIComponent(text.trim())}`;
+function buildTtsUrl(
+  text: string,
+  voice: TaiwanNeuralVoiceId = DEFAULT_TAIWAN_NEURAL_VOICE
+): string {
+  return `/api/tts?text=${encodeURIComponent(text.trim())}&voice=${encodeURIComponent(voice)}`;
 }
 
 function rememberCachedAudioUrl(key: string, objectUrl: string): void {
@@ -64,7 +71,8 @@ function rememberCachedAudioUrl(key: string, objectUrl: string): void {
 
 export async function prefetchPronunciation(
   text: string,
-  audioSrc?: string
+  audioSrc?: string,
+  voice: TaiwanNeuralVoiceId = DEFAULT_TAIWAN_NEURAL_VOICE
 ): Promise<string | null> {
   if (
     typeof window === "undefined" ||
@@ -78,14 +86,14 @@ export async function prefetchPronunciation(
   const trimmed = text.trim();
   if (!trimmed && !audioSrc) return null;
 
-  const cacheKey = audioSrc ? `mp3:${audioSrc}` : `tts:${trimmed}`;
+  const cacheKey = audioSrc ? `mp3:${audioSrc}` : `tts:${voice}:${trimmed}`;
   const cached = ttsBlobCache.get(cacheKey);
   if (cached) return cached;
 
   const inflight = inflightPrefetches.get(cacheKey);
   if (inflight) return inflight;
 
-  const targetUrl = audioSrc ? encodeAssetPath(audioSrc) : buildTtsUrl(trimmed);
+  const targetUrl = audioSrc ? encodeAssetPath(audioSrc) : buildTtsUrl(trimmed, voice);
 
   const promise = fetch(targetUrl)
     .then(async (res) => {
@@ -248,6 +256,7 @@ export async function playPronunciation({
   text,
   audioSrc,
   mode = "auto",
+  voice = DEFAULT_TAIWAN_NEURAL_VOICE,
   rate = 0.9,
   enabled = true,
 }: PlayPronunciationOptions): Promise<AudioPlaybackResult> {
@@ -283,16 +292,16 @@ export async function playPronunciation({
     };
   }
 
-  // In "auto" mode without local MP3, prefer cached/API zh-TW audio for instant, reliable mobile & desktop playback,
+  // In "auto" mode without local MP3, prefer cached/API zh-TW Neural AI audio for instant, reliable mobile & desktop playback,
   // with Web Speech API as offline fallback.
   const trimmed = text.trim();
   if (mode === "auto" && trimmed && typeof Audio !== "undefined") {
     try {
-      const cachedTts = ttsBlobCache.get(`tts:${trimmed}`);
+      const cachedTts = ttsBlobCache.get(`tts:${voice}:${trimmed}`);
       if (!cachedTts) {
-        void prefetchPronunciation(trimmed);
+        void prefetchPronunciation(trimmed, undefined, voice);
       }
-      await playAudioFile(cachedTts ?? buildTtsUrl(trimmed), rate);
+      await playAudioFile(cachedTts ?? buildTtsUrl(trimmed, voice), rate);
       return { ok: true, channel: "mp3" };
     } catch {
       // Fall through to Web Speech API
@@ -307,8 +316,8 @@ export async function playPronunciation({
   // Last-resort fallback if user selected "tts" mode on a mobile browser without Web Speech API
   if (trimmed && typeof Audio !== "undefined") {
     try {
-      const cachedTts = ttsBlobCache.get(`tts:${trimmed}`);
-      await playAudioFile(cachedTts ?? buildTtsUrl(trimmed), rate);
+      const cachedTts = ttsBlobCache.get(`tts:${voice}:${trimmed}`);
+      await playAudioFile(cachedTts ?? buildTtsUrl(trimmed, voice), rate);
       return { ok: true, channel: "mp3", fallbackUsed: true };
     } catch {
       // Ignore

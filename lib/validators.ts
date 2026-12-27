@@ -397,6 +397,13 @@ export const chineseFontSchema = z
 export const userSettingsSchema = z.object({
   audioEnabled: z.boolean(),
   preferredAudioMode: z.enum(["mp3", "tts", "auto"]),
+  neuralVoice: z
+    .enum([
+      "zh-TW-HsiaoChenNeural",
+      "zh-TW-HsiaoYuNeural",
+      "zh-TW-YunJheNeural",
+    ])
+    .optional(),
   speechRate: z.number().min(0.5).max(1.8),
   showPinyin: z.boolean(),
   dailyGoalMinutes: z.number().int().min(5).max(180),

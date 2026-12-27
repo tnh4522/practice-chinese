@@ -1,6 +1,10 @@
 import type { UserProgress } from "./progress";
 
 export type AudioMode = "mp3" | "tts" | "auto";
+export type TaiwanNeuralVoiceId =
+  | "zh-TW-HsiaoChenNeural"
+  | "zh-TW-HsiaoYuNeural"
+  | "zh-TW-YunJheNeural";
 export type ThemeMode = "light" | "dark" | "system";
 export type ChineseFontId =
   | "noto-sans"
@@ -22,6 +26,7 @@ export interface ChineseFontOption {
 export interface UserSettings {
   audioEnabled: boolean;
   preferredAudioMode: AudioMode;
+  neuralVoice?: TaiwanNeuralVoiceId;
   speechRate: number;
   showPinyin: boolean;
   dailyGoalMinutes: number;

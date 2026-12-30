@@ -1,7 +1,7 @@
 import type { VocabularyItem } from "@/types";
 
 /**
- * Từ vựng bổ sung từ slide bài giảng (Bài 1-1 đến Bài 7-2)
+ * Từ vựng bổ sung từ slide bài giảng (Bài 1-1 đến Bài 9-1)
  * chưa có trong danh sách từ vựng gốc của từng bài.
  */
 export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
@@ -1957,5 +1957,465 @@ export const SLIDE_SUPPLEMENT_VOCABULARY: VocabularyItem[] = [
       },
     ],
     tags: ["bài 7", "slide", "sức khỏe"],
+  },
+
+  // Bài 8 (dd1-l08) — Phương tiện giao thông, ga trạm, so sánh & đi lại
+  {
+    id: "dd1-slide-08-01",
+    traditional: "飛機",
+    pinyin: "fēijī",
+    vietnamese: "Máy bay",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "從越南到臺灣坐飛機要三個多鐘頭。",
+        pinyin: "Cóng Yuènán dào Táiwān zuò fēijī yào sān gè duō zhōngtóu.",
+        vietnamese: "Từ Việt Nam đến Đài Loan đi máy bay mất hơn ba tiếng đồng hồ.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông"],
+  },
+  {
+    id: "dd1-slide-08-02",
+    traditional: "船",
+    pinyin: "chuán",
+    vietnamese: "Tàu thủy, thuyền",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "坐船很舒服，但是比坐飛機慢得多。",
+        pinyin: "Zuò chuán hěn shūfu, dànshì bǐ zuò fēijī màn de duō.",
+        vietnamese: "Đi tàu thủy rất thoải mái, nhưng chậm hơn đi máy bay nhiều.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông"],
+  },
+  {
+    id: "dd1-slide-08-03",
+    traditional: "腳踏車",
+    pinyin: "jiǎotàchē",
+    vietnamese: "Xe đạp",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    taiwanNote:
+      "Ở Đài Loan thường gọi xe đạp là 腳踏車 (jiǎotàchē), còn ở Trung Quốc đại lục hay dùng 自行車.",
+    examples: [
+      {
+        traditional: "哥哥每天騎腳踏車去學校。",
+        pinyin: "Gēge měitiān qí jiǎotàchē qù xuéxiào.",
+        vietnamese: "Anh trai mỗi ngày đạp xe đạp đi học.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "đài loan"],
+  },
+  {
+    id: "dd1-slide-08-04",
+    traditional: "區間車",
+    pinyin: "qūjiānchē",
+    vietnamese: "Tàu thường, tàu địa phương (dừng nhiều ga)",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    taiwanNote:
+      "Loại tàu phổ thông của Đường sắt Đài Loan (臺鐵), dừng hầu hết các ga dọc tuyến.",
+    examples: [
+      {
+        traditional: "區間車比較慢，但是車票便宜一點。",
+        pinyin: "Qūjiānchē bǐjiào màn, dànshì chēpiào piányi yìdiǎn.",
+        vietnamese: "Tàu thường chạy chậm hơn, nhưng vé xe rẻ hơn một chút.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "đài loan"],
+  },
+  {
+    id: "dd1-slide-08-05",
+    traditional: "悠遊卡",
+    pinyin: "Yōuyóukǎ",
+    vietnamese: "Thẻ giao thông EasyCard (Đài Loan)",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    taiwanNote:
+      "Thẻ thanh toán điện tử phổ biến tại Đài Loan dùng để đi MRT, xe buýt, tàu hỏa và mua đồ ở cửa hàng tiện lợi.",
+    examples: [
+      {
+        traditional: "在臺北坐捷運或是公車都可以用悠遊卡。",
+        pinyin: "Zài Táiběi zuò jiéyùn huòshì gōngchē dōu kěyǐ yòng Yōuyóukǎ.",
+        vietnamese: "Ở Đài Bắc đi tàu điện ngầm hay xe buýt đều có thể dùng thẻ EasyCard.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "đài loan"],
+  },
+  {
+    id: "dd1-slide-08-06",
+    traditional: "車",
+    pinyin: "chē",
+    vietnamese: "Xe, xe cộ (nói chung)",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "坐飛機比較舒服，還是坐車比較舒服？",
+        pinyin: "Zuò fēijī bǐjiào shūfu, háishì zuò chē bǐjiào shūfu?",
+        vietnamese: "Đi máy bay thoải mái hơn, hay đi xe thoải mái hơn?",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông"],
+  },
+  {
+    id: "dd1-slide-08-07",
+    traditional: "汽車",
+    pinyin: "qìchē",
+    vietnamese: "Xe ô tô, xe hơi",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "我哥哥的汽車非常快也很舒服。",
+        pinyin: "Wǒ gēge de qìchē fēicháng kuài yě hěn shūfu.",
+        vietnamese: "Xe ô tô của anh trai tôi rất nhanh và cũng rất thoải mái.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông"],
+  },
+  {
+    id: "dd1-slide-08-08",
+    traditional: "瘦",
+    pinyin: "shòu",
+    vietnamese: "Gầy, mảnh khảnh",
+    partOfSpeech: "adjective",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "姐姐比較瘦，妹妹比較胖。",
+        pinyin: "Jiějie bǐjiào shòu, mèimei bǐjiào pàng.",
+        vietnamese: "Chị gái gầy hơn, em gái béo hơn.",
+      },
+    ],
+    tags: ["bài 8", "slide", "tính từ"],
+  },
+  {
+    id: "dd1-slide-08-09",
+    traditional: "胖",
+    pinyin: "pàng",
+    vietnamese: "Béo, mập",
+    partOfSpeech: "adjective",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "他比我胖得多。",
+        pinyin: "Tā bǐ wǒ pàng de duō.",
+        vietnamese: "Anh ấy béo hơn tôi nhiều.",
+      },
+    ],
+    tags: ["bài 8", "slide", "tính từ"],
+  },
+  {
+    id: "dd1-slide-08-10",
+    traditional: "火車站",
+    pinyin: "huǒchēzhàn",
+    vietnamese: "Ga tàu hỏa",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "學校前面有一個火車站。",
+        pinyin: "Xuéxiào qiánmiàn yǒu yí gè huǒchēzhàn.",
+        vietnamese: "Phía trước trường học có một ga tàu hỏa.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-08-11",
+    traditional: "高鐵站",
+    pinyin: "Gāotiězhàn",
+    vietnamese: "Ga tàu cao tốc",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "在高鐵站、網路上或是便利商店都可以買票。",
+        pinyin: "Zài Gāotiězhàn, wǎnglùshàng huòshì biànlì shāngdiàn dōu kěyǐ mǎi piào.",
+        vietnamese: "Ở ga tàu cao tốc, trên mạng hoặc cửa hàng tiện lợi đều có thể mua vé.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-08-12",
+    traditional: "工廠",
+    pinyin: "gōngchǎng",
+    vietnamese: "Nhà máy, công xưởng",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "老闆今天帶我們去參觀一家工廠。",
+        pinyin: "Lǎobǎn jīntiān dài wǒmen qù cānguān yì jiā gōngchǎng.",
+        vietnamese: "Hôm nay sếp dẫn chúng tôi đi tham quan một nhà máy.",
+      },
+    ],
+    tags: ["bài 8", "slide", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-08-13",
+    traditional: "開車",
+    pinyin: "kāichē",
+    vietnamese: "Lái xe (ô tô)",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "我爸爸每天開車去上班。",
+        pinyin: "Wǒ bàba měitiān kāichē qù shàngbān.",
+        vietnamese: "Bố tôi mỗi ngày đều lái xe ô tô đi làm.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "động từ"],
+  },
+  {
+    id: "dd1-slide-08-14",
+    traditional: "司機",
+    pinyin: "sījī",
+    vietnamese: "Tài xế, người lái xe",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "那位司機開車開得很好。",
+        pinyin: "Nà wèi sījī kāichē kāi de hěn hǎo.",
+        vietnamese: "Người tài xế đó lái xe rất giỏi.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "nghề nghiệp"],
+  },
+  {
+    id: "dd1-slide-08-15",
+    traditional: "機場",
+    pinyin: "jīchǎng",
+    vietnamese: "Sân bay",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "我們去桃園機場接朋友。",
+        pinyin: "Wǒmen qù Táoyuán Jīchǎng jiē péngyou.",
+        vietnamese: "Chúng tôi ra sân bay Đào Viên đón bạn.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giao thông", "địa điểm"],
+  },
+  {
+    id: "dd1-slide-08-16",
+    traditional: "離",
+    pinyin: "lí",
+    vietnamese: "Cách (khoảng cách)",
+    partOfSpeech: "other",
+    level: "A2",
+    topicId: "dd1-l08",
+    examples: [
+      {
+        traditional: "桃園機場離這裡非常遠。",
+        pinyin: "Táoyuán Jīchǎng lí zhèlǐ fēicháng yuǎn.",
+        vietnamese: "Sân bay Đào Viên cách đây rất xa.",
+      },
+    ],
+    tags: ["bài 8", "slide", "giới từ"],
+  },
+
+  // Bài 9 (dd1-l09) — Kỳ nghỉ, dự định du lịch, thời gian & hoạt động
+  {
+    id: "dd1-slide-09-01",
+    traditional: "臺中",
+    pinyin: "Táizhōng",
+    vietnamese: "Đài Trung",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l09",
+    taiwanNote:
+      "Thành phố lớn ở miền Trung Đài Loan, nổi tiếng với hồ Nhật Nguyệt lân cận và chợ đêm Phùng Giáp.",
+    examples: [
+      {
+        traditional: "這個週末我想去臺中玩。",
+        pinyin: "Zhège zhōumò wǒ xiǎng qù Táizhōng wán.",
+        vietnamese: "Cuối tuần này tôi muốn đi Đài Trung chơi.",
+      },
+    ],
+    tags: ["bài 9", "slide", "địa danh", "đài loan"],
+  },
+  {
+    id: "dd1-slide-09-02",
+    traditional: "高雄",
+    pinyin: "Gāoxióng",
+    vietnamese: "Cao Hùng",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l09",
+    taiwanNote:
+      "Thành phố cảng lớn nhất miền Nam Đài Loan, nổi tiếng với Phật Quang Sơn Tự và hệ thống MRT.",
+    examples: [
+      {
+        traditional: "下個月我想跟朋友去高雄旅行。",
+        pinyin: "Xià gè yuè wǒ xiǎng gēn péngyou qù Gāoxióng lǚxíng.",
+        vietnamese: "Tháng sau tôi muốn đi du lịch Cao Hùng cùng bạn bè.",
+      },
+    ],
+    tags: ["bài 9", "slide", "địa danh", "đài loan"],
+  },
+  {
+    id: "dd1-slide-09-03",
+    traditional: "民國年",
+    pinyin: "Mínguó nián",
+    vietnamese: "Năm Dân Quốc (lịch Đài Loan)",
+    partOfSpeech: "noun",
+    level: "A2",
+    topicId: "dd1-l09",
+    taiwanNote:
+      "Cách tính năm truyền thống tại Đài Loan (Năm Dân Quốc = Năm dương lịch − 1911; ví dụ năm 2025 là năm Dân Quốc 114).",
+    examples: [
+      {
+        traditional: "在臺灣看日期的時候，常會看到民國年。",
+        pinyin: "Zài Táiwān kàn rìqí de shíhòu, cháng huì kàndào Mínguó nián.",
+        vietnamese: "Khi xem ngày tháng ở Đài Loan, thường sẽ thấy năm Dân Quốc.",
+      },
+    ],
+    tags: ["bài 9", "slide", "thời gian", "đài loan"],
+  },
+  {
+    id: "dd1-slide-09-04",
+    traditional: "留學",
+    pinyin: "liúxué",
+    vietnamese: "Du học",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "你打算什麼時候去臺灣留學？",
+        pinyin: "Nǐ dǎsuàn shénme shíhòu qù Táiwān liúxué?",
+        vietnamese: "Bạn dự định khi nào đi Đài Loan du học?",
+      },
+    ],
+    tags: ["bài 9", "slide", "động từ", "trường học"],
+  },
+  {
+    id: "dd1-slide-09-05",
+    traditional: "結婚",
+    pinyin: "jiéhūn",
+    vietnamese: "Kết hôn, cưới",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "姐姐打算明年結婚。",
+        pinyin: "Jiějie dǎsuàn míngnián jiéhūn.",
+        vietnamese: "Chị gái dự định năm sau kết hôn.",
+      },
+    ],
+    tags: ["bài 9", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-09-06",
+    traditional: "出來",
+    pinyin: "chūlái",
+    vietnamese: "Ra đây, bước ra (về phía người nói)",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    taiwanNote:
+      "Khác với 出去 (đi ra xa người nói), 出來 diễn tả hướng đi ra về phía người nói.",
+    examples: [
+      {
+        traditional: "你出來一下，我有事想跟你說。",
+        pinyin: "Nǐ chūlái yíxià, wǒ yǒu shì xiǎng gēn nǐ shuō.",
+        vietnamese: "Bạn ra đây một chút, tôi có việc muốn nói với bạn.",
+      },
+    ],
+    tags: ["bài 9", "slide", "động từ"],
+  },
+  {
+    id: "dd1-slide-09-07",
+    traditional: "請假",
+    pinyin: "qǐngjià",
+    vietnamese: "Xin nghỉ phép (học, làm)",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "他今天有點不舒服，所以要請假一天。",
+        pinyin: "Tā jīntiān yǒudiǎn bù shūfu, suǒyǐ yào qǐngjià yì tiān.",
+        vietnamese: "Hôm nay anh ấy hơi không khỏe, nên phải xin nghỉ phép một ngày.",
+      },
+    ],
+    tags: ["bài 9", "slide", "động từ", "thời gian"],
+  },
+  {
+    id: "dd1-slide-09-08",
+    traditional: "放暑假",
+    pinyin: "fàng shǔjià",
+    vietnamese: "Nghỉ hè",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "放暑假的時候，我有時候去旅行，有時候回國看父母。",
+        pinyin: "Fàng shǔjià de shíhòu, wǒ yǒu shíhòu qù lǚxíng, yǒu shíhòu huíguó kàn fùmǔ.",
+        vietnamese: "Khi nghỉ hè, có lúc tôi đi du lịch, có lúc về nước thăm bố mẹ.",
+      },
+    ],
+    tags: ["bài 9", "slide", "thời gian", "du lịch"],
+  },
+  {
+    id: "dd1-slide-09-09",
+    traditional: "放寒假",
+    pinyin: "fàng hánjià",
+    vietnamese: "Nghỉ đông",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "放寒假的時候，他想跟家人去臺東玩。",
+        pinyin: "Fàng hánjià de shíhòu, tā xiǎng gēn jiārén qù Táidōng wán.",
+        vietnamese: "Khi nghỉ đông, anh ấy muốn đi Đài Đông chơi cùng gia đình.",
+      },
+    ],
+    tags: ["bài 9", "slide", "thời gian", "du lịch"],
+  },
+  {
+    id: "dd1-slide-09-10",
+    traditional: "打工",
+    pinyin: "dǎgōng",
+    vietnamese: "Làm thêm (việc bán thời gian)",
+    partOfSpeech: "verb",
+    level: "A2",
+    topicId: "dd1-l09",
+    examples: [
+      {
+        traditional: "放假的時候，有時候我去打工，有時候回家看父母。",
+        pinyin: "Fàngjià de shíhòu, yǒu shíhòu wǒ qù dǎgōng, yǒu shíhòu huí jiā kàn fùmǔ.",
+        vietnamese: "Khi được nghỉ, có lúc tôi đi làm thêm, có lúc về nhà thăm bố mẹ.",
+      },
+    ],
+    tags: ["bài 9", "slide", "sinh hoạt", "động từ"],
   },
 ];
